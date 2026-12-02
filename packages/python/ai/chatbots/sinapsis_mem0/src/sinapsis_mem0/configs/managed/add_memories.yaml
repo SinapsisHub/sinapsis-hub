@@ -1,0 +1,27 @@
+agent:
+  name: mem0_managed_add_memories
+  description: Adds conversation memories to managed Mem0.
+
+templates:
+  - template_name: InputTemplate
+    class_name: InputTemplate
+    attributes: {}
+
+  - template_name: LLMConversationInput
+    class_name: LLMConversationInput
+    template_input: InputTemplate
+    attributes:
+      prompt: |
+        Hi, I'm Sarah and I just moved to Seattle. I'm a freelance graphic designer
+        who works from home with my golden retriever, Barnaby. I'm a total coffee
+        snob and love a good dark roast, but I'm allergic to peanuts. In my free
+        time, I've been learning to play the cello and training for a half-marathon.
+      user_id: Sarah
+      run_id: conv_1234
+
+  - template_name: Mem0ManagedAdd
+    class_name: Mem0ManagedAdd
+    template_input: LLMConversationInput
+    attributes:
+      add_args:
+        infer: true

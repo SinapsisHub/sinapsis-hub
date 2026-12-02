@@ -19,7 +19,7 @@ templates:
     template_input: LLMConversationInput
     attributes:
       init_args:
-        base_url: "http://127.0.0.1:8000/v1"
+        base_url: "http://127.0.0.1:8080/v1"
         llm_model_name: "Qwen/Qwen3-4B-Thinking-2507"
       completion_args:
         max_tokens: 1024

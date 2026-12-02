@@ -1,0 +1,30 @@
+agent:
+  name: chat_history_fetch_messages
+  description: Fetches stored chat history into the conversation packet messages.
+
+templates:
+  - template_name: InputTemplate
+    class_name: InputTemplate
+    attributes: {}
+
+  - template_name: LLMConversationInput
+    class_name: LLMConversationInput
+    template_input: InputTemplate
+    attributes:
+      prompt: I'm thinking about taking Barnaby for a run, do you think I'm ready given my training?
+      user_id: Sarah
+      session_id: conv_1234
+
+  - template_name: ChatHistoryFetch
+    class_name: ChatHistoryFetch
+    template_input: LLMConversationInput
+    attributes:
+      provider: sqlite
+      db_config:
+        db_path: "chat_history.sqlite3"
+        table: "chat"
+      fetch_args:
+        limit: 10
+        offset: 0
+        order: asc
+        order_by: created_at

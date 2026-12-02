@@ -1,0 +1,20 @@
+agent:
+  name: chat_history_remove_messages
+  description: Removes stored chat history messages for an explicit scope.
+
+templates:
+  - template_name: InputTemplate
+    class_name: InputTemplate
+    attributes: {}
+
+  - template_name: ChatHistoryDelete
+    class_name: ChatHistoryDelete
+    template_input: InputTemplate
+    attributes:
+      provider: sqlite
+      db_config:
+        db_path: "chat_history.sqlite3"
+        table: "chat"
+      delete_args:
+        user_id: Sarah
+        session_id: conv_1234

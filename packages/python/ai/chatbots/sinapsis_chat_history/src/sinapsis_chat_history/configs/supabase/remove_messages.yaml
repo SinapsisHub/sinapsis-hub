@@ -1,0 +1,25 @@
+agent:
+  name: chat_history_remove_messages_supabase
+  description: Removes stored chat history messages from Supabase for an explicit scope.
+
+templates:
+  - template_name: InputTemplate
+    class_name: InputTemplate
+    attributes: {}
+
+  - template_name: ChatHistoryDelete
+    class_name: ChatHistoryDelete
+    template_input: InputTemplate
+    attributes:
+      provider: supabase
+      db_config:
+        host: aws-0-<region>.pooler.supabase.com
+        port: 5432
+        user: postgres.<project-id>
+        password: <db password>
+        db_name: postgres
+        sslmode: require
+        table: "chat"
+      delete_args:
+        user_id: Sarah
+        session_id: conv_1234

@@ -1,0 +1,23 @@
+agent:
+  name: mem0_managed_search_memories
+  description: Searches managed Mem0 for relevant memories.
+
+templates:
+  - template_name: InputTemplate
+    class_name: InputTemplate
+    attributes: {}
+
+  - template_name: LLMConversationInput
+    class_name: LLMConversationInput
+    template_input: InputTemplate
+    attributes:
+      prompt: I'm thinking about taking Barnaby for a run, do you think I'm ready given my training?
+      user_id: Sarah
+      run_id: conv_1234
+
+  - template_name: Mem0ManagedSearch
+    class_name: Mem0ManagedSearch
+    template_input: LLMConversationInput
+    attributes:
+      search_args:
+        top_k: 3

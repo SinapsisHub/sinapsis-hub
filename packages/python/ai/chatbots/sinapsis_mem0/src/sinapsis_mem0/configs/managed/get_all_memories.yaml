@@ -1,0 +1,16 @@
+agent:
+  name: mem0_managed_get_all_memories
+  description: Retrieves all scoped memories from managed Mem0.
+
+templates:
+  - template_name: InputTemplate
+    class_name: InputTemplate
+    attributes: {}
+
+  - template_name: Mem0ManagedGetAll
+    class_name: Mem0ManagedGetAll
+    template_input: InputTemplate
+    attributes:
+      get_args:
+        user_id: Sarah
+        run_id: conv_1234

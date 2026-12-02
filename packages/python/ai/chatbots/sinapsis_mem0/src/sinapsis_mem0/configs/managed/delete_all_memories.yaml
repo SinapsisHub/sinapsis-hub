@@ -1,0 +1,16 @@
+agent:
+  name: mem0_managed_delete_all_memories
+  description: Deletes all scoped memories from managed Mem0.
+
+templates:
+  - template_name: InputTemplate
+    class_name: InputTemplate
+    attributes: {}
+
+  - template_name: Mem0ManagedDeleteAll
+    class_name: Mem0ManagedDeleteAll
+    template_input: InputTemplate
+    attributes:
+      delete_args:
+        user_id: Sarah
+        run_id: conv_1234

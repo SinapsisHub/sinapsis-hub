@@ -1,0 +1,17 @@
+agent:
+  name: chat_history_reset_storage
+  description: Resets the configured chat history storage backend.
+
+templates:
+  - template_name: InputTemplate
+    class_name: InputTemplate
+    attributes: {}
+
+  - template_name: ChatHistoryReset
+    class_name: ChatHistoryReset
+    template_input: InputTemplate
+    attributes:
+      provider: sqlite
+      db_config:
+        db_path: "chat_history.sqlite3"
+        table: "chat"

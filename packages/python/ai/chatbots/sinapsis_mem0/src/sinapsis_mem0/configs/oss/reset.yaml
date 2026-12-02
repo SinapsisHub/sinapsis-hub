@@ -1,0 +1,30 @@
+agent:
+  name: mem0_oss_reset
+  description: Resets the OSS Mem0 storage backend.
+
+templates:
+  - template_name: InputTemplate
+    class_name: InputTemplate
+    attributes: {}
+
+  - template_name: Mem0OSSReset
+    class_name: Mem0OSSReset
+    template_input: InputTemplate
+    attributes:
+      memory_config:
+        vector_store:
+          provider: pgvector
+          config:
+            collection_name: mem0
+            user: myuser
+            password: mypass
+            host: localhost
+            port: 5432
+        llm:
+          provider: openai
+          config:
+            model: gpt-4.1-nano
+        embedder:
+          provider: openai
+          config:
+            model: text-embedding-3-small

@@ -1,0 +1,13 @@
+agent:
+  name: mem0_managed_reset
+  description: Resets the managed Mem0 client state.
+
+templates:
+  - template_name: InputTemplate
+    class_name: InputTemplate
+    attributes: {}
+
+  - template_name: Mem0ManagedReset
+    class_name: Mem0ManagedReset
+    template_input: InputTemplate
+    attributes: {}

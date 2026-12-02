@@ -28,7 +28,7 @@ class EndpointLLMInitArgs(LLMInitArgs):
         api_key (str | None): Optional API key override. Falls back to `LLM_API_KEY`.
     """
 
-    llm_model_name: str | None = None
+    llm_model_name: str
     base_url: str
     timeout: float = 120.0
     default_headers: dict[str, str] = Field(default_factory=dict)

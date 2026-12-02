@@ -1,0 +1,35 @@
+agent:
+  name: chat_history_fetch_messages_supabase
+  description: Fetches stored chat history from Supabase into the conversation packet messages.
+
+templates:
+  - template_name: InputTemplate
+    class_name: InputTemplate
+    attributes: {}
+
+  - template_name: LLMConversationInput
+    class_name: LLMConversationInput
+    template_input: InputTemplate
+    attributes:
+      prompt: I'm thinking about taking Barnaby for a run, do you think I'm ready given my training?
+      user_id: Sarah
+      session_id: conv_1234
+
+  - template_name: ChatHistoryFetch
+    class_name: ChatHistoryFetch
+    template_input: LLMConversationInput
+    attributes:
+      provider: supabase
+      db_config:
+        host: aws-0-<region>.pooler.supabase.com
+        port: 5432
+        user: postgres.<project-id>
+        password: <db password>
+        db_name: postgres
+        sslmode: require
+        table: "chat"
+      fetch_args:
+        limit: 10
+        offset: 0
+        order: asc
+        order_by: created_at

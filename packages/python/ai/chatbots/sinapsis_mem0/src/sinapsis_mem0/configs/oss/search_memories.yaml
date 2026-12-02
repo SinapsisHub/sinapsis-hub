@@ -1,0 +1,41 @@
+agent:
+  name: mem0_oss_search_memories
+  description: Searches OSS Mem0 for relevant memories.
+
+templates:
+  - template_name: InputTemplate
+    class_name: InputTemplate
+    attributes: {}
+
+  - template_name: LLMConversationInput
+    class_name: LLMConversationInput
+    template_input: InputTemplate
+    attributes:
+      prompt: I'm thinking about taking Barnaby for a run, do you think I'm ready given my training?
+      user_id: Sarah
+      run_id: conv_1234
+
+  - template_name: Mem0OSSSearch
+    class_name: Mem0OSSSearch
+    template_input: LLMConversationInput
+    attributes:
+      memory_config:
+        vector_store:
+          provider: pgvector
+          config:
+            collection_name: mem0
+            user: myuser
+            password: mypass
+            host: localhost
+            port: 5432
+        llm:
+          provider: openai
+          config:
+            model: gpt-4.1-nano
+        embedder:
+          provider: openai
+          config:
+            model: text-embedding-3-small
+      search_args:
+        limit: 100
+        threshold: 0.25

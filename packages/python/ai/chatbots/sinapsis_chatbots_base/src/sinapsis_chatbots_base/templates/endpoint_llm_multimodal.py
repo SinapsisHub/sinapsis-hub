@@ -4,7 +4,7 @@ from sinapsis.data_transport import DataContainer
 from sinapsis.template import OutputTypes, UIPropertiesMetadata
 from typing_extensions import override
 
-from sinapsis_chatbots_base.helpers.llm_conversation import image_array_to_data_uri
+from sinapsis_chatbots_base.helpers.llm_image_methods import image_array_to_data_uri
 from sinapsis_chatbots_base.helpers.tags import Tags
 from sinapsis_chatbots_base.templates.endpoint_llm_completion import EndpointLLMCompletion
 from sinapsis_chatbots_base.templates.llm_multimodal_base import LLMMultimodalTemplateBase

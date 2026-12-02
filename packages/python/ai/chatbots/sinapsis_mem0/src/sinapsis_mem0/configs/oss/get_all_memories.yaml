@@ -1,0 +1,33 @@
+agent:
+  name: mem0_oss_get_all_memories
+  description: Retrieves all scoped memories from OSS Mem0.
+
+templates:
+  - template_name: InputTemplate
+    class_name: InputTemplate
+    attributes: {}
+
+  - template_name: Mem0OSSGetAll
+    class_name: Mem0OSSGetAll
+    template_input: InputTemplate
+    attributes:
+      memory_config:
+        vector_store:
+          provider: pgvector
+          config:
+            collection_name: mem0
+            user: myuser
+            password: mypass
+            host: localhost
+            port: 5432
+        llm:
+          provider: openai
+          config:
+            model: gpt-4.1-nano
+        embedder:
+          provider: openai
+          config:
+            model: text-embedding-3-small
+      get_args:
+        user_id: Sarah
+        run_id: conv_1234

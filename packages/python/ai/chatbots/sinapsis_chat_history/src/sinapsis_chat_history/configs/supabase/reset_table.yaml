@@ -1,0 +1,22 @@
+agent:
+  name: chat_history_reset_storage_supabase
+  description: Resets the configured Supabase-backed chat history storage.
+
+templates:
+  - template_name: InputTemplate
+    class_name: InputTemplate
+    attributes: {}
+
+  - template_name: ChatHistoryReset
+    class_name: ChatHistoryReset
+    template_input: InputTemplate
+    attributes:
+      provider: supabase
+      db_config:
+        host: aws-0-<region>.pooler.supabase.com
+        port: 5432
+        user: postgres.<project-id>
+        password: <db password>
+        db_name: postgres
+        sslmode: require
+        table: "chat"

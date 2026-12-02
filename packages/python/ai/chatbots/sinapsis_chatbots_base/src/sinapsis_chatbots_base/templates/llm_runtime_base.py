@@ -1,7 +1,5 @@
 import gc
 
-import torch
-
 from sinapsis_chatbots_base.templates.llm_template_base import LLMTemplateBase
 
 
@@ -11,6 +9,7 @@ class LLMRuntimeBase(LLMTemplateBase):
     @staticmethod
     def clear_memory() -> None:
         """Run garbage collection and release GPU memory when available."""
+        import torch
         gc.collect()
         if torch.cuda.is_available():
             torch.cuda.empty_cache()

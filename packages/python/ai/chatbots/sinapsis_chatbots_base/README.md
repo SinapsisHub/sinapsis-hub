@@ -63,9 +63,24 @@ The manifest also defines development-only dependency groups: `dev` (`ruff`, `pr
 - **EndpointLLMMultiModal**: Sends text + image user turns to OpenAI-compatible multimodal endpoints.
 
 > [!NOTE]
-> `EndpointLLMCompletionWithMCP` is currently validated for llama.cpp served Qwen 3.5 models and other OpenAI-compatible endpoints may also work depending on tool-calling behavior.
+>  Ensure that you have downloaded the required models when using EndpointLLMCompletion
+>  e.g. with llama cpp server: 
+> ```bash 
+> llama-server --port 8080 -hf unsloth/Qwen3-4B-Thinking-2507-GGUF:Q4_K_M  --temp 0.6 --top-p 0.95 --top-k 20 --min-p 0 -c 32768
+> ````
+> or ollama server
+> ```bash
+>  ollama pull qwen3:4b-thinking-2507-q4_K_M
+> ```
+> and make sure that the server settings, e.g. model and base url, match in your agent config. 
+
 
 ## Example Agent
+
+Export your api key or set to an invalid string if not set: 
+```bash
+export LLM_API_KEY="not-valid"
+```
 
 The following is adapted directly from the package’s shipped [`streaming.yaml`](src/sinapsis_chatbots_base/configs/streaming.yaml) configuration. Save it as `my_chatbots_base_agent.yaml`. The example may require model checkpoints, input files, additional Template packages, or provider credentials as described in its configuration.
 
@@ -91,7 +106,7 @@ templates:
     template_input: LLMConversationInput
     attributes:
       init_args:
-        base_url: "http://127.0.0.1:8000/v1"
+        base_url: "http://127.0.0.1:8080/v1"
         llm_model_name: "Qwen/Qwen3-4B-Thinking-2507"
       completion_args:
         max_tokens: 1024
@@ -100,7 +115,7 @@ templates:
 ```
 
 ```bash
-sinx jobs run my_chatbots_base_agent.yaml
+sinx-venv jobs run my_chatbots_base_agent.yaml
 ```
 
 More configurations: [`llamacpp_server.yaml`](src/sinapsis_chatbots_base/configs/llamacpp_server.yaml), [`gemini_api.yaml`](src/sinapsis_chatbots_base/configs/gemini_api.yaml), [`openai_api.yaml`](src/sinapsis_chatbots_base/configs/openai_api.yaml), [`ollama_chat.yaml`](src/sinapsis_chatbots_base/configs/ollama_chat.yaml), [`vllm_server.yaml`](src/sinapsis_chatbots_base/configs/vllm_server.yaml), [`streaming.yaml`](src/sinapsis_chatbots_base/configs/streaming.yaml), [`multimodal.yaml`](src/sinapsis_chatbots_base/configs/multimodal.yaml), [`bedrock_mantle_openai.yaml`](src/sinapsis_chatbots_base/configs/bedrock_mantle_openai.yaml), [`ollama_with_mcp.yaml`](src/sinapsis_chatbots_base/configs/ollama_with_mcp.yaml), [`structured_outputs.yaml`](src/sinapsis_chatbots_base/configs/structured_outputs.yaml).

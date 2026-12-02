@@ -2,7 +2,7 @@
 name = "sinapsis-chatbots-base"
 description = "Sinapsis templates for shared chatbot foundations."
 requires-python = ">=3.13"
-version = "1.0.0"
+version = "1.0.2"
 authors = [
     { name = "Ariel Ruiz-Garcia", email = "ariel@sinapsis.tech" },
 ]
@@ -18,6 +18,9 @@ dependencies = [
 
 
 [project.optional-dependencies]
+infra = [
+    "sinapsis-infra>=0.1.0",
+]
 
 torch = [
     "torch>=2.6.0",
@@ -30,14 +33,20 @@ endpoint = [
 all = [
     "sinapsis-chatbots-base[torch]",
     "sinapsis-chatbots-base[endpoint]",
+    "sinapsis-chatbots-base[image]",
+]
+image = [
+    "pillow>=13.0.0",
 ]
 
 
 [project.urls]
 Homepage = "https://sinapsis.tech"
-Documentation = "https://docs.sinapsis.tech/docs"
-Tutorials = "https://docs.sinapsis.tech/tutorials"
-Repository = "https://github.com/SinapsisHub/sinapsis-hub.git"
+Documentation = "https://docs.sinapsis.tech/docs/latest"
+Tutorials = "https://docs.sinapsis.tech/docs/latest/tutorials"
+Repository = "https://github.com/SinapsisHub/sinapsis-hub"
+Issues = "https://github.com/SinapsisHub/sinapsis-hub/issues"
+Discord = "https://discord.gg/uuBqQqu2vS"
 
 
 [[tool.uv.index]]
@@ -107,3 +116,11 @@ build-backend = "hatchling.build"
 
 [tool.hatch.version]
 source = "vcs"
+
+[tool.sinapsis.release]
+registry = "pypi"
+source_visibility = "public"
+catalog_visibility = "PUBLIC"
+artifact_visibility = "PUBLIC"
+import_name = "sinapsis_chatbots_base"
+inspect_templates = true
