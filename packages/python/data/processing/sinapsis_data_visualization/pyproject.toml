@@ -1,6 +1,6 @@
 [project]
 name = "sinapsis-data-visualization"
-version = "1.0.0"
+version = "1.0.1"
 description = "Templates to perform visualization of data distributions and image annotations."
 requires-python = ">=3.13"
 
@@ -16,7 +16,6 @@ license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
 readme = "README.md"
 
 dependencies = [
-    "sinapsis>=1,<2",
     "numpy==1.26.4",
     "pandas>=2.2.3",
     "sinapsis>=1,<2",
@@ -73,7 +72,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/sinapsis_cloud"]
+packages = ["src/sinapsis_data_visualization"]
 
 [build-system]
 requires = ["hatchling>=1.27"]
@@ -88,3 +87,11 @@ Homepage = "https://sinapsis.tech"
 Documentation = "https://docs.sinapsis.tech/docs"
 Tutorials = "https://docs.sinapsis.tech/tutorials"
 Repository = "https://github.com/SinapsisHub/sinapsis-hub.git"
+
+[tool.sinapsis.release]
+registry = "pypi"
+source_visibility = "public"
+catalog_visibility = "PUBLIC"
+artifact_visibility = "PUBLIC"
+import_name = "sinapsis_data_visualization"
+inspect_templates = true

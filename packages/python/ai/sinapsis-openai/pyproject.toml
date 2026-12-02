@@ -2,7 +2,7 @@
 name = "sinapsis-openai"
 description = "sinapsis module to handle OpenAI modules for chat completion, image edition and creation, audio generation, among other tasks"
 requires-python = ">=3.13"
-version = "1.0.0"
+version = "1.0.1"
 authors = [
     { name = "Ariel Ruiz-Garcia", email = "ariel@sinapsis.tech" },
 ]
@@ -124,3 +124,11 @@ build-backend = "hatchling.build"
 
 [tool.hatch.version]
 source = "vcs"
+
+[tool.sinapsis.release]
+registry = "pypi"
+source_visibility = "public"
+catalog_visibility = "PUBLIC"
+artifact_visibility = "PUBLIC"
+import_name = "sinapsis_openai"
+inspect_templates = true

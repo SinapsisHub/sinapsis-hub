@@ -2,7 +2,7 @@
 import importlib
 from typing import Callable, cast
 
-from sinapsis.template import _import_template_package
+from sinapsis.templates import _import_template_package
 
 _root_lib_path = "sinapsis_openai.templates"
 

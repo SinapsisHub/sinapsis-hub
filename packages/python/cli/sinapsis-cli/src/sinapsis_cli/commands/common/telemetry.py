@@ -18,8 +18,8 @@ from sinapsis_cli.telemetry.core import (
     set_consent,
     stored_consent,
 )
-from sinapsis_cli.telemetry.transport import publish_pending, queue_status
 from sinapsis_cli.telemetry.scheduler import install_scheduler, remove_scheduler, scheduler_status
+from sinapsis_cli.telemetry.transport import publish_pending, queue_status
 
 app = typer.Typer(name="telemetry", no_args_is_help=True, help="Control and inspect optional CLI telemetry.")
 
@@ -72,9 +72,7 @@ def enable(ctx: typer.Context) -> None:
 
 
 @app.command()
-def disable(
-    clear: bool = typer.Option(False, "--clear", help="Also delete locally retained events."),
-) -> None:
+def disable(clear: bool = typer.Option(False, "--clear", help="Also delete locally retained events.")) -> None:
     """Opt out; optionally delete locally collected event history."""
     set_consent(False)
     try:
@@ -103,7 +101,7 @@ def info() -> None:
     else:
         typer.echo("None. Run `sinx config telemetry preview` for an unsaved example.")
     typer.echo("\nLast successfully transmitted payload:")
-    _print_json(queue_status()['last_sent'])
+    _print_json(queue_status()["last_sent"])
 
 
 @app.command()
@@ -138,13 +136,13 @@ def clear(yes: bool = typer.Option(False, "--yes", "-y")) -> None:
     typer.echo(f"Deleted {clear_events()} local events.")
 
 
-@app.command('last-sent')
+@app.command("last-sent")
 def last_sent() -> None:
     """Display the actual acknowledged payload and server-acceptance timestamp."""
-    _print_json(queue_status()['last_sent'])
+    _print_json(queue_status()["last_sent"])
 
 
-@app.command('send')
+@app.command("send")
 def send() -> None:
     """Diagnostic only: the OS scheduler publishes hourly without CLI use."""
     typer.echo(f"Acknowledged {publish_pending()} events.")

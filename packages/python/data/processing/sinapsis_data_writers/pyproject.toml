@@ -1,6 +1,6 @@
 [project]
 name = "sinapsis-data-writers"
-version = "1.0.0"
+version = "1.0.1"
 description = "Templates to write DataContainer content to file."
 
 requires-python = ">=3.13"
@@ -80,7 +80,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/sinapsis_cloud"]
+packages = ["src/sinapsis_data_writers"]
 
 [build-system]
 requires = ["hatchling>=1.27"]
@@ -95,3 +95,11 @@ Homepage = "https://sinapsis.tech"
 Documentation = "https://docs.sinapsis.tech/docs"
 Tutorials = "https://docs.sinapsis.tech/tutorials"
 Repository = "https://github.com/SinapsisHub/sinapsis-hub.git"
+
+[tool.sinapsis.release]
+registry = "pypi"
+source_visibility = "public"
+catalog_visibility = "PUBLIC"
+artifact_visibility = "PUBLIC"
+import_name = "sinapsis_data_writers"
+inspect_templates = true

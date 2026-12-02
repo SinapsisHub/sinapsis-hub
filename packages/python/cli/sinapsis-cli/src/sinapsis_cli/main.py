@@ -130,9 +130,13 @@ def run(arguments: list[str] | None = None, *, prog_name: str = "sinx") -> None:
         try:
             from sinapsis_cli.telemetry.collector import spawn_collector
 
-            spawn_collector(remaining, backend=backend, outcome=outcome,
-                            duration_ms=int((time.monotonic()-started)*1000),
-                            venv=execution.profile.venv if 'execution' in locals() else None)
+            spawn_collector(
+                remaining,
+                backend=backend,
+                outcome=outcome,
+                duration_ms=int((time.monotonic() - started) * 1000),
+                venv=execution.profile.venv if "execution" in locals() else None,
+            )
         except Exception:  # noqa: BLE001
             pass  # Optional telemetry must not alter command behavior.
 

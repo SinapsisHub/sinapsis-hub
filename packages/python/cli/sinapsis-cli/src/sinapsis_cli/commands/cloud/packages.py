@@ -5,8 +5,6 @@ arguments, or logs. Login validates the scoped token against Cloud first and
 then passes it to uv via stdin using the OS-native credential storage preview.
 """
 
-from __future__ import annotations
-
 import asyncio
 import json
 import os
@@ -14,12 +12,11 @@ import re
 import subprocess
 import urllib.error
 import urllib.request
+from pathlib import Path
 from urllib.parse import urlsplit
 
 import typer
-
-from sinapsis_contracts.cloud_api.paths import PACKAGE_PATHS
-
+from sinapsis_contracts.cloud_api.paths import PACKAGE_INDEX_PATHS
 
 app = typer.Typer(name="packages", help="Sinapsis package-index authentication and setup.", no_args_is_help=True)
 
@@ -57,7 +54,7 @@ def _verify_key(registry: str, key: str, cloud_url: str) -> None:
     if not re.fullmatch(r"sk_[A-Za-z0-9_-]{8,192}", key):
         raise typer.BadParameter("A scoped Sinapsis API key is required")
     request = urllib.request.Request(
-        cloud_url.rstrip("/") + PACKAGE_PATHS.index_list,
+        cloud_url.rstrip("/") + PACKAGE_INDEX_PATHS.base + PACKAGE_INDEX_PATHS.list,
         data=json.dumps({"registry": registry}).encode(),
         headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
         method="POST",
@@ -79,12 +76,9 @@ async def _issue_read_key(ctx: typer.Context, registry: str) -> str:
     try:
         async with create_api_client(get_execution_context(ctx)) as client:
             response = await client.api_keys.generate(
-                f"uv:{registry}",
-                scopes=["packages:read"],
-                agent_ids=[],
-                all_user_agents=False,
+                f"uv:{registry}", scopes=["packages:read"], agent_ids=[], all_user_agents=False
             )
-    except Exception as error:
+    except Exception:
         # SDK exceptions can include request context; do not display them.
         raise typer.BadParameter("Unable to issue package key; run sinx-cloud configure first") from None
     return response.api_key
@@ -162,3 +156,48 @@ def indexes() -> None:
         "Example: uv add sinapsis-sub-agents --index sinapsis-community=https://community.pypi.sinapsis.tech/simple/"
     )
     typer.echo("Use explicit index/source pinning for private packages and third-party patches.")
+
+
+@app.command("publish")
+def publish_package(
+    project: Path = typer.Argument(Path("."), help="Package directory, or a path inside sinapsis-hub for batch mode."),
+    register_only: bool = typer.Option(
+        False, "--register-only", help="Register existing official PyPI releases without uploading."
+    ),
+    dry_run: bool = typer.Option(
+        False, "--dry-run", help="Inspect/validate a single release, or preview a batch plan."
+    ),
+    pypi_wheel: str | None = typer.Option(
+        None, "--pypi-wheel", help="Select the published PyPI wheel for one release."
+    ),
+    all_packages: bool = typer.Option(False, "--all", help="Reconcile all enrolled package versions in the monorepo."),
+    changed: bool = typer.Option(False, "--changed", help="Reconcile versioned packages changed since --base."),
+    base: str | None = typer.Option(None, "--base", help="Git revision used with --changed."),
+    head: str = typer.Option("HEAD", "--head", help="Comparison revision for --changed (default HEAD)."),
+    yes: bool = typer.Option(False, "--yes", help="Apply a reviewed batch plan without confirmation."),
+) -> None:
+    """Publish one package or reconcile a Git-selected batch using Cloud state."""
+    from sinapsis_cli.commands.cloud.package_publishing import execute_publish, execute_publish_batch
+
+    try:
+        if all_packages or changed:
+            if pypi_wheel:
+                raise ValueError("--pypi-wheel can only select one package")
+            result = execute_publish_batch(
+                project,
+                all_packages=all_packages,
+                changed=changed,
+                base=base,
+                head=head,
+                register_only=register_only,
+                dry_run=dry_run,
+                yes=yes,
+            )
+        else:
+            if base is not None or head != "HEAD" or yes:
+                raise ValueError("--base, --head and --yes require --all or --changed")
+            result = execute_publish(project, register_only=register_only, dry_run=dry_run, pypi_wheel=pypi_wheel)
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
+        typer.echo(f"Publishing failed: {error}", err=True)
+        raise typer.Exit(code=1) from None
+    typer.echo(result)
