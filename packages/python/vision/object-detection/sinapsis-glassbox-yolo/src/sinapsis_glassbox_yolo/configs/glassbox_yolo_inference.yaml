@@ -1,0 +1,42 @@
+agent:
+  name: glassbox_yolo_inference
+  description: Detect objects with official YOLO11s weights and save annotated baseline
+    images.
+  attributes:
+    agent_mode: generator
+
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: FolderImageDatasetCV2
+  class_name: FolderImageDatasetCV2
+  template_input: InputTemplate
+  attributes:
+    root_dir: /root/data/dir/
+    data_dir: my_images/
+    pattern: '**/*'
+    shuffle_data: false
+    samples_to_load: -1
+    load_on_init: false
+
+- template_name: GlassboxYOLOInference
+  class_name: GlassboxYOLOInference
+  template_input: FolderImageDatasetCV2
+  attributes:
+    weights: yolo11s
+    conf_threshold: 0.25
+    device: cpu
+    batch_size: 8
+- template_name: BBoxDrawer
+  class_name: BBoxDrawer
+  template_input: GlassboxYOLOInference
+  attributes:
+    draw_confidence: true
+    draw_extra_labels: true
+- template_name: ImageSaver
+  class_name: ImageSaver
+  template_input: BBoxDrawer
+  attributes:
+    save_dir: output/baseline
+    root_dir: dataset

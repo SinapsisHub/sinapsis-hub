@@ -1,0 +1,12 @@
+agent:
+  name: glassbox_yolo_export
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Export
+  class_name: GlassboxYOLOExport
+  template_input: InputTemplate
+  attributes:
+    weights: yolo11n
+    output: output/yolo11n.onnx

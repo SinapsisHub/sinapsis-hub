@@ -1,0 +1,61 @@
+agent:
+  name: glassbox_yolo_train_val_inference
+  description: Fine-tune, validate, export and run the trained detector on a folder
+    of images.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: GlassboxYOLOTrain
+  class_name: GlassboxYOLOTrain
+  template_input: InputTemplate
+  attributes:
+    config:
+      data: dataset/data.yaml
+      epochs: 50
+      project: runs
+      name: my_detector
+      model: yolo11s.yaml
+      extra:
+        nc: 2
+      pretrained: yolo11s
+      workers: 0
+- template_name: GlassboxYOLOVal
+  class_name: GlassboxYOLOVal
+  template_input: GlassboxYOLOTrain
+  attributes:
+    weights_generic_key: GlassboxYOLOTrain
+    data: dataset/data.yaml
+- template_name: Export
+  class_name: GlassboxYOLOExport
+  template_input: GlassboxYOLOVal
+  attributes:
+    weights_generic_key: GlassboxYOLOTrain
+    output: output/my_detector.onnx
+- template_name: FolderImageDatasetCV2
+  class_name: FolderImageDatasetCV2
+  template_input: Export
+  attributes:
+    root_dir: /root/data/dir/
+    data_dir: my_images/
+    pattern: '**/*'
+    shuffle_data: false
+    samples_to_load: -1
+    load_on_init: false
+- template_name: GlassboxYOLOInference
+  class_name: GlassboxYOLOInference
+  template_input: FolderImageDatasetCV2
+  attributes:
+    weights_generic_key: GlassboxYOLOTrain
+- template_name: BBoxDrawer
+  class_name: BBoxDrawer
+  template_input: GlassboxYOLOInference
+  attributes:
+    draw_confidence: true
+    draw_extra_labels: true
+- template_name: ImageSaver
+  class_name: ImageSaver
+  template_input: BBoxDrawer
+  attributes:
+    save_dir: output/fine_tuned
+    root_dir: dataset

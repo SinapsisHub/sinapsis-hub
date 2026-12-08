@@ -1,0 +1,14 @@
+agent:
+  name: glassbox_yolo_validation
+  description: Evaluate a trained glassbox-yolo checkpoint on the validation split.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: GlassboxYOLOVal
+  class_name: GlassboxYOLOVal
+  template_input: InputTemplate
+  attributes:
+    weights: runs/my_detector/train/weights/best.pt
+    data: dataset/data.yaml
+    per_class: true
