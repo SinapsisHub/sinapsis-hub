@@ -102,6 +102,7 @@ def _register_packages(app: typer.Typer, execution: ExecutionContext) -> None:
     """Provide native uv credential integration for Cloud users."""
     del execution
     from sinapsis_cli.commands.cloud import packages
+
     app.add_typer(packages.app, name="packages", rich_help_panel=DEV_PANEL)
 
 

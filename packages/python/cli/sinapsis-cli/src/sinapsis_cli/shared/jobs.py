@@ -1,17 +1,9 @@
 """Shared job helpers for the Sinapsis CLI."""
 
-
 import typer
 
 from sinapsis_cli.execution import ExecutionContext
-from sinapsis_cli.state import (
-    JobRecord,
-    clear_jobs,
-    clear_state,
-    get_job,
-    get_last_job_id,
-    list_jobs,
-)
+from sinapsis_cli.state import JobRecord, clear_jobs, clear_state, get_job, get_last_job_id, list_jobs
 
 
 def resolve_job_id(job_id: str | None, *, profile_name: str) -> str:
@@ -61,8 +53,7 @@ def get_job_record(job_id: str, *, profile_name: str) -> JobRecord:
 
     if record.profile is None:
         typer.echo(
-            f"Job {job_id!r} predates profile-scoped history and could not be mapped safely to a profile.",
-            err=True,
+            f"Job {job_id!r} predates profile-scoped history and could not be mapped safely to a profile.", err=True
         )
         raise typer.Exit(code=1)
 

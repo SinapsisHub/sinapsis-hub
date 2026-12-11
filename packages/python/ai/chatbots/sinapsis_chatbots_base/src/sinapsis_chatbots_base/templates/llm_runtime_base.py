@@ -10,6 +10,7 @@ class LLMRuntimeBase(LLMTemplateBase):
     def clear_memory() -> None:
         """Run garbage collection and release GPU memory when available."""
         import torch
+
         gc.collect()
         if torch.cuda.is_available():
             torch.cuda.empty_cache()

@@ -14,12 +14,7 @@ app = typer.Typer(name="files", help="Manage files.", no_args_is_help=True)
 def upload(
     ctx: typer.Context,
     file: Path = typer.Argument(
-        ...,
-        exists=True,
-        file_okay=True,
-        dir_okay=False,
-        readable=True,
-        help="Path to the file to upload.",
+        ..., exists=True, file_okay=True, dir_okay=False, readable=True, help="Path to the file to upload."
     ),
 ) -> None:
     """Upload a file to the selected Sinapsis API profile."""
@@ -104,12 +99,7 @@ def fetch(
 
 
 async def _get_staging_file(
-    agent_id: str,
-    file_id: str,
-    output: Path,
-    *,
-    execution: ExecutionContext,
-    api_url: str | None = None,
+    agent_id: str, file_id: str, output: Path, *, execution: ExecutionContext, api_url: str | None = None
 ) -> None:
     """Fetch an agent staging file from a profile API."""
     async with create_api_client(execution, api_url=api_url) as client:

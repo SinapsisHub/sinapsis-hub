@@ -103,10 +103,7 @@ def _make_recurrence(
     else:
         if every_hours is None or every_hours <= 0:
             raise typer.BadParameter("--every-hours must be a positive whole number")
-        fields.update(
-            schedule_type=ScheduleType.INTERVAL,
-            interval_seconds=every_hours * SETTINGS.seconds_per_hour,
-        )
+        fields.update(schedule_type=ScheduleType.INTERVAL, interval_seconds=every_hours * SETTINGS.seconds_per_hour)
 
     try:
         return ScheduleFields.model_validate(fields)
@@ -131,12 +128,7 @@ def _optional_recurrence(
     if timezone is None:
         raise typer.BadParameter("Specify --timezone when replacing a recurrence")
     return _make_recurrence(
-        once=once,
-        daily=daily,
-        weekly=weekly,
-        every_hours=every_hours,
-        weekday=weekday,
-        timezone=timezone,
+        once=once, daily=daily, weekly=weekly, every_hours=every_hours, weekday=weekday, timezone=timezone
     )
 
 
@@ -176,11 +168,7 @@ def _print_schedule_page(page: SchedulePage) -> None:
         table.add_column(heading)
     for item in page.items:
         table.add_row(
-            item.name,
-            str(item.id),
-            item.status.value,
-            item.schedule_type.value,
-            _format_time(item.next_run_at),
+            item.name, str(item.id), item.status.value, item.schedule_type.value, _format_time(item.next_run_at)
         )
     Console().print(table)
 
@@ -231,9 +219,7 @@ async def resolve_schedule_selection(agents_resource, profile: str, agent_id: UU
 def create_app(execution: ExecutionContext) -> typer.Typer:
     """Build the ``jobs schedule`` command group for the current Cloud profile."""
     app = typer.Typer(
-        name="schedule",
-        help="Schedule saved agent versions and manage recurring jobs.",
-        no_args_is_help=True,
+        name="schedule", help="Schedule saved agent versions and manage recurring jobs.", no_args_is_help=True
     )
 
     @app.command("create")
@@ -253,12 +239,7 @@ def create_app(execution: ExecutionContext) -> typer.Typer:
     ) -> None:
         """Schedule an existing, saved agent version; do not submit YAML directly."""
         recurrence = _make_recurrence(
-            once=once,
-            daily=daily,
-            weekly=weekly,
-            every_hours=every_hours,
-            weekday=weekday,
-            timezone=timezone,
+            once=once, daily=daily, weekly=weekly, every_hours=every_hours, weekday=weekday, timezone=timezone
         )
 
         async def operation() -> None:
@@ -281,9 +262,7 @@ def create_app(execution: ExecutionContext) -> typer.Typer:
         asyncio.run(operation())
 
     @app.command("list")
-    def list_schedules(
-        limit: int = typer.Option(SETTINGS.default_list_limit, "--limit", min=1, max=200),
-    ) -> None:
+    def list_schedules(limit: int = typer.Option(SETTINGS.default_list_limit, "--limit", min=1, max=200)) -> None:
         """List schedules owned by the current Cloud user."""
 
         async def operation() -> None:
@@ -317,12 +296,7 @@ def create_app(execution: ExecutionContext) -> typer.Typer:
     ) -> None:
         """Rename a schedule or replace its complete recurrence definition."""
         recurrence = _optional_recurrence(
-            once=once,
-            daily=daily,
-            weekly=weekly,
-            every_hours=every_hours,
-            weekday=weekday,
-            timezone=timezone,
+            once=once, daily=daily, weekly=weekly, every_hours=every_hours, weekday=weekday, timezone=timezone
         )
         if name is None and recurrence is None:
             raise typer.BadParameter("Provide --name or a new recurrence")

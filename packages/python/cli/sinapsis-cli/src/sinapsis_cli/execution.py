@@ -67,8 +67,7 @@ def create_api_client(
 
     if execution.profile.backend == ExecutionBackend.CLOUD:
         return CloudSinapsisAPIClient(
-            config=build_api_config(execution, api_url=api_url),
-            credential_store=create_credential_store(),
+            config=build_api_config(execution, api_url=api_url), credential_store=create_credential_store()
         )
 
     raise ValueError(f"Unsupported profile type: {execution.profile.type!r}")

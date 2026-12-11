@@ -99,11 +99,7 @@ def _configure_local_venv(cli_config: CLIConfig, profile: Profile) -> None:
     venv = typer.prompt("Virtual environment", default=profile.venv or DEFAULT_VENV)
 
     cli_config.profiles[profile.name] = Profile(
-        name=profile.name,
-        backend=profile.backend,
-        venv=venv,
-        authenticated=False,
-        command_sets=profile.command_sets,
+        name=profile.name, backend=profile.backend, venv=venv, authenticated=False, command_sets=profile.command_sets
     )
     typer.echo()
 

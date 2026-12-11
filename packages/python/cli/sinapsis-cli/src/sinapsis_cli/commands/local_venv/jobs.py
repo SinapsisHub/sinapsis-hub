@@ -22,27 +22,15 @@ def create_app(execution: ExecutionContext) -> typer.Typer:
     Returns:
         Typer application containing direct-local job commands.
     """
-    app = typer.Typer(
-        name="jobs",
-        help="Run and manage jobs in the local virtual environment.",
-        no_args_is_help=True,
-    )
+    app = typer.Typer(name="jobs", help="Run and manage jobs in the local virtual environment.", no_args_is_help=True)
 
     @app.command()
     def run(
         agent_definition: Path = typer.Argument(
-            ...,
-            exists=True,
-            file_okay=True,
-            dir_okay=False,
-            readable=True,
-            help="Path to the agent definition.",
+            ..., exists=True, file_okay=True, dir_okay=False, readable=True, help="Path to the agent definition."
         ),
         save_dir: Path = typer.Option(
-            Path("results"),
-            "--save-dir",
-            "-o",
-            help="Directory where results and artifacts are saved.",
+            Path("results"), "--save-dir", "-o", help="Directory where results and artifacts are saved."
         ),
         print_only: bool = typer.Option(False, "--print-only", help="Print results instead of saving artifacts."),
     ) -> None:

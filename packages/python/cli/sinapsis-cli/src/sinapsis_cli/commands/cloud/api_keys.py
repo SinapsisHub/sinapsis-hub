@@ -63,23 +63,12 @@ def create(
     agent_id: list[str] | None = typer.Option(None, "--agent-id", help="Allowed agent UUID; repeatable."),
     all_user_agents: bool = typer.Option(False, "--all-user-agents", help="Dynamically allow owned agents."),
     expire: str | None = typer.Option(
-        None,
-        "--expire",
-        help="Expiry: 7d, 12h, 30m, or timezone-aware ISO 8601. Defaults to 90d; max 365d.",
+        None, "--expire", help="Expiry: 7d, 12h, 30m, or timezone-aware ISO 8601. Defaults to 90d; max 365d."
     ),
 ) -> None:
     """Create a scoped API key; its secret is shown only once."""
     expires_at = _parse_expiration(expire)
-    asyncio.run(
-        _create_key(
-            get_execution_context(ctx),
-            name,
-            scope,
-            agent_id,
-            all_user_agents,
-            expires_at=expires_at,
-        )
-    )
+    asyncio.run(_create_key(get_execution_context(ctx), name, scope, agent_id, all_user_agents, expires_at=expires_at))
 
 
 async def _create_key(
@@ -93,11 +82,7 @@ async def _create_key(
 ) -> None:
     async with create_api_client(execution) as client:
         response = await client.api_keys.generate(
-            name,
-            scopes=scope,
-            agent_ids=agent_id or [],
-            all_user_agents=all_user_agents,
-            expires_at=expires_at,
+            name, scopes=scope, agent_ids=agent_id or [], all_user_agents=all_user_agents, expires_at=expires_at
         )
     typer.echo(f"API Key {response.api_key_name!r} created (ID: {response.metadata.id}).")
     expires = response.metadata.expires_at
@@ -114,10 +99,7 @@ def copy(ctx: typer.Context, masked_api_key: str = typer.Option(..., prompt=True
 
 async def _copy_key(execution: ExecutionContext, masked_api_key: str) -> None:
     del execution, masked_api_key
-    typer.echo(
-        "API key values are only shown at creation. Create a replacement key and revoke the old one.",
-        err=True,
-    )
+    typer.echo("API key values are only shown at creation. Create a replacement key and revoke the old one.", err=True)
     raise typer.Exit(code=1)
 
 

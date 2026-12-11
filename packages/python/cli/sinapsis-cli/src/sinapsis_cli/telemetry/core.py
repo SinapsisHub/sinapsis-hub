@@ -321,7 +321,11 @@ def record_inventory_if_due(*, venv: Path | None = None, force: bool = False) ->
                     ("environment.inventory", source),
                 ).fetchone()
                 connection.close()
-                if row and (datetime.now(UTC) - datetime.fromisoformat(row[0])).total_seconds() < INVENTORY_INTERVAL_SECONDS:
+                if (
+                    row
+                    and (datetime.now(UTC) - datetime.fromisoformat(row[0])).total_seconds()
+                    < INVENTORY_INTERVAL_SECONDS
+                ):
                     return False
         except (OSError, sqlite3.Error, ValueError):
             pass

@@ -87,10 +87,7 @@ def _terraform_value(root: Path, name: str) -> Any:
     if configured:
         infra = Path(configured).expanduser().resolve()
     else:
-        candidates = (
-            root / "platform/backend/sinapsis-pypi/infra",
-            root / "platform/deployment/sinapsis-pypi/infra",
-        )
+        candidates = (root / "platform/backend/sinapsis-pypi/infra", root / "platform/deployment/sinapsis-pypi/infra")
         infra = next((candidate for candidate in candidates if candidate.is_dir()), candidates[0])
     if not infra.is_dir():
         raise ValueError(

@@ -76,9 +76,7 @@ def create(
     api_url: str | None = typer.Option(None, "--api-url", help="API URL for API-backed profiles."),
     venv: str | None = typer.Option(None, "--venv", help="Virtual environment for local-venv profiles."),
     command_set: list[str] | None = typer.Option(
-        None,
-        "--command-set",
-        help="Additional command-set provider. Repeat for multiple providers.",
+        None, "--command-set", help="Additional command-set provider. Repeat for multiple providers."
     ),
 ) -> None:
     """Create or replace an execution profile."""
@@ -127,9 +125,7 @@ def create(
 
 
 @app.command("default")
-def set_default(
-    name: str = typer.Argument(..., help="Profile to use when none is specified."),
-) -> None:
+def set_default(name: str = typer.Argument(..., help="Profile to use when none is specified.")) -> None:
     """Set the default execution profile."""
     try:
         set_default_profile(name)

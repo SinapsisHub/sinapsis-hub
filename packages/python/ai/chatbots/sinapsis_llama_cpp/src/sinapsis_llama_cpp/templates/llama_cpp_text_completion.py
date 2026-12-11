@@ -31,11 +31,12 @@ class LLMRuntimeCPPBase(LLMRuntimeBase):
     @staticmethod
     def clear_memory() -> None:
         import gc
+
         gc.collect()
 
     def clear_model(self) -> None:
         """Release the loaded runtime backend, if any."""
-        if  self.llm is not None:
+        if self.llm is not None:
             self.llm.close()
             self.llm = None
 

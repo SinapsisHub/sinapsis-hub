@@ -27,8 +27,7 @@ async def selection_scope(execution: ExecutionContext, client) -> str:
     token = await client._auth.get_access_token()
     principal = _principal_id(token)
     canonical = json.dumps(
-        [execution.profile_name, execution.api_url.rstrip("/").lower(), principal],
-        separators=(",", ":"),
+        [execution.profile_name, execution.api_url.rstrip("/").lower(), principal], separators=(",", ":")
     )
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 

@@ -6,11 +6,7 @@ import typer
 
 from ._templates_render import display_all, display_single_template_info, print_config
 
-app = typer.Typer(
-    name="templates",
-    help="Inspect templates available in the local environment.",
-    no_args_is_help=True,
-)
+app = typer.Typer(name="templates", help="Inspect templates available in the local environment.", no_args_is_help=True)
 
 
 class OutputFormat(str, Enum):
@@ -28,9 +24,7 @@ def docstring(template_name: str = typer.Argument(..., help="The name of the tem
 
 
 @app.command("show-all")
-def all_names(
-    names_only: bool = typer.Option(False, "--names-only", help="Show only template names."),
-) -> None:
+def all_names(names_only: bool = typer.Option(False, "--names-only", help="Show only template names.")) -> None:
     """Show locally installed templates."""
     display_all(names_only)
 

@@ -3,8 +3,7 @@ from dataclasses import asdict, is_dataclass
 from io import BytesIO
 from typing import Any
 
-from PIL import Image 
-
+from PIL import Image
 
 
 def image_array_to_base64(image_array: Any, fmt: str = "JPEG") -> str:

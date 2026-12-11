@@ -49,13 +49,7 @@ LOGO = [
 
 # sinapsis brand gradient:
 # cyan → blue → indigo → violet → purple
-GRADIENT = [
-    (0.00, "#38B6FF"),
-    (0.25, "#3978F6"),
-    (0.50, "#4650E8"),
-    (0.75, "#7248E8"),
-    (1.00, "#A855F7"),
-]
+GRADIENT = [(0.00, "#38B6FF"), (0.25, "#3978F6"), (0.50, "#4650E8"), (0.75, "#7248E8"), (1.00, "#A855F7")]
 
 
 def _hex_to_rgb(color: str) -> tuple[int, int, int]:

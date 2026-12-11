@@ -170,23 +170,10 @@ def legacy_mode_for_backend(backend: ExecutionBackend) -> str:
 def _default_profiles() -> dict[str, Profile]:
     """Return the built-in execution profiles."""
     return {
-        "local": Profile(
-            name="local",
-            backend=ExecutionBackend.LOCAL_VENV,
-            venv=DEFAULT_VENV,
-            authenticated=False,
-        ),
-        "cloud": Profile(
-            name="cloud",
-            backend=ExecutionBackend.CLOUD,
-            api_url=DEFAULT_CLOUD_URL,
-            authenticated=True,
-        ),
+        "local": Profile(name="local", backend=ExecutionBackend.LOCAL_VENV, venv=DEFAULT_VENV, authenticated=False),
+        "cloud": Profile(name="cloud", backend=ExecutionBackend.CLOUD, api_url=DEFAULT_CLOUD_URL, authenticated=True),
         "local-api": Profile(
-            name="local-api",
-            backend=ExecutionBackend.LOCAL_API,
-            api_url=DEFAULT_LOCAL_URL,
-            authenticated=False,
+            name="local-api", backend=ExecutionBackend.LOCAL_API, api_url=DEFAULT_LOCAL_URL, authenticated=False
         ),
     }
 
@@ -236,10 +223,7 @@ def save_config(config: CLIConfig) -> None:
     profiles: dict[str, dict[str, Any]] = {}
 
     for name, profile in config.profiles.items():
-        profile_data: dict[str, Any] = {
-            "backend": profile.backend.value,
-            "authenticated": profile.authenticated,
-        }
+        profile_data: dict[str, Any] = {"backend": profile.backend.value, "authenticated": profile.authenticated}
 
         if profile.api_url is not None:
             profile_data["api_url"] = profile.api_url.rstrip("/")

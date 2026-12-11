@@ -66,8 +66,7 @@ class ResultWriter:
 
             metadata_path = result_dir / f"{prefix}.json"
             metadata_path.write_text(
-                json.dumps(metadata, indent=2, ensure_ascii=False, default=_json_value) + "\n",
-                encoding="utf-8",
+                json.dumps(metadata, indent=2, ensure_ascii=False, default=_json_value) + "\n", encoding="utf-8"
             )
 
             written.append(metadata_path)
@@ -102,8 +101,7 @@ class ResultWriter:
 
         metadata_path = result_dir / f"{prefix}.json"
         metadata_path.write_text(
-            json.dumps(metadata, indent=2, ensure_ascii=False, default=_json_value) + "\n",
-            encoding="utf-8",
+            json.dumps(metadata, indent=2, ensure_ascii=False, default=_json_value) + "\n", encoding="utf-8"
         )
 
         return [metadata_path, *artifacts]
@@ -140,8 +138,7 @@ class ResultWriter:
         if generic_data:
             path = result_dir / f"{prefix}_generic.json"
             path.write_text(
-                json.dumps(generic_data, indent=2, ensure_ascii=False, default=_json_value) + "\n",
-                encoding="utf-8",
+                json.dumps(generic_data, indent=2, ensure_ascii=False, default=_json_value) + "\n", encoding="utf-8"
             )
             written.append(path)
 
@@ -153,12 +150,7 @@ class ResultWriter:
 
         if payload is not None:
             path = self._write_payload(
-                payload,
-                packet=packet,
-                group_name=group_name,
-                index=index,
-                result_dir=result_dir,
-                prefix=prefix,
+                payload, packet=packet, group_name=group_name, index=index, result_dir=result_dir, prefix=prefix
             )
 
             if path is not None:
@@ -169,21 +161,13 @@ class ResultWriter:
         path = result_dir / f"{prefix}_{group_name}_{index:03d}.json"
 
         path.write_text(
-            json.dumps(_json_value(packet), indent=2, ensure_ascii=False, default=_json_value) + "\n",
-            encoding="utf-8",
+            json.dumps(_json_value(packet), indent=2, ensure_ascii=False, default=_json_value) + "\n", encoding="utf-8"
         )
 
         return [path]
 
     def _write_payload(
-        self,
-        payload: Any,
-        *,
-        packet: Any,
-        group_name: str,
-        index: int,
-        result_dir: Path,
-        prefix: str,
+        self, payload: Any, *, packet: Any, group_name: str, index: int, result_dir: Path, prefix: str
     ) -> Path | None:
         """Write a packet payload using the most appropriate representation."""
         suffix = _extension_for(packet, payload, group_name)
@@ -249,18 +233,7 @@ def _find_payload(packet: Any) -> Any:
     Packet implementations can differ, so inspect their dataclass/model
     fields rather than requiring the CLI to know every packet schema.
     """
-    preferred_names = (
-        "data",
-        "payload",
-        "content",
-        "value",
-        "bytes",
-        "file",
-        "path",
-        "image",
-        "audio",
-        "text",
-    )
+    preferred_names = ("data", "payload", "content", "value", "bytes", "file", "path", "image", "audio", "text")
 
     values = _object_values(packet)
 

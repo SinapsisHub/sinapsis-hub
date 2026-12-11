@@ -34,26 +34,16 @@ def create_app(execution: ExecutionContext) -> typer.Typer:
     @app.command()
     def run(
         agent_definition: Path = typer.Argument(
-            ...,
-            exists=True,
-            file_okay=True,
-            dir_okay=False,
-            readable=True,
-            help="Path to the agent definition.",
+            ..., exists=True, file_okay=True, dir_okay=False, readable=True, help="Path to the agent definition."
         ),
         wait: bool = typer.Option(False, "--wait", help="Wait for the job to finish and retrieve its result."),
         result: bool = typer.Option(False, "--result", help="Retrieve the result after submission."),
         stream: bool = typer.Option(False, "--stream", help="Stream results until the job finishes."),
         refresh: bool = typer.Option(
-            False,
-            "--refresh",
-            help="Refresh the result from the API instead of using a local result.",
+            False, "--refresh", help="Refresh the result from the API instead of using a local result."
         ),
         save_dir: Path = typer.Option(
-            Path("results"),
-            "--save-dir",
-            "-o",
-            help="Directory where results and artifacts are saved.",
+            Path("results"), "--save-dir", "-o", help="Directory where results and artifacts are saved."
         ),
         print_only: bool = typer.Option(False, "--print-only", help="Print results instead of saving artifacts."),
     ) -> None:
@@ -95,33 +85,21 @@ def create_app(execution: ExecutionContext) -> typer.Typer:
         job_id: str | None = typer.Argument(None, help="ID of the job. Defaults to this profile's most recent job."),
         refresh: bool = typer.Option(False, "--refresh", help="Always retrieve the result from the API."),
         save_dir: Path = typer.Option(
-            Path("results"),
-            "--save-dir",
-            "-o",
-            help="Directory where results and artifacts are saved.",
+            Path("results"), "--save-dir", "-o", help="Directory where results and artifacts are saved."
         ),
         print_only: bool = typer.Option(False, "--print-only", help="Print results instead of saving artifacts."),
     ) -> None:
         """Retrieve a cloud job result."""
         resolved_job_id = resolve_job_id(job_id, profile_name=execution.profile_name)
         asyncio.run(
-            get_cloud_result(
-                execution,
-                resolved_job_id,
-                refresh=refresh,
-                save_dir=save_dir,
-                print_only=print_only,
-            )
+            get_cloud_result(execution, resolved_job_id, refresh=refresh, save_dir=save_dir, print_only=print_only)
         )
 
     @app.command("stream")
     def stream_command(
         job_id: str | None = typer.Argument(None, help="ID of the job. Defaults to this profile's most recent job."),
         save_dir: Path = typer.Option(
-            Path("results"),
-            "--save-dir",
-            "-o",
-            help="Directory where streamed results and artifacts are saved.",
+            Path("results"), "--save-dir", "-o", help="Directory where streamed results and artifacts are saved."
         ),
         print_only: bool = typer.Option(
             False, "--print-only", help="Print streamed results instead of saving artifacts."
@@ -195,12 +173,7 @@ async def run_cloud_job(
 
     if result:
         await _get_cloud_result(
-            execution,
-            job_id,
-            api_url=config.api_url,
-            refresh=refresh,
-            save_dir=save_dir,
-            print_only=print_only,
+            execution, job_id, api_url=config.api_url, refresh=refresh, save_dir=save_dir, print_only=print_only
         )
 
 
@@ -234,13 +207,7 @@ def _archival_fallback_error(exc: Exception) -> bool:
 
 
 async def _replay_archived_results(
-    client,
-    execution: ExecutionContext,
-    job_id: str,
-    *,
-    api_url: str,
-    save_dir: Path,
-    print_only: bool,
+    client, execution: ExecutionContext, job_id: str, *, api_url: str, save_dir: Path, print_only: bool
 ) -> int:
     """Replay archived stream frames as normal streaming output."""
     count = 0
@@ -267,13 +234,7 @@ async def _replay_archived_results(
 
 
 async def _get_cloud_result(
-    execution: ExecutionContext,
-    job_id: str,
-    *,
-    api_url: str,
-    refresh: bool,
-    save_dir: Path,
-    print_only: bool,
+    execution: ExecutionContext, job_id: str, *, api_url: str, refresh: bool, save_dir: Path, print_only: bool
 ) -> None:
     """Get the Redis result or replay the last one/two archived output frames."""
     del refresh
@@ -286,8 +247,7 @@ async def _get_cloud_result(
             results = await client.jobs.archived_recent_results(job_id)
             if not results:
                 typer.echo(
-                    f"No result frames are available for job {job_id} in Redis or the database archive.",
-                    err=True,
+                    f"No result frames are available for job {job_id} in Redis or the database archive.", err=True
                 )
                 raise typer.Exit(code=1) from exc
             typer.echo(f"Recovered {len(results)} recent result frame(s) from the database archive.")
@@ -383,12 +343,7 @@ async def get_cloud_result(
     config = _get_api_config(execution, job_id=job_id)
 
     await _get_cloud_result(
-        execution,
-        job_id,
-        api_url=config.api_url,
-        refresh=refresh,
-        save_dir=save_dir,
-        print_only=print_only,
+        execution, job_id, api_url=config.api_url, refresh=refresh, save_dir=save_dir, print_only=print_only
     )
 
 
@@ -524,9 +479,5 @@ async def _fetch_content_files(execution: ExecutionContext, sse_message, save_di
                 agent_id = agent_response.agent_id.split("/")[-1]
 
                 await _get_staging_file(
-                    agent_id,
-                    file_path.strip("/"),
-                    destination,
-                    execution=execution,
-                    api_url=api_url,
+                    agent_id, file_path.strip("/"), destination, execution=execution, api_url=api_url
                 )

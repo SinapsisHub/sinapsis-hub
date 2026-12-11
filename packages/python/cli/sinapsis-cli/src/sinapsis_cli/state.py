@@ -117,10 +117,7 @@ def load_state() -> CLIState:
             selections[profile] = {"agent_id": str(agent_id), "agent_version_id": str(version_id)}
 
     return CLIState(
-        last_job_ids=last_job_ids,
-        jobs=jobs,
-        legacy_last_job_id=legacy_last_job_id,
-        last_agent_selections=selections,
+        last_job_ids=last_job_ids, jobs=jobs, legacy_last_job_id=legacy_last_job_id, last_agent_selections=selections
     )
 
 
@@ -273,10 +270,7 @@ def record_agent_selection(profile: str, agent_id: UUID, agent_version_id: UUID)
     """Remember a verified, immutable agent/version pair per Cloud profile."""
     state = load_state()
     assert state.last_agent_selections is not None
-    state.last_agent_selections[profile] = {
-        "agent_id": str(agent_id),
-        "agent_version_id": str(agent_version_id),
-    }
+    state.last_agent_selections[profile] = {"agent_id": str(agent_id), "agent_version_id": str(agent_version_id)}
     save_state(state)
 
 

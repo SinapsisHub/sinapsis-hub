@@ -26,12 +26,7 @@ def create_app(execution: ExecutionContext) -> typer.Typer:
     @app.command()
     def run(
         agent_definition: Path = typer.Argument(
-            ...,
-            exists=True,
-            file_okay=True,
-            dir_okay=False,
-            readable=True,
-            help="Path to the agent definition.",
+            ..., exists=True, file_okay=True, dir_okay=False, readable=True, help="Path to the agent definition."
         ),
         wait: bool = typer.Option(
             False, "--wait", help="Wait for the job to finish and retrieve its retained results."
@@ -39,10 +34,7 @@ def create_app(execution: ExecutionContext) -> typer.Typer:
         result: bool = typer.Option(False, "--result", help="Retrieve retained results after submission."),
         stream: bool = typer.Option(False, "--stream", help="Stream job events until the job finishes."),
         save_dir: Path = typer.Option(
-            Path("results"),
-            "--save-dir",
-            "-o",
-            help="Directory where results and artifacts are saved.",
+            Path("results"), "--save-dir", "-o", help="Directory where results and artifacts are saved."
         ),
         print_only: bool = typer.Option(False, "--print-only", help="Print results instead of saving artifacts."),
     ) -> None:
@@ -76,10 +68,7 @@ def create_app(execution: ExecutionContext) -> typer.Typer:
     def result_command(
         job_id: str | None = typer.Argument(None, help="ID of the job. Defaults to this profile's most recent job."),
         save_dir: Path = typer.Option(
-            Path("results"),
-            "--save-dir",
-            "-o",
-            help="Directory where results and artifacts are saved.",
+            Path("results"), "--save-dir", "-o", help="Directory where results and artifacts are saved."
         ),
         print_only: bool = typer.Option(False, "--print-only", help="Print results instead of saving artifacts."),
     ) -> None:
@@ -91,10 +80,7 @@ def create_app(execution: ExecutionContext) -> typer.Typer:
     def stream_command(
         job_id: str | None = typer.Argument(None, help="ID of the job. Defaults to this profile's most recent job."),
         save_dir: Path = typer.Option(
-            Path("results"),
-            "--save-dir",
-            "-o",
-            help="Directory where streamed results and artifacts are saved.",
+            Path("results"), "--save-dir", "-o", help="Directory where streamed results and artifacts are saved."
         ),
         print_only: bool = typer.Option(
             False, "--print-only", help="Print streamed results instead of saving artifacts."

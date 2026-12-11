@@ -91,8 +91,7 @@ async def _list_webhooks(execution: ExecutionContext) -> None:
 
 @app.command("show")
 def show_webhook(
-    ctx: typer.Context,
-    webhook_id: UUID = typer.Argument(..., help="ID of the webhook integration."),
+    ctx: typer.Context, webhook_id: UUID = typer.Argument(..., help="ID of the webhook integration.")
 ) -> None:
     """Show one webhook integration's configuration and public URL."""
     asyncio.run(_show_webhook(get_execution_context(ctx), webhook_id))
@@ -106,10 +105,7 @@ async def _show_webhook(execution: ExecutionContext, webhook_id: UUID) -> None:
 
 
 @app.command()
-def delete(
-    ctx: typer.Context,
-    webhook_id: UUID = typer.Argument(..., help="ID of the webhook integration."),
-) -> None:
+def delete(ctx: typer.Context, webhook_id: UUID = typer.Argument(..., help="ID of the webhook integration.")) -> None:
     """Delete a webhook integration."""
     if not typer.confirm(f"Delete webhook {webhook_id!r}?"):
         raise typer.Abort()
@@ -144,8 +140,7 @@ async def _toggle(execution: ExecutionContext, webhook_id: UUID, active: bool) -
 
 @app.command("public-url")
 def public_url(
-    ctx: typer.Context,
-    webhook_id: UUID = typer.Argument(..., help="ID of the webhook integration."),
+    ctx: typer.Context, webhook_id: UUID = typer.Argument(..., help="ID of the webhook integration.")
 ) -> None:
     """Print the public URL for a webhook integration."""
     asyncio.run(_public_url(get_execution_context(ctx), webhook_id))
