@@ -35,8 +35,10 @@ def _register_local_venv_jobs(app: typer.Typer, execution: ExecutionContext) -> 
 
 def _register_local_api_jobs(app: typer.Typer, execution: ExecutionContext) -> None:
     """Register the local API jobs command."""
+    from sinapsis_cli.commands.local_api.agents import register
     from sinapsis_cli.commands.local_api.jobs import create_app as create_jobs_app
 
+    register(app, execution)
     app.add_typer(create_jobs_app(execution), name="jobs", rich_help_panel=CORE_PANEL)
 
 

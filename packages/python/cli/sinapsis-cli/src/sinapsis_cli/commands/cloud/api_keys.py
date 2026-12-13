@@ -2,8 +2,10 @@
 
 import asyncio
 import re
+from subprocess import SubprocessError
 from datetime import UTC, datetime, timedelta
 
+import pyperclip
 import typer
 from sinapsis_contracts.cloud_api.models.api_key_permissions import ApiKeyPermission
 
@@ -66,7 +68,7 @@ def create(
         None, "--expire", help="Expiry: 7d, 12h, 30m, or timezone-aware ISO 8601. Defaults to 90d; max 365d."
     ),
 ) -> None:
-    """Create a scoped API key; its secret is shown only once."""
+    """Create a scoped API key; copy its one-time secret to the clipboard."""
     expires_at = _parse_expiration(expire)
     asyncio.run(_create_key(get_execution_context(ctx), name, scope, agent_id, all_user_agents, expires_at=expires_at))
 
@@ -87,19 +89,31 @@ async def _create_key(
     typer.echo(f"API Key {response.api_key_name!r} created (ID: {response.metadata.id}).")
     expires = response.metadata.expires_at
     typer.echo(f"Expires: {expires.isoformat() if expires else 'not specified'}")
-    typer.echo("Copy this secret now; it cannot be retrieved later:")
-    typer.echo(response.api_key)
+    try:
+        pyperclip.copy(response.api_key)
+        # Some backends do not report clipboard command failures. Confirm the
+        # actual value before reporting success, without rendering its contents.
+        if pyperclip.paste() != response.api_key:
+            raise pyperclip.PyperclipException("Clipboard verification failed.")
+    except (pyperclip.PyperclipException, OSError, SubprocessError, UnicodeError):
+        typer.echo(
+            f"Clipboard unavailable. Revoke key ID {response.metadata.id} and create a replacement "
+            "after enabling clipboard access. The secret cannot be recovered.",
+            err=True,
+        )
+        raise typer.Exit(code=1) from None
+    typer.echo("API key copied to clipboard. Save it now and clear the clipboard.")
 
 
 @app.command()
-def copy(ctx: typer.Context, masked_api_key: str = typer.Option(..., prompt=True)) -> None:
+def copy(ctx: typer.Context, masked_api_key: str = typer.Option("", hidden=True)) -> None:
     """Explain why existing API key values cannot be retrieved."""
     asyncio.run(_copy_key(get_execution_context(ctx), masked_api_key))
 
 
 async def _copy_key(execution: ExecutionContext, masked_api_key: str) -> None:
     del execution, masked_api_key
-    typer.echo("API key values are only shown at creation. Create a replacement key and revoke the old one.", err=True)
+    typer.echo("API key values are copied only at creation. Create a replacement key and revoke the old one.", err=True)
     raise typer.Exit(code=1)
 
 
@@ -116,7 +130,7 @@ async def _list_keys(execution: ExecutionContext) -> None:
     for key in key_list.keys:
         expires = key.expires_at.isoformat() if key.expires_at else "not specified"
         typer.echo(
-            f"Name: {key.name}   ID: {key.id}   Key: {key.api_key}   "
+            f"Name: {key.name}   ID: {key.id}   "
             f"Scopes: {', '.join(key.scopes)}   Expires: {expires}"
         )
 

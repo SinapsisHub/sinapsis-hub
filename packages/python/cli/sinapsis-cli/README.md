@@ -104,7 +104,7 @@ sinx profiles show local
 sinx profiles show local-api
 ```
 
-The built-in Cloud API URL is `https://api.sinapsis.tech` and the local API URL defaults to `http://localhost:8000`. `sinx-cloud profiles show cloud` displays the saved Cloud profile settings; it is not an authentication test.
+The built-in Cloud API URL is `https://api.sinapsis.tech` and the local API URL defaults to `http://127.0.0.1:8005`. `sinx-cloud profiles show cloud` displays the saved Cloud profile settings; it is not an authentication test.
 
 ### Choose a default or create another profile
 
@@ -290,7 +290,7 @@ sinx-cloud api-keys list
 sinx-cloud api-keys delete
 ```
 
-The CLI supports scopes, expiry durations, and optional Agent restrictions. **Save new API key values when they are created**; they cannot be revealed later.
+The CLI supports scopes, expiry durations, and optional Agent restrictions. New keys are copied to your clipboard. Save them immediately in a password manager and clear the clipboard. If copying fails, revoke the key by ID and retry.
 
 ### Webhooks
 
@@ -355,3 +355,19 @@ Restart your shell or reload its configuration after installation. Completion is
 ## License
 
 `sinapsis-cli` is dual-licensed under **MIT OR Apache-2.0**.
+### Local agent lifecycle
+
+Use the API origin (default http://127.0.0.1:8005) without the /api/ suffix.
+Existing saved profiles retain their configured URL. Run sinx-api configure
+to change it. The SDK reads SINAPSIS_API_ACCESS_TOKEN from the environment.
+
+```sh
+sinx-api health
+sinx-api agents start agent.yaml
+sinx-api agents list
+sinx-api agents inspect AGENT_ID
+sinx-api agents stop AGENT_ID
+```
+
+Start registers a worker and leaves it ready for jobs. Inspect prints
+status and IDs only. The existing jobs run command still submits a job.

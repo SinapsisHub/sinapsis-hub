@@ -13,7 +13,7 @@ from sinapsis_sdk.local_api.client import SinapsisAPIClient
 from sinapsis_cli.config import ExecutionBackend, Profile
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class ExecutionContext:
     """Resolved execution environment for one CLI invocation."""
 
@@ -58,12 +58,19 @@ def build_api_config(execution: ExecutionContext, *, api_url: str | None = None)
     return CloudAPIConfig(api_url=target_url, timeout=current.timeout)
 
 
+def create_local_api_client(execution: ExecutionContext, *, api_url: str | None = None) -> SinapsisAPIClient:
+    """Create a client for a local profile, rejecting other execution backends."""
+    if execution.profile.backend != ExecutionBackend.LOCAL_API:
+        raise ValueError("A local API profile is required.")
+    return SinapsisAPIClient(config=BaseAPIConfig(api_url=(api_url or execution.api_url).rstrip("/")))
+
+
 def create_api_client(
     execution: ExecutionContext, *, api_url: str | None = None
 ) -> CloudSinapsisAPIClient | SinapsisAPIClient:
     """Create the appropriate SDK client for the selected profile."""
     if execution.profile.backend == ExecutionBackend.LOCAL_API:
-        return SinapsisAPIClient(config=BaseAPIConfig(api_url=(api_url or execution.api_url).rstrip("/")))
+        return create_local_api_client(execution, api_url=api_url)
 
     if execution.profile.backend == ExecutionBackend.CLOUD:
         return CloudSinapsisAPIClient(
@@ -73,4 +80,4 @@ def create_api_client(
     raise ValueError(f"Unsupported profile type: {execution.profile.type!r}")
 
 
-__all__ = ["ExecutionContext", "build_api_config", "create_api_client", "get_execution_context"]
+__all__ = ["ExecutionContext", "build_api_config", "create_api_client", "create_local_api_client", "get_execution_context"]

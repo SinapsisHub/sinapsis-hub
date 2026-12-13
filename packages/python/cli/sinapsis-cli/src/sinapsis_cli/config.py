@@ -8,8 +8,10 @@ from typing import Any
 
 from sinapsis_sdk.cloud_api._config import ConfigStore
 
+from sinapsis_contracts.local_api.env_vars import LOCAL_API_URL, LOCAL_RUNTIME
+
 DEFAULT_CLOUD_URL = "https://api.sinapsis.tech"
-DEFAULT_LOCAL_URL = "http://localhost:8000"
+DEFAULT_LOCAL_URL = f"http://{LOCAL_RUNTIME.host}:{LOCAL_RUNTIME.port}"
 DEFAULT_VENV = ".venv"
 DEFAULT_PROFILE = "local"
 
@@ -173,7 +175,7 @@ def _default_profiles() -> dict[str, Profile]:
         "local": Profile(name="local", backend=ExecutionBackend.LOCAL_VENV, venv=DEFAULT_VENV, authenticated=False),
         "cloud": Profile(name="cloud", backend=ExecutionBackend.CLOUD, api_url=DEFAULT_CLOUD_URL, authenticated=True),
         "local-api": Profile(
-            name="local-api", backend=ExecutionBackend.LOCAL_API, api_url=DEFAULT_LOCAL_URL, authenticated=False
+            name="local-api", backend=ExecutionBackend.LOCAL_API, api_url=str(LOCAL_API_URL.value), authenticated=False
         ),
     }
 
