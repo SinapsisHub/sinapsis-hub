@@ -371,3 +371,12 @@ sinx-api agents stop AGENT_ID
 
 Start registers a worker and leaves it ready for jobs. Inspect prints
 status and IDs only. The existing jobs run command still submits a job.
+
+### Continuous input to a registered local Agent
+
+`sinx-api jobs interact <agent-id> <container-1.msgpack> <container-2.msgpack> ...`
+submits native serialized DataContainers over one input WebSocket and consumes
+results independently through the existing event WebSocket. Use
+`--overflow-policy block` (default) or `--overflow-policy drop_oldest`, and the
+usual `--save-dir` or `--print-only` result options. This is distinct from
+`jobs stream`, which remains an output-only observer.

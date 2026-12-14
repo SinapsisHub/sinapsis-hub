@@ -7,9 +7,10 @@ from typing import Any
 import typer
 from sinapsis.agent import generic_agent_schema_builder
 from sinapsis_contracts.local_api.models import JobResponse
+from sinapsis_contracts.local_api.streaming import InputOverflowPolicy
 from sinapsis_protocol import SSEEnvelope
 
-from sinapsis_cli.execution import ExecutionContext, create_api_client
+from sinapsis_cli.execution import ExecutionContext, create_api_client, create_local_api_client
 from sinapsis_cli.shared.jobs import register_history_commands, require_job_target, resolve_job_id
 from sinapsis_cli.shared.terminal import divider
 from sinapsis_cli.shared.writer import ResultWriter
@@ -89,6 +90,22 @@ def create_app(execution: ExecutionContext) -> typer.Typer:
         """Stream events from a running local-API job."""
         resolved_job_id = resolve_job_id(job_id, profile_name=execution.profile_name)
         asyncio.run(stream_local_api_job(execution, resolved_job_id, save_dir=save_dir, print_only=print_only))
+
+    @app.command()
+    def interact(
+        agent_id: str = typer.Argument(..., help="ID of an already registered agent."),
+        inputs: list[Path] = typer.Argument(..., exists=True, file_okay=True, dir_okay=False, readable=True,
+                                          help="Files containing native serialized DataContainers, in order."),
+        overflow_policy: InputOverflowPolicy = typer.Option(InputOverflowPolicy.BLOCK, "--overflow-policy"),
+        save_dir: Path = typer.Option(Path("results"), "--save-dir", "-o"),
+        print_only: bool = typer.Option(False, "--print-only"),
+    ) -> None:
+        """Send multiple native containers while independently receiving results."""
+        status = asyncio.run(interact_local_api_job(
+            execution, agent_id, inputs, overflow_policy=overflow_policy, save_dir=save_dir, print_only=print_only
+        ))
+        if status.status != "completed":
+            raise typer.Exit(code=1)
 
     @app.command()
     def cancel(
@@ -268,3 +285,37 @@ async def cancel_local_api_job(execution: ExecutionContext, job_id: str) -> None
         await client.jobs.cancel(job_id)
 
     typer.echo(f"Cancelled job {job_id}.")
+
+
+async def interact_local_api_job(
+    execution: ExecutionContext, agent_id: str, inputs: list[Path], *,
+    overflow_policy: InputOverflowPolicy, save_dir: Path, print_only: bool,
+) -> JobResponse:
+    """Produce inputs and consume results in independent tasks."""
+    async with create_local_api_client(execution) as client:
+        async with client.jobs.open_input_stream(agent_id, overflow_policy=overflow_policy) as stream:
+            record_job(stream.job_id, target=execution.api_url, profile=execution.profile_name,
+                       backend=execution.profile.backend.value)
+            typer.echo(f"Job ID: {stream.job_id}")
+
+            async def produce() -> None:
+                for path in inputs:
+                    def read_bounded() -> bytes:
+                        with path.open("rb") as source:
+                            return source.read(stream.max_frame_bytes + 1)
+                    accepted = await stream.send_serialized(await asyncio.to_thread(read_bounded))
+                    if accepted.dropped_sequence is not None:
+                        typer.echo(f"Dropped pending input {accepted.dropped_sequence}", err=True)
+                await stream.end_input()
+
+            async def consume() -> None:
+                async for event in client.jobs.stream_results(stream.job_id, agent_id=agent_id):
+                    await asyncio.to_thread(handle_local_envelope, event.envelope, metadata=event.metadata,
+                                            save_dir=save_dir, print_only=print_only)
+
+            async with asyncio.TaskGroup() as tasks:
+                tasks.create_task(produce())
+                tasks.create_task(consume())
+            final = await client.jobs.get_status(stream.job_id)
+            print_local_api_status(final)
+            return final
