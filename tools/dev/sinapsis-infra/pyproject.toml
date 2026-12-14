@@ -1,0 +1,129 @@
+[project]
+name = "sinapsis-infra"
+description = "Hardware-aware runtime installation and infrastructure provisioning for Sinapsis."
+requires-python = ">=3.13"
+version = "0.2.0"
+
+authors = [
+    { name = "Ariel Ruiz-Garcia", email = "ariel@sinapsis.tech" },
+]
+
+maintainers = [
+    { name = "sinapsis", email = "dev@sinapsis.tech" },
+]
+
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+readme = "README.md"
+
+dependencies = [
+    "packaging>=25,<27",
+    "docker>=7.2,<8",
+    "sinapsis>=1,<2",
+    "tomlkit>=0.13,<1",
+    "sinapsis-contracts>=1.0.1,<2",
+    "sinapsis-sdk>=1.0.1,<2",
+    "pydantic>=2,<3",
+    "pyperclip>=1.11.0",
+    "rich>=13.9,<15",
+]
+
+
+[project.scripts]
+sinx-infra = "sinapsis_infra.cli:main"
+
+
+[project.urls]
+Homepage = "https://sinapsis.tech"
+Documentation = "https://docs.sinapsis.tech/docs/latest"
+Tutorials = "https://docs.sinapsis.tech/docs/latest/tutorials"
+Repository = "https://github.com/SinapsisHub/sinapsis-hub"
+Issues = "https://github.com/SinapsisHub/sinapsis-hub/issues"
+Discord = "https://discord.gg/uuBqQqu2vS"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 120
+show-fixes = true
+
+
+[tool.ruff.lint]
+select = [
+    "ARG",
+    "ANN",
+    "B",
+    "BLE",
+    "C4",
+    "D",
+    "E",
+    "F",
+    "FIX",
+    "FLY",
+    "I",
+    "PERF",
+    "PIE",
+    "RUF",
+    "RSE",
+    "SIM",
+    "SLOT",
+    "T10",
+    "T20",
+    "TD",
+    "TID",
+    "UP",
+]
+
+ignore = [
+    "ANN401",
+    "E501",
+]
+
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+
+
+[tool.ruff.format]
+skip-magic-trailing-comma = true
+
+
+[tool.pyright]
+pythonVersion = "3.13"
+typeCheckingMode = "strict"
+include = ["src"]
+
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+
+[dependency-groups]
+
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.11",
+    "pyright>=1.1.400",
+    "pre-commit>=4.0.1",
+]
+
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sinapsis_infra"]
+
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.sinapsis.release]
+registry = "pypi"
+source_visibility = "public"
+catalog_visibility = "PUBLIC"
+artifact_visibility = "PUBLIC"
+import_name = "sinapsis_infra"
+inspect_templates = false
