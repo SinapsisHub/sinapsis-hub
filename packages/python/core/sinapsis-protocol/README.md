@@ -190,9 +190,7 @@ from sinapsis.data_transport import DataContainer, ImagePacket, TextPacket
 from sinapsis_protocol import deserialize_data_container, serialize_data_container
 
 container = DataContainer(
-    images=[
-        ImagePacket(content=np.arange(300, dtype=np.float32).reshape(3, 10, 10))
-    ],
+    images=[ImagePacket(content=np.arange(300, dtype=np.float32).reshape(3, 10, 10))],
     texts=[TextPacket(content="example")],
 )
 
@@ -226,11 +224,7 @@ An empty `DataContainer` is an intentional fast path:
 
 ```python
 from sinapsis.data_transport import DataContainer
-from sinapsis_protocol import (
-    ProtocolSentinel,
-    deserialize_data_container,
-    serialize_data_container,
-)
+from sinapsis_protocol import ProtocolSentinel, deserialize_data_container, serialize_data_container
 
 packet = serialize_data_container(DataContainer())
 assert deserialize_data_container(packet) is ProtocolSentinel.EMPTY_CONTAINER
@@ -243,13 +237,7 @@ This is a **protocol control value**, not an ordinary reconstructed `DataContain
 A normal encoded container is a versioned MessagePack envelope. Its conceptual structure is:
 
 ```python
-{
-    "protocol": "sinapsis-data",
-    "major": 1,
-    "minor": 0,
-    "kind": "container",
-    "payload": ...,
-}
+{"protocol": "sinapsis-data", "major": 1, "minor": 0, "kind": "container", "payload": ...}
 ```
 
 The fields separate protocol identity, compatibility version, message kind, and the encoded data tree. The top-level structure is consistent even when its leaf values use different codecs.
@@ -259,15 +247,7 @@ The fields separate protocol identity, compatibility version, message kind, and 
 A registered dataclass is represented conceptually as:
 
 ```python
-{
-    "__type__": "dataclass",
-    "version": 1,
-    "name": "myapp:my-custom-packet",
-    "fields": {
-        "field_a": ...,
-        "field_b": ...,
-    },
-}
+{"__type__": "dataclass", "version": 1, "name": "myapp:my-custom-packet", "fields": {"field_a": ..., "field_b": ...}}
 ```
 
 The `name` and `version` select a type from the receiver's **explicit dataclass registry**. The Python module path need not be part of the wire contract.
@@ -302,15 +282,8 @@ An encoded NumPy value looks conceptually like:
     "version": 1,
     "library": "numpy",
     "codec": "raw",
-    "metadata": {
-        "shape": [3, 10, 10],
-        "dtype": "<f4",
-        "order": "C",
-    },
-    "payload": {
-        "kind": "inline",
-        "inline": {"data": b"...", "sha256": "..."},
-    },
+    "metadata": {"shape": [3, 10, 10], "dtype": "<f4", "order": "C"},
+    "payload": {"kind": "inline", "inline": {"data": b"...", "sha256": "..."}},
 }
 ```
 
@@ -340,12 +313,7 @@ The decoder can distinguish the control message from a normal container without 
 The non-empty sentinel values are **available to protocol consumers**; their use depends on the surrounding transport and application. The protocol does not imply that every stream automatically emits heartbeats or an end marker.
 
 ```python
-from sinapsis_protocol import (
-    ProtocolSentinel,
-    decode_sentinel,
-    encode_sentinel,
-    is_sentinel_packet,
-)
+from sinapsis_protocol import ProtocolSentinel, decode_sentinel, encode_sentinel, is_sentinel_packet
 
 heartbeat: bytes = encode_sentinel(ProtocolSentinel.HEARTBEAT)
 assert len(heartbeat) == 3
@@ -467,22 +435,18 @@ Use dataclass registration when an object should be **recursively traversed**, i
 from sinapsis.data_transport import DataContainer, dataclass, field
 from sinapsis_protocol import default_registry, serialize_data_container
 
+
 @dataclass
 class MyCustomPacket:
     content: bytes
     label: str = ""
     metadata: dict[str, str] = field(default_factory=dict)
 
-registry = default_registry()
-registry.register_dataclass(
-    MyCustomPacket,
-    type_name="myapp:my-custom-packet",
-    version=1,
-)
 
-container = DataContainer(generic_data={
-    "custom": MyCustomPacket(content=b"sample", label="example")
-})
+registry = default_registry()
+registry.register_dataclass(MyCustomPacket, type_name="myapp:my-custom-packet", version=1)
+
+container = DataContainer(generic_data={"custom": MyCustomPacket(content=b"sample", label="example")})
 packet = serialize_data_container(container, registry=registry)
 ```
 
@@ -503,11 +467,7 @@ Prefer a stable wire identity such as `myapp:my-custom-packet` over a Python imp
 When an incompatible schema change is needed, give the new structure a new version:
 
 ```python
-registry.register_dataclass(
-    MyCustomPacketV2,
-    type_name="myapp:my-custom-packet",
-    version=2,
-)
+registry.register_dataclass(MyCustomPacketV2, type_name="myapp:my-custom-packet", version=2)
 ```
 
 Versions identify distinct registered schemas. Compatibility migrations between versions must be implemented intentionally; they are not inferred by the decoder.
@@ -523,11 +483,8 @@ from sinapsis_protocol import default_registry
 from sinapsis_protocol.codecs.base import make_payload, read_payload
 from sinapsis_protocol.types import DecodeContext, EncodeContext
 from sinapsis_protocol.wire.constants import PayloadCodec
-from sinapsis_protocol.wire.models import (
-    Metadata,
-    PayloadDescriptor,
-    TransportValue,
-)
+from sinapsis_protocol.wire.models import Metadata, PayloadDescriptor, TransportValue
+
 
 class MyEmbeddingAdapter:
     type_name = "embedding"
@@ -542,23 +499,18 @@ class MyEmbeddingAdapter:
     def encode(cls, value: object, context: EncodeContext) -> TransportValue:
         return TransportValue(
             descriptor=PayloadDescriptor(
-                kind=cls.type_name,
-                version=cls.version,
-                library=cls.library,
-                codec=PayloadCodec.RAW,
+                kind=cls.type_name, version=cls.version, library=cls.library, codec=PayloadCodec.RAW
             ),
             metadata=Metadata(),
             payload=make_payload(
-                value.to_bytes(),
-                context,
-                filename="embedding.bin",
-                mime_type="application/octet-stream",
+                value.to_bytes(), context, filename="embedding.bin", mime_type="application/octet-stream"
             ),
         )
 
     @classmethod
     def decode(cls, value: TransportValue, context: DecodeContext) -> object:
         return MyEmbedding.from_bytes(read_payload(value.payload, context))
+
 
 registry = default_registry()
 registry.register(MyEmbeddingAdapter)
@@ -625,10 +577,7 @@ If a value is not a supported primitive, registered dataclass, or recognised ada
 from sinapsis_protocol import SerializationConfig
 from sinapsis_protocol.types import SerializationLimits
 
-config = SerializationConfig(
-    inline_binary_limit=1024 * 1024,
-    limits=SerializationLimits(max_nesting_depth=32),
-)
+config = SerializationConfig(inline_binary_limit=1024 * 1024, limits=SerializationLimits(max_nesting_depth=32))
 ```
 
 For supported binary arrays, decoding validates expected byte length from shape and dtype before constructing the array. Inline payloads and local artifacts can carry integrity checksums.

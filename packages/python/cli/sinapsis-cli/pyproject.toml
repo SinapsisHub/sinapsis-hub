@@ -2,7 +2,7 @@
 name = "sinapsis_cli"
 description = "Sinapsis CLI for interaction with sinapsis services locally through a venv, docker or remotely with the sinapsis cloud api"
 requires-python = ">=3.13"
-version = "1.0.2"
+version = "1.1.0"
 authors = [
     { name = "Ariel Ruiz-Garcia", email = "ariel@sinapsis.tech" },
     { name = "Nimesh Patel", email = "nimesh@sinapsis.tech" },

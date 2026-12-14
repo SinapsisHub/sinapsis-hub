@@ -2,7 +2,7 @@
 name = "sinapsis_protocol"
 description = "Versioned, extensible wire serialization protocol for Sinapsis data containers."
 requires-python = ">=3.13"
-version = "1.0.0"
+version = "1.1.0"
 authors = [
     { name = "Ariel Ruiz-Garcia", email = "ariel@sinapsis.tech" },
     { name = "Nimesh Patel", email = "nimesh@sinapsis.tech" },
@@ -109,3 +109,11 @@ build-backend = "hatchling.build"
 
 [tool.hatch.version]
 source = "vcs"
+
+[tool.sinapsis.release]
+registry = "pypi"
+source_visibility = "public"
+catalog_visibility = "PUBLIC"
+artifact_visibility = "PUBLIC"
+import_name = "sinapsis_infra"
+inspect_templates = false

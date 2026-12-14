@@ -7,10 +7,7 @@ from typing import Any, Mapping, TypeVar, get_args, get_origin, get_type_hints
 import msgpack
 
 from sinapsis_protocol.errors import InvalidPacketError, InvalidPayloadError
-from sinapsis_protocol.wire.constants import (
-    PROTOCOL_EXT_CODE,
-    ProtocolSentinel,
-)
+from sinapsis_protocol.wire.constants import PROTOCOL_EXT_CODE, ProtocolSentinel
 
 T = TypeVar("T")
 
