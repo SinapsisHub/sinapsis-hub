@@ -1,0 +1,83 @@
+# Sinapsis — Developer reference
+
+> Sinapsis is a Python-native, open-source framework for composing production AI/ML applications from reusable Templates connected by declarative Agents. A shared computational contract integrates models, libraries, APIs, data pipelines and custom code across modalities and execution environments. Sinapsis 1.x requires Python 3.13 or later.
+
+An Agent defines a graph of computations and their dependencies. A Template performs a semantic operation on a DataContainer, such as inference, retrieval, transformation, visualization or interaction with an external system. DataContainers carry typed DataPackets, payloads, annotations and metadata between Templates. The runtime executes the graph; Universal Data Transport (UDT) defines how supported data is represented and exchanged when crossing execution boundaries. These layers separate application logic from execution and transport infrastructure.
+
+Sinapsis is modular: discover the capabilities you need, install only the required distributions and extras, and reuse existing Templates before implementing new ones. The framework is not limited to LLMs or chatbots; it also supports vision, audio, documents, forecasting, data processing and other AI/ML workflows. The open-source framework and managed Sinapsis Cloud are distinct deployment options.
+
+Use the documentation and source corresponding to the installed release. A catalogue entry describes registered metadata, not proof that a package is installed, accessible to the current account or compatible with the target hardware. Resolve the exact Template schema and configuration examples before constructing an Agent. Do not invent class names, attributes, dependencies, API routes or credentials.
+
+## Getting started
+
+- [Developer documentation](https://docs.sinapsis.tech/docs/latest): Official documentation index, concepts, guides, architecture and references.
+- [Quickstart and installation](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/README.md): Python environment setup, minimal Agent configuration, execution and discovery commands.
+- [Core Python interface](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/packages/python/core/sinapsis/README.md): Public framework imports and direct Python usage.
+- [Sinapsis on PyPI](https://pypi.org/project/sinapsis/): Released Python distribution and version-specific metadata.
+- [Tutorials](https://docs.sinapsis.tech/docs/latest/tutorials): Applied examples and workflow development.
+
+## Architecture and data contracts
+
+- [System architecture](https://docs.sinapsis.tech/docs/latest/architecture/system/overview): Responsibilities of Agents, Templates, the runtime and transport.
+- [Agent concepts](https://docs.sinapsis.tech/docs/latest/concepts/fundamentals/agents): Declarative workflows and graph composition.
+- [Agent model](https://docs.sinapsis.tech/docs/latest/architecture/models/agent-model): Agent definitions, graph nodes, dependencies and validation.
+- [Template concepts](https://docs.sinapsis.tech/docs/latest/concepts/fundamentals/templates): Reusable AI/ML and Python computation units.
+- [Template model](https://docs.sinapsis.tech/docs/latest/architecture/models/template-model): Template attributes, execution and lifecycle contracts.
+- [DataContainers and DataPackets](https://docs.sinapsis.tech/docs/latest/concepts/fundamentals/data-containers): Typed payloads, annotations, metadata and data flow.
+- [Universal Data Transport](https://docs.sinapsis.tech/docs/latest/architecture/transport/universal-data-transport): Exchange across runtime, process and service boundaries.
+- [Wire format](https://docs.sinapsis.tech/docs/latest/architecture/transport/wire-format): Serialized data representations and exchange envelopes.
+- [Payload codecs](https://docs.sinapsis.tech/docs/latest/architecture/transport/payload-codecs): Payload encoding and decoding contracts.
+- [Protocol implementation](https://docs.sinapsis.tech/docs/latest/architecture/transport/protocol-implementation): Transport protocol implementation details.
+
+## Discover Templates and packages
+
+- [Template catalogue](https://docs.sinapsis.tech/docs/latest/templates): Discover registered capabilities, Template metadata and configuration attributes before installing packages.
+- [Package catalogue](https://docs.sinapsis.tech/docs/latest/packages): Find distributions, package documentation and available integrations.
+- [AI ecosystem](https://sinapsis.tech/ecosystem/index.md): Overview of supported models, libraries, providers and modalities.
+- [Discovery skill reference](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/skills/sinapsis-find-template/references/discovery.md): Public and authenticated discovery, exact identifiers, package installation and version checks.
+- [REST API reference](https://docs.sinapsis.tech/docs/latest/reference/rest-api): Documentation for the Cloud API, catalogue queries and registry operations.
+
+## Build and validate Agents
+
+- [Agent development reference](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/skills/sinapsis-create-agent/references/agent.md): YAML configuration, node dependencies, canonical validation and representative execution.
+- [Hello World Agent](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/packages/python/core/sinapsis/src/sinapsis/configs/hello_world_agent.yml): Bundled Agent example using built-in Templates.
+- [Custom Template development](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/skills/sinapsis-create-template/references/template.md): Pydantic attributes, typed data contracts, discovery, lifecycle and tests.
+- [Troubleshooting](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/skills/sinapsis-run-debug/references/debug.md): Configuration, dependency, hardware, model lifecycle, runtime and transport errors.
+
+## Execute and integrate
+
+Install the CLI or SDK in the appropriate environment. Use `sinx-venv` for direct Python execution, `sinx-api` for a Local API and `sinx-cloud` for Cloud. Bare `sinx` follows the configured profile. Keep credentials in the supported account, SDK and environment configuration; never put them in Agent definitions or shared examples.
+
+- [Sinapsis CLI](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/packages/python/cli/sinapsis-cli/README.md): Installation, execution profiles, Template inspection, job operations and account configuration.
+- [Python SDK](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/packages/python/sdk/sinapsis-sdk/README.md): Asynchronous typed clients for Cloud and Local API.
+- [TypeScript SDK](https://github.com/SinapsisHub/sinapsis-hub/tree/main/packages/typescript/sinapsis-sdk): TypeScript client source and usage documentation.
+- [Shared API contracts](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/packages/python/sdk/sinapsis-contracts/README.md): Shared request and response models and endpoint definitions.
+- [Cloud REST API](https://api.sinapsis.tech/openapi.json): Authoritative Cloud API operations, payload schemas and authentication requirements.
+- [Local API](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/packages/python/api/sinapsis-api/README.md): Self-managed API service and execution interface.
+
+## AI coding assistants
+
+Install Agent Skills in the owning project or at user scope, not inside individual Template packages. MCP is optional. Public discovery works without a Sinapsis account or installed Template packages. Local development tools must use the target project's Python environment. Authenticated SDK operations and execution use trusted stdio; self-hosted Streamable HTTP exposes public discovery only.
+
+- [AI-assistant setup](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/docs/ai-assistants/README.md): Install portable skills and connect a compatible coding assistant.
+- [Skill index](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/SKILLS.md): Four independently installable Sinapsis skills.
+- [sinapsis-find-template](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/skills/sinapsis-find-template/SKILL.md): Discover Templates, attributes, dependencies and constraints.
+- [sinapsis-create-agent](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/skills/sinapsis-create-agent/SKILL.md): Compose, validate and test Agents.
+- [sinapsis-create-template](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/skills/sinapsis-create-template/SKILL.md): Implement custom Templates and integrations.
+- [sinapsis-run-debug](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/skills/sinapsis-run-debug/SKILL.md): Execute and troubleshoot workflows.
+- [MCP server](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/packages/python/integrations/sinapsis-mcp/README.md): Python package, tool catalogue, extras and security configuration.
+- [MCP client setup](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/docs/ai-assistants/mcp.md): Configure discovery, trusted local development and API-backed operations.
+- [MCP self-hosting](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/packages/python/integrations/sinapsis-mcp/docker/README.md): Optional container deployment and HTTPS reverse-proxy guidance.
+- [Consumer project instructions](https://raw.githubusercontent.com/SinapsisHub/sinapsis-hub/main/docs/ai-assistants/consumer-AGENTS.md): Optional guidance for coding assistants working in external projects.
+
+## Deployment
+
+- [Production architecture](https://sinapsis.tech/production-ai/index.md): Deployment boundaries, isolation, observability, scaling and hosting considerations.
+- [Sinapsis Cloud](https://platform.sinapsis.tech/): Managed platform access, subject to account permissions and plan entitlements.
+- [Product and deployment options](https://sinapsis.tech/product.md): Distinction between the open-source framework and hosted services.
+- [Public repository](https://github.com/SinapsisHub/sinapsis-hub): Source, package examples, release metadata and licence terms.
+
+## Optional
+
+- [Website LLM reference](https://sinapsis.tech/llms.txt): Project positioning, ecosystem, product, comparisons and legal resources.
+- [Extended website LLM reference](https://sinapsis.tech/llms-full.txt): Plain-text architectural and product context for clients that cannot render dynamic documentation.

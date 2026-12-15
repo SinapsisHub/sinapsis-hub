@@ -1,0 +1,85 @@
+
+
+
+fail_fast: false
+
+exclude: |
+  (?x)^(
+    playground/|
+    demos/|
+    .* /dist/|
+    .* /build/
+  )
+
+repos:
+  # File integrity, configuration, and basic security
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+        exclude: '(^|/)(fixtures|snapshots|_docs_fixtures)/'
+      - id: check-toml
+      - id: check-json
+        exclude: '(^|/)(fixtures|snapshots|_docs_fixtures)/'
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-symlinks
+      - id: destroyed-symlinks
+      - id: check-shebang-scripts-are-executable
+      - id: check-executables-have-shebangs
+      - id: detect-private-key
+      - id: debug-statements
+        files: '(^|/)src/.*\.py$'
+      - id: name-tests-test
+        args: [--pytest-test-first]
+        files: '(^|/)tests/.*\.py$'
+      - id: trailing-whitespace
+        exclude: '(^|/)(fixtures|snapshots|_docs_fixtures)/'
+      - id: end-of-file-fixer
+        exclude: '(^|/)(fixtures|snapshots|_docs_fixtures)/'
+      - id: check-added-large-files
+        args: [--maxkb=500]
+
+  # Secrets
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.0
+    hooks:
+      - id: gitleaks
+
+  # Python packaging metadata
+  - repo: https://github.com/abravalheri/validate-pyproject
+    rev: '0.26'
+    hooks:
+      - id: validate-pyproject
+        files: '(^|/)pyproject\.toml$'
+
+  # Python linting: each file uses its package-local [tool.ruff] configuration; S is added globally
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.0
+    hooks:
+      - id: ruff-check
+        args: [--extend-select=S]
+        files: '^(packages/python/|applications/|platform/backend/|platform/deployment/).*/src/.*\.py$'
+      - id: ruff-format
+        files: '^(packages/python/|applications/|platform/backend/|platform/deployment/).*/src/.*\.py$'
+
+  # Dockerfile linting (requires a running Docker daemon)
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.15.1
+    hooks:
+      - id: hadolint-docker
+        entry: ghcr.io/hadolint/hadolint:v2.15.1 hadolint
+        types: [file]
+        files: '(^|/)(Dockerfile(\.[^/]*)?|[^/]+\.dockerfile)$'
+
+  # Static type checking in each affected package environment
+  - repo: local
+    hooks:
+      - id: package-ty
+        name: ty (affected packages)
+        entry: python3 scripts/precommit_ty.py
+        language: system
+        files: '^(packages/python/|applications/|platform/backend/|platform/deployment/).*(/src/.*\.py$|/pyproject\.toml$)'
+        types: [file]
+        pass_filenames: true
+        require_serial: true
