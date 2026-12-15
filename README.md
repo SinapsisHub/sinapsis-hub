@@ -247,9 +247,9 @@ sinx-venv jobs run agent_config.yml
 ### e. Explore available Templates
 
 ```bash
-sinx-venv jobs  templates show-all
-sinx-venv jobs  templates docstring TemplateName
-sinx-venv jobs  templates example-config TemplateName
+sinx-venv templates show-all
+sinx-venv templates docstring TemplateName
+sinx-venv templates example-config TemplateName
 ```
 
 The same Agent model is accessible through Python, the CLI, Sinapsis UI, VS Code, and the API.
@@ -257,6 +257,12 @@ The same Agent model is accessible through Python, the CLI, Sinapsis UI, VS Code
 **[Explore the documentation →](https://docs.sinapsis.tech/)**
 
 ---
+
+## AI coding assistants
+
+Build, discover, validate and debug Sinapsis Agents with Claude Code, Codex, Cursor, Copilot, Gemini and other compatible assistants. The portable [Agent Skills](SKILLS.md) teach the framework, while the optional Python MCP server exposes the existing catalogue, local development and execution interfaces. Discover published Templates before installing their packages; validate against the intended runtime.
+
+See the [AI-assistant setup guide](docs/ai-assistants/README.md) and [MCP connection guide](docs/ai-assistants/mcp.md). No per-package assistant setup is required.
 
 ## What can you build?
 

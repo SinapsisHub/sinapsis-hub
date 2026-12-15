@@ -1,0 +1,14 @@
+**
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE-MIT
+!LICENSE-APACHE
+!src/
+!src/**
+!docker/
+!docker/Dockerfile
+**/__pycache__/
+**/*.pyc
+**/.env
+**/.env.*

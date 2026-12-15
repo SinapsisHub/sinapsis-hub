@@ -1,0 +1,81 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sinapsis-mcp"
+version = "0.1.0"
+description = "MCP tools for discovering, developing and executing Sinapsis Agents."
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+authors = [
+    { name = "Ariel Ruiz-Garcia", email = "ariel@sinapsis.tech" },
+    { name = "Nimesh Patel", email = "nimesh@sinapsis.tech" },
+]
+maintainers = [
+    { name = "sinapsis", email = "dev@sinapsis.tech" }
+]
+
+dependencies = [
+    "mcp>=2.3.0,<3",
+    "httpx>=0.28,<1",
+    "pydantic>=2.11,<3"
+]
+
+[project.optional-dependencies]
+cloud = ["sinapsis-sdk>=1.1,<2"]
+api = ["sinapsis-sdk>=1.1,<2"]
+local = ["sinapsis>=1,<2", "sinapsis-contracts>=1.1,<2"]
+http = ["sinapsis>=1,<2", "starlette>=0.48", "uvicorn>=0.31.1"]
+
+[project.scripts]
+sinapsis-mcp = "sinapsis_mcp.server:main"
+
+[project.urls]
+Homepage = "https://sinapsis.tech"
+Documentation = "https://docs.sinapsis.tech/"
+Repository = "https://github.com/SinapsisHub/sinapsis-hub"
+
+[dependency-groups]
+dev = ["pytest>=8.3,<10", "pytest-cov>=6,<8", "ruff==0.15.0", "ty", "deptry", "twine>=6,<7"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sinapsis_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src/sinapsis_mcp", "/tests", "/pyproject.toml", "/README.md", "/LICENSE-MIT", "/LICENSE-APACHE", "/docker", "/scripts", "/.dockerignore"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["integration: requires installed Sinapsis or real MCP protocol"]
+
+[tool.coverage.run]
+source = ["sinapsis_mcp"]
+branch = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+show-fixes = true
+
+[tool.ruff.lint]
+select = ["ARG", "ANN", "BLE", "C4", "E", "F", "FIX", "FLY", "I", "PERF", "PIE", "RUF", "RSE", "SIM", "SLOT", "T10", "T20", "TD", "TID", "D102", "D103"]
+ignore = ["ANN401", "E501"]
+preview = true
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+skip-magic-trailing-comma = true
+
+[tool.sinapsis.release]
+registry = "pypi"
+source_visibility = "public"
+catalog_visibility = "PUBLIC"
+artifact_visibility = "PUBLIC"
+import_name = "sinapsis_mcp"
+inspect_templates = false
