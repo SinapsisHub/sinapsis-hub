@@ -42,9 +42,8 @@ uv tool install --python 3.13 sinapsis-infra
 From the Hub checkout, launch the default example:
 
 ```bash
-sinx-infra launch bank-reconciliation
+LLM_API_KEY="local" OPENAI_API_KEY="local" sinx-infra launch bank-reconciliation
 ```
-
 Infra provisions the required Python environment or Docker images, selects
 compatible hardware-specific dependencies, starts the API and inference
 services, and registers the agent. The first launch may download a model and
@@ -72,7 +71,7 @@ HTTPS page, see the
 | --- | --- |
 | `local` (default) | A separate llama.cpp server running Qwen2.5-3B-Instruct (Q4_K_M GGUF). |
 | `inplace` | Embedded inference via `sinapsis-llama-cpp` and `llama-cpp-python`. |
-| `openai` | OpenAI-hosted inference via the endpoint template; requires `OPENAI_API_KEY`. |
+| `openai` | OpenAI-hosted inference via the endpoint template; requires a valid `OPENAI_API_KEY`. |
 
 ```bash
 sinx-infra launch bank-reconciliation local
