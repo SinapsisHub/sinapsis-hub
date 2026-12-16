@@ -1,0 +1,27 @@
+# Legacy NVIDIA embedded-inference deployment. Native server provisioning is separate.
+services:
+  sinapsis-demo:
+    image: sinapsis-bank-reconciliation:base
+    ports:
+      - "127.0.0.1:7860:7860"
+    build:
+      context: ../..
+      dockerfile: examples/webapp/Dockerfile
+    shm_size: '15gb'
+    environment:
+      EXCLUDE_PRE_INIT_HOOKS: '["sinapsis_core_ui", "sinapsis_rmq"]'
+      EXCLUDE_AGENT_DECORATORS: '["sinapsis_core_ui"]'
+      PYTHONUNBUFFERED: 1
+      BANK_RECON_LIGHT: "1"
+      GRADIO_SERVER_NAME: "0.0.0.0"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    volumes:
+      - "~/.cache/sinapsis/:/root/.cache/sinapsis"
+    working_dir: /app
+    command: ["/app/.venv/bin/python", "examples/webapp/gradio_app.py"]

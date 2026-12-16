@@ -1,0 +1,184 @@
+[project]
+name = "sinapsis-bank-reconciliation"
+description = "Sinapsis templates for bank/ERP reconciliation and LLM adjudication of fuzzy reference matches."
+requires-python = ">=3.13"
+version = "1.1.1"
+authors = [
+    { name = "Ariel Ruiz-Garcia", email = "ariel@sinapsis.tech" },
+    { name = "Nimesh Patel", email = "nimesh@sinapsis.tech" },
+]
+maintainers = [
+    { name = "sinapsis", email = "dev@sinapsis.tech" },
+]
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+readme = "README.md"
+dependencies = [
+    "pandas>=2.0.0",
+    "sinapsis>=1,<2",
+]
+
+
+[project.optional-dependencies]
+demo = ["sinapsis-polyfuzz>=1.1.0"]
+legacy-gradio = [
+    "sinapsis-data-readers",
+    "sinapsis-polyfuzz",
+    "gradio>=5,<6",
+    "openpyxl",
+    "xlrd",
+]
+endpoint = ["sinapsis-chatbots-base[endpoint]"]
+inplace = [
+    "sinapsis-llama-cpp",
+    "llama-cpp-python==0.3.36",
+    "matplotlib>=3.9.2"
+]
+
+
+[project.urls]
+Homepage = "https://sinapsis.tech"
+Documentation = "https://docs.sinapsis.tech/docs/latest"
+Tutorials = "https://docs.sinapsis.tech/docs/latest/tutorials"
+Repository = "https://github.com/SinapsisHub/sinapsis-hub"
+Issues = "https://github.com/SinapsisHub/sinapsis-hub/issues"
+Discord = "https://discord.gg/uuBqQqu2vS"
+
+
+[[tool.uv.index]]
+name = "sinapsis-protected"
+url = "https://private.pypi.sinapsis.tech/"
+explicit = true
+
+
+[[tool.uv.index]]
+name = "sinapsis-private"
+url = "https://pypi.sinapsis.tech/"
+explicit = true
+
+
+[tool.ruff]
+line-length = 120
+show-fixes = true
+target-version = "py313"
+fix = true
+
+
+[tool.ruff.lint]
+select = [
+    "ARG",
+    "ANN",
+    "BLE",
+    "C4",
+    "E",
+    "F",
+    "FIX",
+    "FLY",
+    "I",
+    "PERF",
+    "PIE",
+    "RUF",
+    "RSE",
+    "SIM",
+    "SLOT",
+    "T10",
+    "T20",
+    "TD",
+    "TID",
+]
+ignore = [
+    "ANN401",
+    "E501",   # trailing-comma
+]
+preview = true
+extend-select = [
+    "D102",
+    "D103",
+]
+
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+
+[tool.ruff.format]
+skip-magic-trailing-comma = true
+
+
+[tool.ty.rules]
+unresolved-import = "ignore"
+
+
+[dependency-groups]
+dev = [
+    "ruff>=0.8.3",
+    "pre-commit>=4.0.1",
+    "ty>=0.0.34",
+]
+
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sinapsis_bank_reconciliation"]
+
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+
+# ============ sinapsis specif configuration ======
+[tool.sinapsis.release]
+registry = "pypi"
+source_visibility = "public"
+catalog_visibility = "PUBLIC"
+artifact_visibility = "PUBLIC"
+import_name = "sinapsis_bank_reconciliation"
+inspect_templates = true
+
+
+[tool.sinapsis.infra]
+schema_version = 2
+enabled = true
+backends = ["docker", "venv"]
+accelerators = ["cpu", "metal", "cuda"]
+
+
+[tool.sinapsis.infra.services.llama-server]
+provider = "llama-cpp"
+version = "v1.0.0"
+acceleration = "auto"
+model = "bartowski/Qwen2.5-3B-Instruct-GGUF:Q4_K_M"
+alias = "bank-reconciliation"
+endpoint_attribute = "EndpointLLMCompletion.init_args.base_url"
+endpoint_path = "/v1"
+
+
+[tool.sinapsis.examples.bank-reconciliation]
+description = "Bank reconciliation with interchangeable LLM providers"
+default_variant = "local"
+protocol = ["pandas"]
+acceleration = "cpu"
+dependencies = ["sinapsis-bank-reconciliation[demo]>=1.0.3,<2"]
+assets = ["examples/inference/adjudication_prompt.txt"]
+
+
+[tool.sinapsis.examples.bank-reconciliation.entrypoint]
+type = "agent"
+
+
+[tool.sinapsis.examples.bank-reconciliation.variants.local]
+environment = ["OPENAI_API_KEY", "LLM_API_KEY"]
+dependencies = ["sinapsis-bank-reconciliation[endpoint]"]
+services = ["llama-server"]
+config = "examples/inference/packets_local.yaml"
+
+[tool.sinapsis.examples.bank-reconciliation.variants.inplace]
+dependencies = ["sinapsis-bank-reconciliation[inplace]"]
+acceleration = "auto"
+config = "examples/inference/packets_light.yaml"
+
+
+[tool.sinapsis.examples.bank-reconciliation.variants.openai]
+environment = ["OPENAI_API_KEY", "LLM_API_KEY"]
+dependencies = ["sinapsis-bank-reconciliation[endpoint]"]
+config = "examples/inference/packets_openai.yaml"

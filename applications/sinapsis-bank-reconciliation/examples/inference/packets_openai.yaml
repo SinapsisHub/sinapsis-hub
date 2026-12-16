@@ -1,0 +1,98 @@
+agent:
+  name: bank_reconciliation
+  description: >
+    Supply two DataFrame packets in order. Bank needs reference and amount.
+    ERP needs doc_number and amount. Use signed amounts. The condensed result
+    is the reconciliation_summary packet.
+
+templates:
+  - template_name: InputTemplate
+    class_name: InputTemplate
+    attributes: {}
+
+  - template_name: ExactMatcher
+    class_name: ExactMatch
+    template_input: InputTemplate
+    attributes:
+      from_packet_index: 0
+      from_column: "reference"
+      to_packet_index: 1
+      to_column: "doc_number"
+      exact_matches_source: "exact_matches"
+      no_exact_matches_source: "no_exact_matches"
+
+  - template_name: FuzzyMatcher
+    class_name: RapidFuzzPairWrapper
+    template_input: ExactMatcher
+    attributes:
+      from_source: "no_exact_matches"
+      from_column: "reference"
+      to_packet_index: 1
+      to_column: "doc_number"
+      matches_source: "fuzzy_matches"
+      min_similarity: 0.8
+      rapidfuzz_init:
+        n_jobs: 1
+
+  - template_name: Reconcile
+    class_name: BankReconciliation
+    template_input: FuzzyMatcher
+    attributes:
+      bank_packet_index: 0
+      erp_packet_index: 1
+      bank_ref_col: "reference"
+      bank_amount_col: "amount"
+      erp_ref_col: "doc_number"
+      erp_amount_col: "amount"
+      amount_tolerance: 0.0
+      # Round the amount difference to 3 decimals before comparing (absorbs binary
+      # float drift, e.g. 100.10 + 200.20 = 300.2999...).
+      amount_decimals: 3
+      # 1.0 -> only EXACT reference matches auto-reconcile; every fuzzy match is routed
+      # to identity adjudication instead of being trusted.
+      match_min_similarity: 1.0
+      # Deterministically classify each fuzzy candidate's reference identity; the
+      # clear-cut approve/reject cases are settled here and only the genuinely ambiguous
+      # residue is left for the LLM judge — capping LLM load.
+      resolve_identity: true
+      overwrite: true
+
+  - template_name: CaseBuilder
+    class_name: AdjudicationCaseBuilder
+    template_input: Reconcile
+    attributes:
+      bank_packet_index: 0
+      bank_ref_col: "reference"
+      # System prompt for the judge; read at runtime (relative to the application directory).
+      prompt_path: "examples/inference/adjudication_prompt.txt"
+
+  - template_name: EndpointLLMCompletion
+    class_name: EndpointLLMCompletion
+    template_input: CaseBuilder
+    attributes:
+      init_args:
+        base_url: "https://api.openai.com/v1"
+        llm_model_name: "gpt-4o-mini"
+      completion_args:
+        temperature: 0.1
+        max_tokens: 1024
+        response_format:
+          type: json_object
+
+  - template_name: Resolver
+    class_name: AdjudicationResolver
+    template_input: EndpointLLMCompletion
+    attributes:
+      bank_packet_index: 0
+      erp_packet_index: 1
+      erp_ref_col: "doc_number"
+
+  - template_name: SummaryTable
+    class_name: ReconciliationSummaryTable
+    template_input: Resolver
+    attributes:
+      bank_packet_index: 0
+      bank_ref_col: "reference"
+      erp_packet_index: 1
+      erp_ref_col: "doc_number"
+      summary_source: "reconciliation_summary"

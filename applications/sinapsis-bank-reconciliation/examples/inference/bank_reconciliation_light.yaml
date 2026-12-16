@@ -1,0 +1,170 @@
+agent:
+  name: bank_reconciliation
+  description: >
+    Single agent that reconciles a bank statement against ERP rows end to end. Two CSVs
+    are read into the container; ExactMatch splits the bank references into exact Doc
+    Number matches and a non-exact residual; RapidFuzzPairWrapper fuzzy-matches the
+    residual; BankReconciliation groups rows by matched reference, compares amounts and
+    deterministically settles the clear-cut fuzzy cases. AdjudicationCaseBuilder turns
+    the residual ambiguous cases into an LLM request, the embedded LLaMACPPTextCompletion
+    judge decides document identity, AdjudicationResolver resolves the final flags from
+    those verdicts (mirroring onto ERP) and ReconciliationSummaryTable emits a condensed
+    one-row-per-reference view. The webapp overrides the file paths and column names at
+    runtime via `update_template_attribute`; all outputs are read back from the
+    DataContainer (packets + generic_data).
+
+    Light variant sized for a ~4 GB VRAM GPU (Qwen2.5-3B-Instruct Q4_K_M).
+
+templates:
+  - template_name: InputTemplate
+    class_name: InputTemplate
+    attributes: {}
+
+  - template_name: BankCSVReader
+    class_name: CSVDatasetReader
+    template_input: InputTemplate
+    attributes:
+      root_dir: "examples/artifacts"
+      # Placeholder default; the webapp overrides root_dir/path_to_csv at runtime with
+      # the file uploaded in the UI. Points at the bundled sample so the agent builds.
+      path_to_csv: "sample_bank.csv"
+      store_as_time_series: false
+
+  - template_name: ERPCSVReader
+    class_name: CSVDatasetReader
+    template_input: BankCSVReader
+    attributes:
+      root_dir: "examples/artifacts"
+      # Placeholder default; overridden at runtime by the webapp (see BankCSVReader).
+      path_to_csv: "sample_erp.csv"
+      store_as_time_series: false
+
+  - template_name: ExactMatcher
+    class_name: ExactMatch
+    template_input: ERPCSVReader
+    attributes:
+      from_source: "BankCSVReader_x_dataset"
+      from_column: "Reference1"
+      to_source: "ERPCSVReader_x_dataset"
+      to_column: "Reference1"
+      exact_matches_source: "exact_matches"
+      no_exact_matches_source: "no_exact_matches"
+
+  - template_name: FuzzyMatcher
+    class_name: RapidFuzzPairWrapper
+    template_input: ExactMatcher
+    attributes:
+      from_source: "no_exact_matches"
+      from_column: "Reference1"
+      to_source: "ERPCSVReader_x_dataset"
+      to_column: "Reference1"
+      matches_source: "fuzzy_matches"
+      min_similarity: 0.8
+      rapidfuzz_init:
+        n_jobs: 1
+
+  - template_name: Reconcile
+    class_name: BankReconciliation
+    template_input: FuzzyMatcher
+    attributes:
+      bank_source: "BankCSVReader_x_dataset"
+      erp_source: "ERPCSVReader_x_dataset"
+      bank_ref_col: "Reference1"
+      # Bank statement carries one signed Amount column (JDE trailing-minus negatives).
+      bank_amount_col: "Amount"
+      erp_ref_col: "Reference1"
+      # JDE accounting splits the posting across Debits/Credits; the template merges
+      # them into one signed amount (debit - credit).
+      erp_debit_col: "Debits"
+      erp_credit_col: "Credits"
+      amount_tolerance: 0.0
+      # Round the amount difference to 3 decimals before comparing (absorbs binary
+      # float drift, e.g. 100.10 + 200.20 = 300.2999...).
+      amount_decimals: 3
+      # 1.0 -> only EXACT reference matches auto-reconcile; every fuzzy match is routed
+      # to identity adjudication instead of being trusted.
+      match_min_similarity: 1.0
+      # Deterministically classify each fuzzy candidate's reference identity; the
+      # clear-cut approve/reject cases are settled here and only the genuinely ambiguous
+      # residue is left for the LLM judge — capping LLM load.
+      resolve_identity: true
+      overwrite: true
+
+  - template_name: CaseBuilder
+    class_name: AdjudicationCaseBuilder
+    template_input: Reconcile
+    attributes:
+      bank_source: "BankCSVReader_x_dataset"
+      bank_ref_col: "Reference1"
+      # System prompt for the judge; read at runtime (relative to the webapp's cwd).
+      prompt_path: "examples/inference/adjudication_prompt.txt"
+
+  - template_name: LLaMACPPTextCompletion
+    class_name: LLaMACPPTextCompletion
+    template_input: CaseBuilder
+    attributes:
+      init_args:
+        llm_model_name: bartowski/Qwen2.5-3B-Instruct-GGUF
+        llm_model_file: Qwen2.5-3B-Instruct-Q4_K_M.gguf
+        n_ctx: 2048
+        n_threads: 4
+        n_gpu_layers: 10
+        flash_attn_type: -1
+        seed: 10
+      completion_args:
+        temperature: 0.1
+        max_tokens: 1024
+        response_format:
+          type: json_object
+          schema:
+            type: object
+            additionalProperties: false
+            properties:
+              verdicts:
+                type: array
+                description: One verdict per input bank_row_id.
+                items:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    bank_row_id:
+                      type: string
+                      description: Echo of the bank_row_id from the input case.
+                    decision:
+                      type: string
+                      enum: [approve, reject, needs_human]
+                    confidence:
+                      type: number
+                      description: 0.0 (uncertain) to 1.0 (certain).
+                    rationale:
+                      type: string
+                      description: One short sentence citing the reference difference (the drift kind or the specific character change). No flags, no amounts.
+                  required:
+                    - bank_row_id
+                    - decision
+                    - confidence
+                    - rationale
+              summary:
+                type: string
+                description: Short plain-language recommendation for the human reviewer.
+            required:
+              - verdicts
+              - summary
+
+  - template_name: Resolver
+    class_name: AdjudicationResolver
+    template_input: LLaMACPPTextCompletion
+    attributes:
+      bank_source: "BankCSVReader_x_dataset"
+      erp_source: "ERPCSVReader_x_dataset"
+      erp_ref_col: "Reference1"
+
+  - template_name: SummaryTable
+    class_name: ReconciliationSummaryTable
+    template_input: Resolver
+    attributes:
+      bank_source: "BankCSVReader_x_dataset"
+      bank_ref_col: "Reference1"
+      erp_source: "ERPCSVReader_x_dataset"
+      erp_ref_col: "Reference1"
+      summary_source: "reconciliation_summary"
