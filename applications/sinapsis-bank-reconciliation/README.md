@@ -19,6 +19,7 @@ sinapsis-bank-reconciliation
 <a href="#results">Results</a> •
 <a href="#templates">Templates</a> •
 <a href="#local-development">Development</a> •
+<a href="#troubleshooting">Troubleshooting</a> •
 <a href="#license">License</a>
 </p>
 
@@ -61,9 +62,115 @@ When the agent is ready:
 5. Run the agent and inspect the `reconciliation_summary` DataFrame packet.
 
 No local UI, manually started model server or separate file-reader agent is
-required. For browsers that block access to a local HTTP API from the hosted
-HTTPS page, see the
-[local HTTPS instructions](../../tools/dev/sinapsis-infra/README.md#optional-local-https-and-remote-access).
+required.
+
+### macOS and Safari
+
+On macOS, prefer the native venv backend for Metal acceleration. If the demo is
+not already running, start it with:
+
+```bash
+export LLM_API_KEY="local" OPENAI_API_KEY="local"
+sinx-infra launch bank-reconciliation --backend venv --detach
+sinx-infra ps
+```
+
+Safari can block requests from the hosted HTTPS Studio to the local HTTP API.
+If the normal Local connection works, no proxy is needed. Otherwise use
+[Caddy](https://caddyserver.com/docs/install) to provide HTTPS on the same
+machine:
+
+1. Install Caddy (with [Homebrew](https://formulae.brew.sh/formula/caddy)):
+
+   ```bash
+   brew install caddy
+   ```
+
+2. In a terminal, enter the actual HTTP API port shown by `sinx-infra ps`.
+   Infra allocates this port dynamically; do not assume it is the same on
+   every launch. Use an unused port for HTTPS (8443 in this example).
+
+   ```bash
+   printf 'Sinapsis API port: '
+   read -r SINX_LOCAL_API_PORT
+   export SINX_LOCAL_API_PORT
+   export SINX_HTTPS_PORT=8443
+
+   curl -i "http://127.0.0.1:$SINX_LOCAL_API_PORT/api/v1/health"
+   ```
+
+   A `401 Unauthorized` response mentioning the local access token is expected
+   from this unauthenticated probe and confirms that the API is reachable.
+   If the connection is refused, check the runtime and port before proceeding.
+
+3. Create a configuration directory outside the repository:
+
+   ```bash
+   mkdir -p ~/.config/sinapsis
+   nano ~/.config/sinapsis/Caddyfile.local
+   ```
+
+   Save the following configuration in that file. It can be reused for other
+   Sinapsis demos; no port needs to be edited in the file itself.
+
+   ```caddyfile
+   {
+       auto_https disable_redirects
+   }
+
+   https://127.0.0.1:{$SINX_HTTPS_PORT} {
+       bind 127.0.0.1
+       tls internal
+       reverse_proxy 127.0.0.1:{$SINX_LOCAL_API_PORT}
+   }
+   ```
+
+   Validate and start Caddy from the same terminal, where both port
+   variables are exported:
+
+   ```bash
+   caddy validate --config ~/.config/sinapsis/Caddyfile.local --adapter caddyfile
+   caddy run --config ~/.config/sinapsis/Caddyfile.local --adapter caddyfile
+   ```
+
+   Keep this terminal open: `caddy run` runs in the foreground, and Ctrl+C
+   stops the proxy. If you already have a Caddy instance, integrate the site
+   into its existing configuration instead of starting a competing process.
+   If the Sinapsis proxy is already running, see
+   [reloading the proxy](#api-port-changed-after-relaunch) below.
+
+4. If Caddy cannot automatically install its local root certificate, run
+   `caddy trust` from a second terminal while your Caddy instance is running.
+   Approve the system prompt for your own local Caddy CA if required. Never
+   disable Safari's certificate verification or mixed-content protections.
+   Restart Safari if it does not recognise the newly trusted certificate.
+
+5. In another terminal, check HTTPS (substitute your HTTPS port if you
+   chose a different one):
+
+   ```bash
+   curl -i https://127.0.0.1:8443/api/v1/health
+   ```
+
+   An HTTP response of `401 Unauthorized` with the local access token
+   message confirms that HTTPS and the upstream are working. If the request
+   fails, see [Troubleshooting](#troubleshooting).
+
+6. Open [Sinapsis Studio](https://studio.sinapsis.tech/studio) in Safari, choose
+   **Local**, and enter the proxy's HTTPS URL, for example
+   `https://127.0.0.1:8443/api/`. Enter the runtime access token; retrieve it
+   with `sinx-infra token bank-reconciliation-local` if needed (use the
+   actual runtime name shown by `sinx-infra ps`). Allow local-network access
+   if Safari or macOS asks for permission.
+
+The proxy and API both remain on loopback; no public endpoint or VPN is
+required. If a later launch assigns a new HTTP API port, follow the
+[reload instructions](#api-port-changed-after-relaunch). Stop your Caddy
+process with Ctrl+C and stop the runtime with `sinx-infra stop` followed by
+its runtime name when finished.
+
+See the [local HTTPS and remote access guide](../../tools/dev/sinapsis-infra/docs/local-deployment.md#optional-local-https-and-remote-access)
+for further details.
 
 ### Inference variants
 
@@ -467,6 +574,87 @@ for detailed provisioning, runtime management and hardware configuration.
   reconciliations.
 - The application returns annotated data; it does not post transactions or
   write decisions back to an ERP.
+
+## Troubleshooting
+
+### Health endpoint returns 401 Unauthorized
+
+Both of these unauthenticated probes can return `401 Unauthorized` with
+the detail `Invalid or missing local access token.`:
+
+```bash
+curl -i "http://127.0.0.1:$SINX_LOCAL_API_PORT/api/v1/health"
+curl -i "https://127.0.0.1:$SINX_HTTPS_PORT/api/v1/health"
+```
+
+Set the port variables first as described in the
+[macOS and Safari instructions](#macos-and-safari). The HTTPS probe assumes
+the proxy is running and its certificate is trusted. A 401 response with
+this detail confirms connectivity, not agent readiness or authentication.
+If Studio itself reports a token error, retrieve the current runtime token
+using `sinx-infra token` followed by the runtime name from `sinx-infra ps`
+and reconnect. Do not disable authentication.
+
+### Caddy returns 502 Bad Gateway or upstream connection refused
+
+If Caddy logs `dial tcp 127.0.0.1:...: connect: connection refused`, the browser
+has reached the proxy but the configured upstream is unavailable.
+
+Run `sinx-infra ps` and check the actual HTTP API port and runtime status.
+If the runtime is stopped, launch it again. Probe the HTTP endpoint directly
+as above before retrying HTTPS. If the port changed, update the proxy using
+the following instructions. A Caddy 502 is not by itself a Safari certificate
+or CORS error.
+
+### API port changed after relaunch
+
+Run `sinx-infra ps` and use the newly reported API port. In a terminal,
+set both port variables again (including the original HTTPS port):
+
+```bash
+printf 'Sinapsis API port: '
+read -r SINX_LOCAL_API_PORT
+export SINX_LOCAL_API_PORT
+export SINX_HTTPS_PORT=8443
+```
+
+If your Caddy instance is still running, reload its configuration from this
+terminal:
+
+```bash
+caddy reload --config ~/.config/sinapsis/Caddyfile.local --adapter caddyfile
+```
+
+The HTTPS address stays the same as long as the chosen HTTPS port does not
+change. Check the HTTPS health endpoint again and retrieve the current
+runtime token before reconnecting.
+
+### Caddy reload fails with connection refused on port 2019
+
+The reload command needs an already-running Caddy instance with its default
+local administration endpoint available. If you stopped the foreground
+proxy, there is nothing to reload. After setting the port variables in the
+same terminal, start it again:
+
+```bash
+caddy run --config ~/.config/sinapsis/Caddyfile.local --adapter caddyfile
+```
+
+Keep Caddy running while using Studio. If you already have a Caddy instance
+using a different administration endpoint, use its own configuration and
+reload procedure rather than starting a second server.
+
+The warning about Caddyfile formatting is not a startup or reload failure;
+it can be resolved optionally with
+`caddy fmt --overwrite ~/.config/sinapsis/Caddyfile.local`.
+
+### Safari still reports a certificate or mixed-content error
+
+Use the HTTPS proxy address (including `/api/`), not the upstream HTTP address.
+Follow the [local CA trust instructions](#macos-and-safari) while your own
+Caddy instance is running. Do not disable certificate checks or browser
+security settings. Check that Safari has any required local-network
+permissions.
 
 ## Documentation and resources
 
