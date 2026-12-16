@@ -21,13 +21,6 @@ dependencies = [
 
 [project.optional-dependencies]
 demo = ["sinapsis-polyfuzz>=1.1.0"]
-legacy-gradio = [
-    "sinapsis-data-readers",
-    "sinapsis-polyfuzz",
-    "gradio>=5,<6",
-    "openpyxl",
-    "xlrd",
-]
 endpoint = ["sinapsis-chatbots-base[endpoint]"]
 inplace = [
     "sinapsis-llama-cpp",
