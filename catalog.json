@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "name": "bank-reconciliation",
+      "kind": "application",
+      "path": "applications/sinapsis-bank-reconciliation",
+      "variants": [
+        "local",
+        "inplace",
+        "openai"
+      ],
+      "default_variant": "local"
+    }
+  ]
+}
