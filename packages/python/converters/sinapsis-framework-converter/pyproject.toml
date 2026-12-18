@@ -1,0 +1,351 @@
+[project]
+name = "sinapsis-framework-converter"
+version = "1.0.0a1"
+description = "Sinapsis Templates for model conversion, quantization and deployment preparation across AI frameworks."
+requires-python = ">=3.13"
+readme = "README.md"
+authors = [
+    { name = "Ariel Ruiz-Garcia", email = "ariel@sinapsis.tech" },
+]
+maintainers = [
+    { name = "sinapsis", email = "dev@sinapsis.tech" },
+]
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+keywords = [
+    "sinapsis",
+    "ai",
+    "templates",
+    "model-conversion",
+    "quantization",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "sinapsis>=1,<2",
+    "pydantic>=2.11,<3",
+    "filelock>=3.16,<4",
+    "typer>=0.16,<1",
+    "packaging>=24,<27",
+]
+
+[project.optional-dependencies]
+# Install independent conversion environments, not all extras together.
+torch-onnx = [
+    "torch>=2.9,<3",
+    "onnx>=1.18,<2",
+    "onnxscript>=0.4,<1",
+    "protobuf>=5",
+]
+torch-tensorrt = [
+    "torch==2.9.0",
+    "torch-tensorrt==2.9.0",
+    "cuda-bindings>=12.8,<14",
+]
+# CUDA ABI selection is explicit: use the CUDA 12 or CUDA 13 extra below.
+# sinapsis-infra can provision the pinned TensorRT/CUDA runtime separately.
+tensorrt = [
+    "tensorrt-cu12>=10.13.3,<11",
+    "cuda-bindings>=12.8,<13",
+    "onnx>=1.18,<2",
+    "protobuf>=5",
+    "numpy>=2,<3",
+]
+tensorrt-cu13 = [
+    "tensorrt-cu13>=10.13.3,<11",
+    "cuda-bindings>=13,<14",
+    "onnx>=1.18,<2",
+    "protobuf>=5",
+    "numpy>=2,<3",
+]
+onnx = [
+    "onnx>=1.18,<2",
+    "protobuf>=5",
+]
+onnxruntime = [
+    "onnx>=1.18,<2",
+    "onnxruntime>=1.22,<2",
+    "protobuf>=5",
+    "numpy>=2,<3",
+]
+coreml = [
+    "coremltools>=9,<10",
+]
+# Core ML Tools 9 validates PyTorch 2.7. Keep export and conversion in the same environment.
+torch-coreml = [
+    "torch>=2.7,<2.8",
+    "coremltools>=9,<10",
+]
+torch-litert = [
+    "torch>=2.9,<3",
+    "litert-torch>=0.10,<1",
+]
+executorch = [
+    "torch>=2.9,<3",
+    "executorch>=1.0,<2",
+]
+executorch-quantization = [
+    "torch>=2.9,<3",
+    "executorch>=1.0,<2",
+    "torchao>=0.13,<1",
+]
+tensorflow = [
+    "tensorflow>=2.20,<3",
+    "keras>=3.10,<4",
+    "numpy>=2,<3",
+]
+openvino = [
+    "openvino>=2025.4,<2027",
+    "onnx>=1.18,<2",
+    "protobuf>=5",
+]
+torch-openvino = [
+    "torch>=2.9,<3",
+    "openvino>=2025.4,<2027",
+]
+gguf-quantize = [
+]
+gguf = [
+    "gguf>=0.17,<1",
+    "numpy>=2,<3",
+    "safetensors>=0.5,<1",
+    "transformers>=4.56,<6",
+    "sentencepiece>=0.2,<1",
+    "torch>=2.9,<3",
+    "protobuf>=5",
+]
+llm-compressor = [
+    "llmcompressor>=0.15,<0.16",
+    "transformers>=4.56,<6",
+    "datasets>=3,<5",
+    "accelerate>=1,<2",
+    "torch>=2.9,<3",
+    "safetensors>=0.5,<1",
+]
+modelopt-onnx = [
+    "nvidia-modelopt[onnx]>=0.49,<0.50",
+    "onnx>=1.18,<2",
+    "numpy>=2,<3",
+]
+modelopt = [
+    "nvidia-modelopt[hf]>=0.49,<0.50",
+    "torch>=2.9,<3",
+    "transformers>=4.56,<6",
+    "safetensors>=0.5,<1",
+]
+peft = [
+    "peft>=0.17,<1",
+    "transformers>=4.56,<6",
+    "torch>=2.9,<3",
+    "safetensors>=0.5,<1",
+]
+mlx = [
+    "mlx-lm>=0.32,<0.33; sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+llm-executorch = [
+    "optimum-executorch>=1.1,<2",
+    "transformers>=4.56,<6",
+]
+llm-onnx = [
+    "optimum-onnx>=0.1,<1",
+    "transformers>=4.56,<6",
+    "torch>=2.9,<3",
+    "onnx>=1.18,<2",
+    "onnxruntime>=1.22,<2",
+]
+llm-ort-genai = [
+    "onnxruntime-genai>=0.20,<0.21",
+    "onnx-ir>=0.1,<1",
+    "transformers>=4.56,<6",
+    "torch>=2.9,<3",
+    "onnx>=1.18,<2",
+    "safetensors>=0.5,<1",
+]
+llm-openvino = [
+    # Optimum Intel currently uses torch.jit.trace for causal model export.
+    "torch>=2.9,<2.16",
+    "optimum-intel[openvino]>=2.4,<3",
+    "nncf>=2.18,<4",
+]
+bitsandbytes = [
+    "bitsandbytes>=0.48,<1",
+    "transformers>=4.56,<6",
+    "torch>=2.9,<3",
+    "accelerate>=1,<2",
+    "safetensors>=0.5,<1",
+]
+quark = [
+    "amd-quark>=0.13,<0.15",
+    "torch>=2.10,<3",
+    "safetensors>=0.5,<1",
+]
+
+# Core AI compiler is available independently of the Apple-only runtime.
+# coreai-torch 0.4.4 validates versions through PyTorch 2.13; avoid untested newer ATen dialects.
+coreai = [
+    "torch>=2.9,<2.14",
+    "coreai-torch>=0.4.3,<0.5",
+    "coreai-core>=1.0.0b3,<2",
+]
+hf-coreml = [
+    "torch>=2.7,<2.8",
+    "transformers>=4.56,<5",
+    "coremltools>=9,<10",
+    "numpy>=2,<3",
+    "safetensors>=0.5,<1",
+]
+hf-coreai = [
+    "torch>=2.9,<2.14",
+    "transformers>=4.56,<6",
+    "coreai-torch>=0.4.3,<0.5",
+    "coreai-core>=1.0.0b3,<2",
+    "numpy>=2,<3",
+    "safetensors>=0.5,<1",
+]
+# CoreAI Opt 0.3.0 uses TorchAO's Torch 2.9-compatible release.
+coreai-opt = [
+    "torch==2.9.1",
+    "torchao==0.15.0",
+    "transformers==4.57.6",
+    "coreai-torch==0.4.3",
+    "coreai-core==1.0.0b3",
+    "coreai-opt[coreai]==0.3.0",
+    "scikit-learn>=1.0,<2",
+    "numpy>=2,<3",
+    "safetensors>=0.5,<1",
+]
+# Validation only: never a dependency of the production runtime on the converter.
+validate-trt-cu12 = [
+    "sinapsis-tensorrt[cu12]>=1.0.0a1,<2",
+]
+validate-trt-cu13 = [
+    "sinapsis-tensorrt[cu13]>=1.0.0a1,<2",
+]
+
+[project.scripts]
+sinapsis-convert = "sinapsis_framework_converter.cli:main"
+
+[project.urls]
+Homepage = "https://sinapsis.tech"
+Documentation = "https://docs.sinapsis.tech/docs/latest"
+Tutorials = "https://docs.sinapsis.tech/docs/latest/tutorials"
+Repository = "https://github.com/SinapsisHub/sinapsis-hub"
+Issues = "https://github.com/SinapsisHub/sinapsis-hub/issues"
+Discord = "https://discord.gg/uuBqQqu2vS"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sinapsis_framework_converter"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/MODEL_TEST_MATRIX.md", "/tests", "/src/sinapsis_framework_converter", "/pyproject.toml", "/README.md", "/README.es.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.6.0",
+    "ruff>=0.15.12",
+    "ty>=0.0.32",
+    "pytest>=8.3,<10",
+    "pytest-cov>=6,<8",
+    "pyyaml>=6.0.2,<7",
+    "deptry",
+    "twine>=6,<7",
+    "sinapsis-cli>=1.0.2,<2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["integration: real optional backend or framework integration", "gpu: requires a compatible GPU"]
+
+[tool.coverage.run]
+source = ["sinapsis_framework_converter"]
+branch = true
+
+[tool.ruff]
+line-length = 120
+show-fixes = true
+target-version = "py313"
+fix = true
+
+[tool.ruff.lint]
+select = [
+    "ARG",
+    "ANN",
+    "BLE",
+    "C4",
+    "E",
+    "F",
+    "FIX",
+    "FLY",
+    "I",
+    "PERF",
+    "PIE",
+    "RUF",
+    "RSE",
+    "SIM",
+    "SLOT",
+    "T10",
+    "T20",
+    "TD",
+    "TID",
+]
+ignore = [
+    "ANN401",
+    "E501",
+]
+preview = true
+extend-select = [
+    "D102",
+    "D103",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+skip-magic-trailing-comma = true
+
+[tool.sinapsis.infra]
+schema_version = 2
+enabled = true
+backends = ["docker", "venv"]
+accelerators = ["any"]
+
+[tool.sinapsis.infra.extras.tensorrt]
+accelerators = ["cuda"]
+[tool.sinapsis.infra.extras.tensorrt-cu13]
+accelerators = ["cuda"]
+[tool.sinapsis.infra.extras.torch-tensorrt]
+accelerators = ["cuda"]
+[tool.sinapsis.infra.extras.modelopt]
+accelerators = ["cuda"]
+[tool.sinapsis.infra.extras.mlx]
+accelerators = ["metal"]
+backends = ["venv"]
+
+[tool.uv]
+conflicts = [
+    [{ extra = "tensorrt" }, { extra = "tensorrt-cu13" }],
+    [{ extra = "torch-tensorrt" }, { extra = "quark" }],
+]
+
+[tool.sinapsis.release]
+registry = "pypi"
+source_visibility = "public"
+catalog_visibility = "PUBLIC"
+artifact_visibility = "PUBLIC"
+import_name = "sinapsis_framework_converter"
+inspect_templates = true
+
+[tool.hatch.version]
+source = "vcs"

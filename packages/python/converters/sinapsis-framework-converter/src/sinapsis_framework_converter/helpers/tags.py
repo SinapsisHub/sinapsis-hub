@@ -1,0 +1,27 @@
+"""Shared catalogue tags for model conversion."""
+from enum import StrEnum
+
+
+class Tags(StrEnum):
+    CONVERSION = "conversion"
+    FRAMEWORK_CONVERSION = "framework_conversion"
+    MODEL_CONVERSION = "model_conversion"
+    MODELS = "models"
+    PYTORCH = "pytorch"
+    ONNX = "onnx"
+    TENSORFLOW = "tensorflow"
+    TENSORRT = "tensorrt"
+    KERAS = "keras"
+    LLM = "llm"
+    HUGGINGFACE = "huggingface"
+    GGUF = "gguf"
+    QUANTIZATION = "quantization"
+    MOBILE = "mobile"
+    COREML = "coreml"
+    LITERT = "litert"
+    EXECUTORCH = "executorch"
+    OPENVINO = "openvino"
+    MLX = "mlx"
+    LLM_COMPRESSOR = "llm_compressor"
+    MODELOPT = "modelopt"
+    EXPORT = "export"
