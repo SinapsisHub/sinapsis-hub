@@ -1,0 +1,23 @@
+agent:
+  name: tensorcast
+  attributes:
+    agent_mode: generator
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Images
+  class_name: FolderImageDatasetCV2
+  template_input: InputTemplate
+  attributes:
+    root_dir: .
+    data_dir: images
+    pattern: '**/*.jpg'
+    shuffle_data: false
+    samples_to_load: -1
+    load_on_init: false
+- template_name: TensorCast
+  class_name: TensorCast
+  template_input: Images
+  attributes:
+    dtype: float32
