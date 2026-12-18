@@ -1,0 +1,16 @@
+agent:
+  name: hf_coreai
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: HuggingFaceCoreAIConverter
+  class_name: HuggingFaceCoreAIConverter
+  template_input: InputTemplate
+  attributes:
+    model_path: models/distilbert
+    output_path: artifacts/distilbert.aimodel
+    conversion_policy: if_missing
+    conversion_args:
+      task: text-classification
+      sample_inputs: data/distilbert_inputs.npz

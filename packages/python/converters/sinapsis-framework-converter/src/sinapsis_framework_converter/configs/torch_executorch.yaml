@@ -1,0 +1,14 @@
+agent:
+  name: torch_executorch
+  description: Lower a trusted exported program to ExecuTorch with XNNPACK delegation.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: TorchExecuTorchConverter
+  class_name: TorchExecuTorchConverter
+  template_input: InputTemplate
+  attributes:
+    model_path: models/mobilenet_v2.pt2
+    output_path: artifacts/mobilenet_v2.pte
+    conversion_policy: if_missing

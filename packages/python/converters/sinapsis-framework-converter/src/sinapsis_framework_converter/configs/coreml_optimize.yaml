@@ -1,0 +1,14 @@
+agent:
+  name: coreml_optimize
+  description: Compress Core ML ML Program weights using linear quantization.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: CoreMLModelOptimizer
+  class_name: CoreMLModelOptimizer
+  template_input: InputTemplate
+  attributes:
+    model_path: artifacts/mobilenet_v2.mlpackage
+    output_path: artifacts/mobilenet_v2_int8.mlpackage
+    conversion_policy: if_missing

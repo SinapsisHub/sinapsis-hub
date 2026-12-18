@@ -1,0 +1,16 @@
+agent:
+  name: litert_optimize
+  description: Convert and calibrate a TensorFlow SavedModel for integer LiteRT deployment.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: LiteRTModelOptimizer
+  class_name: LiteRTModelOptimizer
+  template_input: InputTemplate
+  attributes:
+    model_path: artifacts/keras_saved_model
+    output_path: artifacts/mobilenet_v2_int8.tflite
+    conversion_policy: if_missing
+    conversion_args:
+      calibration_data: data/keras_calibration.npz

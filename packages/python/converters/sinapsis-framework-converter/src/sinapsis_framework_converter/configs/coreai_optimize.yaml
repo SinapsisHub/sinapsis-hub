@@ -1,0 +1,16 @@
+agent:
+  name: coreai_optimize
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: CoreAIModelOptimizer
+  class_name: CoreAIModelOptimizer
+  template_input: InputTemplate
+  attributes:
+    model_path: models/distilbert
+    output_path: artifacts/distilbert_w4.aimodel
+    conversion_policy: if_missing
+    conversion_args:
+      task: text-classification
+      sample_inputs: data/distilbert_inputs.npz
