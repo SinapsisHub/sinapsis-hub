@@ -1,0 +1,142 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sinapsis-lm-eval"
+version = "1.0.0a1"
+description = "Packet-native language model evaluation and checkpoint comparison with Sinapsis."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+authors = [
+    { name = "Ariel Ruiz-Garcia", email = "ariel@sinapsis.tech" },
+]
+maintainers = [
+    { name = "sinapsis", email = "dev@sinapsis.tech" },
+]
+keywords = [
+    "sinapsis",
+    "llm",
+    "evaluation",
+    "lm-eval",
+    "vllm",
+    "quantization",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "sinapsis>=1,<2",
+    "pydantic>=2.11,<3",
+]
+
+[project.optional-dependencies]
+vllm = [
+    "lm-eval[vllm,ifeval]==0.4.11",
+    "vllm>=0.15,<0.16",
+]
+gguf = [
+    "lm-eval[hf,api,ifeval,math]>=0.4.14.dev0,<0.5",
+    "transformers>=4.56,<6",
+    "requests>=2.32,<3",
+]
+cli = [
+    "sinapsis-cli>=1.0.2,<2",
+]
+
+[project.urls]
+Homepage = "https://sinapsis.tech"
+Documentation = "https://docs.sinapsis.tech/docs/latest"
+Tutorials = "https://docs.sinapsis.tech/docs/latest/tutorials"
+Repository = "https://github.com/SinapsisHub/sinapsis-hub"
+Issues = "https://github.com/SinapsisHub/sinapsis-hub/issues"
+Discord = "https://discord.gg/uuBqQqu2vS"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.6.0",
+    "ruff>=0.15.12",
+    "ty>=0.0.32",
+    "pytest>=8.3,<10",
+    "pytest-cov>=6,<8",
+    "pyyaml>=6.0.2,<7",
+    "deptry",
+    "twine>=6,<7",
+    "sinapsis-cli>=1.0.2,<2",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sinapsis_lm_eval"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src/sinapsis_lm_eval", "/pyproject.toml", "/README.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["integration: real model or agent runtime integration"]
+
+[tool.coverage.run]
+source = ["sinapsis_lm_eval"]
+branch = true
+
+[tool.ruff]
+line-length = 120
+show-fixes = true
+target-version = "py313"
+fix = true
+
+[tool.ruff.lint]
+select = [
+    "ARG",
+    "ANN",
+    "BLE",
+    "C4",
+    "E",
+    "F",
+    "FIX",
+    "FLY",
+    "I",
+    "PERF",
+    "PIE",
+    "RUF",
+    "RSE",
+    "SIM",
+    "SLOT",
+    "T10",
+    "T20",
+    "TD",
+    "TID",
+]
+ignore = [
+    "ANN401",
+    "E501",
+]
+preview = true
+extend-select = [
+    "D102",
+    "D103",
+]
+
+[tool.sinapsis.release]
+registry = "pypi"
+source_visibility = "public"
+catalog_visibility = "PUBLIC"
+artifact_visibility = "PUBLIC"
+import_name = "sinapsis_lm_eval"
+inspect_templates = true
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+skip-magic-trailing-comma = true
+
+[tool.hatch.version]
+source = "vcs"
