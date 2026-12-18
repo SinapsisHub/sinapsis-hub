@@ -1,0 +1,17 @@
+agent:
+  name: hf_modelopt
+  description: Quantize and export a unified Hugging Face checkpoint with NVIDIA Model
+    Optimizer.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: HuggingFaceModelOptimizer
+  class_name: HuggingFaceModelOptimizer
+  template_input: InputTemplate
+  attributes:
+    model_path: models/qwen
+    output_path: artifacts/qwen-modelopt
+    conversion_policy: if_missing
+    conversion_args:
+      calibration_dataset: data/calibration.jsonl

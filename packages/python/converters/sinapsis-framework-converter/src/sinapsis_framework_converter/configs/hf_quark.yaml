@@ -1,0 +1,15 @@
+agent:
+  name: hf_quark
+  description: Quantize Hugging Face Safetensors directly with AMD Quark file-to-file
+    quantization.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: HuggingFaceQuarkQuantizer
+  class_name: HuggingFaceQuarkQuantizer
+  template_input: InputTemplate
+  attributes:
+    model_path: models/qwen
+    output_path: artifacts/qwen-quark
+    conversion_policy: if_missing

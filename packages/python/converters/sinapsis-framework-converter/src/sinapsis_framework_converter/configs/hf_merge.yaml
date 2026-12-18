@@ -1,0 +1,16 @@
+agent:
+  name: hf_merge
+  description: Merge a local PEFT adapter into a local causal language model.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: HuggingFaceModelMerger
+  class_name: HuggingFaceModelMerger
+  template_input: InputTemplate
+  attributes:
+    model_path: models/qwen
+    output_path: artifacts/qwen-merged
+    conversion_policy: if_missing
+    conversion_args:
+      adapter_path: models/qwen-adapter

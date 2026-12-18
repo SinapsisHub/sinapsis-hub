@@ -1,0 +1,6 @@
+quantization_stage:
+  quantization_modifiers:
+    QuantizationModifier:
+      targets: [Linear]
+      scheme: FP8_DYNAMIC
+      ignore: [lm_head]
