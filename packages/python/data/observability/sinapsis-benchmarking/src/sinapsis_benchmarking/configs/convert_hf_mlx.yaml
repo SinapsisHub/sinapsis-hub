@@ -1,0 +1,16 @@
+agent:
+  name: hf_mlx
+  description: Convert a local Hugging Face language model to MLX format.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: HuggingFaceMLXConverter
+  class_name: HuggingFaceMLXConverter
+  template_input: InputTemplate
+  attributes:
+    model_path: models/qwen
+    output_path: artifacts/qwen-mlx-fp
+    conversion_policy: if_missing
+    conversion_args:
+      quantize: false

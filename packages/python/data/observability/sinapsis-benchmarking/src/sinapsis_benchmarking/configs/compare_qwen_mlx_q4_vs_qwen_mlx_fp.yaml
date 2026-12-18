@@ -1,0 +1,15 @@
+agent:
+  name: compare_qwen_mlx_q4_vs_qwen_mlx_fp
+  attributes:
+    description: compare qwen mlx q4 vs qwen mlx fp
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Compare
+  class_name: BenchmarkComparison
+  template_input: Input
+  attributes:
+    reference_path: reports/qwen_mlx_fp.timing.json
+    candidate_path: reports/qwen_mlx_q4.timing.json
+    output_path: reports/compare_qwen_mlx_q4_vs_qwen_mlx_fp.json
