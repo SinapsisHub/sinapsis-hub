@@ -1,0 +1,23 @@
+agent:
+  name: compare_coreml_cpu_gpu
+  attributes:
+    description: compare coreml cpu gpu
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Timing
+  class_name: BenchmarkComparison
+  template_input: Input
+  attributes:
+    reference_path: reports/mobile_coreml_float16_cpu_only.timing.json
+    candidate_path: reports/mobile_coreml_float16_cpu_and_gpu.timing.json
+    output_path: reports/compare_coreml_cpu_gpu.timing.json
+- template_name: Outputs
+  class_name: PacketArrayComparison
+  template_input: Timing
+  attributes:
+    reference_path: reports/mobile_coreml_float16_cpu_only.outputs.npz
+    candidate_path: reports/mobile_coreml_float16_cpu_and_gpu.outputs.npz
+    mode: classification
+    output_path: reports/compare_coreml_cpu_gpu.outputs.json

@@ -1,0 +1,18 @@
+agent:
+  name: convert_mobile_float32
+  attributes:
+    description: convert mobile float32
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Convert
+  class_name: TorchCoreMLConverter
+  template_input: Input
+  attributes:
+    model_path: models/mobilenet_v2.pt2
+    output_path: artifacts/mobile_float32.mlpackage
+    conversion_policy: if_missing
+    conversion_args:
+      compute_precision: float32
+      deployment_target: iOS18

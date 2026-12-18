@@ -1,0 +1,76 @@
+agent:
+  name: mobile_litert_torch_cpu_verified
+  attributes:
+    description: mobile litert torch cpu verified
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Repeat
+  class_name: ForLoop
+  template_input: Input
+  attributes:
+    num_iterations: 25
+    reuse_container: false
+    agent_definition:
+      agent:
+        name: mobile_litert_torch_cpu_verified_iteration
+        attributes:
+          description: mobile litert torch cpu verified iteration
+      templates:
+      - template_name: Input
+        class_name: InputTemplate
+        attributes: {}
+      - template_name: Read
+        class_name: NumpyArrayPacketInput
+        template_input: Input
+        attributes:
+          sources:
+          - path: data/mobilenet_inputs.npz
+            key: images
+            collection: images
+          cache_arrays: true
+          copy_on_read: true
+      - template_name: BenchmarkStart
+        class_name: BenchmarkStart
+        template_input: Read
+        attributes:
+          collection: images
+          expected_items: 1
+          sync: none
+          fingerprint: true
+      - template_name: Infer
+        class_name: LiteRTInference
+        template_input: BenchmarkStart
+        attributes:
+          model_path: artifacts/mobilenet_v2_torch.tflite
+          signature: serving_default
+          accelerator: CPU
+          input_bindings:
+            args_0:
+              collection: images
+          output_shapes:
+            output_0:
+            - 1
+            - 1000
+          output_dtypes:
+            output_0: float32
+      - template_name: BenchmarkEnd
+        class_name: BenchmarkEnd
+        template_input: Infer
+        attributes:
+          start_template: BenchmarkStart
+          label: mobile_litert_torch_cpu_verified
+          workload_id: mobilenet_v2_torchvision_imagenet1k_v2_nchw_fp32
+          scope: host_output_inference_verified_replay
+          artifact_path: artifacts/mobilenet_v2_torch.tflite
+          output_path: reports/mobile_litert_torch_cpu_verified.timing.json
+          warmup: 5
+          runs: 20
+      - template_name: Snapshot
+        class_name: PacketArraySnapshot
+        template_input: BenchmarkEnd
+        attributes:
+          collection: images
+          benchmark_template: BenchmarkEnd
+          output_path: reports/mobile_litert_torch_cpu_verified.outputs.npz

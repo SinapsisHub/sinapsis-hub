@@ -1,0 +1,23 @@
+agent:
+  name: compare_coreml_fp16_w8
+  attributes:
+    description: compare coreml fp16 w8
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Timing
+  class_name: BenchmarkComparison
+  template_input: Input
+  attributes:
+    reference_path: reports/mobile_coreml_float16_all.timing.json
+    candidate_path: reports/mobile_coreml_w8_all.timing.json
+    output_path: reports/compare_coreml_fp16_w8.timing.json
+- template_name: Outputs
+  class_name: PacketArrayComparison
+  template_input: Timing
+  attributes:
+    reference_path: reports/mobile_coreml_float16_all.outputs.npz
+    candidate_path: reports/mobile_coreml_w8_all.outputs.npz
+    mode: classification
+    output_path: reports/compare_coreml_fp16_w8.outputs.json

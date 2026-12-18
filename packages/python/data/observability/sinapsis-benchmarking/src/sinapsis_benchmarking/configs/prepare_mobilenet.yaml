@@ -1,0 +1,61 @@
+agent:
+  name: prepare_mobilenet
+  attributes:
+    description: prepare mobilenet
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Read
+  class_name: FolderImageDatasetCV2
+  template_input: Input
+  attributes:
+    root_dir: .
+    data_dir: images/mobilenet
+    pattern: sample.png
+    batch_size: 1
+    shuffle_data: false
+    samples_to_load: 1
+    load_on_init: false
+- template_name: Cast
+  class_name: TensorCast
+  template_input: Read
+  attributes:
+    dtype: float32
+- template_name: Normalize
+  class_name: TensorNormalize
+  template_input: Cast
+  attributes:
+    scale: 0.00392156862745098
+    mean:
+    - 0.485
+    - 0.456
+    - 0.406
+    std:
+    - 0.229
+    - 0.224
+    - 0.225
+- template_name: Permute
+  class_name: TensorPermute
+  template_input: Normalize
+  attributes:
+    axes:
+    - 2
+    - 0
+    - 1
+- template_name: Batch
+  class_name: TensorReshape
+  template_input: Permute
+  attributes:
+    shape:
+    - 1
+    - 3
+    - 224
+    - 224
+- template_name: Save
+  class_name: PacketArraySnapshot
+  template_input: Batch
+  attributes:
+    workload_id: mobilenet_prepared_input_v1
+    collection: images
+    output_path: data/mobilenet_benchmark_input.npz

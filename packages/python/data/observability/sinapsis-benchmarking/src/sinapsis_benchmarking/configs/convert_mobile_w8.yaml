@@ -1,0 +1,17 @@
+agent:
+  name: convert_mobile_w8
+  attributes:
+    description: convert mobile w8
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Optimize
+  class_name: CoreMLModelOptimizer
+  template_input: Input
+  attributes:
+    model_path: artifacts/mobile_float16.mlpackage
+    output_path: artifacts/mobile_w8.mlpackage
+    conversion_policy: if_missing
+    conversion_args:
+      weight_dtype: int8

@@ -1,0 +1,23 @@
+agent:
+  name: compare_mobile_onnx_executorch_verified
+  attributes:
+    description: compare mobile onnx executorch verified
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Timing
+  class_name: BenchmarkComparison
+  template_input: Input
+  attributes:
+    reference_path: reports/mobile_onnx_cpu_verified.timing.json
+    candidate_path: reports/mobile_executorch_cpu_verified.timing.json
+    output_path: reports/compare_mobile_onnx_executorch_verified.timing.json
+- template_name: Outputs
+  class_name: PacketArrayComparison
+  template_input: Timing
+  attributes:
+    reference_path: reports/mobile_onnx_cpu_verified.outputs.npz
+    candidate_path: reports/mobile_executorch_cpu_verified.outputs.npz
+    mode: classification
+    output_path: reports/compare_mobile_onnx_executorch_verified.outputs.json

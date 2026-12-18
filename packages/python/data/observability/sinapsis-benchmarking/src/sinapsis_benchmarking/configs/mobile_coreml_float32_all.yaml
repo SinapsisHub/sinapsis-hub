@@ -1,0 +1,66 @@
+agent:
+  name: mobile_coreml_float32_all
+  attributes:
+    description: mobile coreml float32 all
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Repeat
+  class_name: ForLoop
+  template_input: Input
+  attributes:
+    num_iterations: 25
+    reuse_container: false
+    agent_definition:
+      agent:
+        name: mobile_coreml_float32_all_iteration
+        attributes:
+          description: mobile coreml float32 all iteration
+      templates:
+      - template_name: Input
+        class_name: InputTemplate
+        attributes: {}
+      - template_name: Read
+        class_name: NumpyArrayPacketInput
+        template_input: Input
+        attributes:
+          sources:
+          - path: data/mobilenet_benchmark_input.npz
+            key: packet_000000
+            collection: images
+      - template_name: BenchmarkStart
+        class_name: BenchmarkStart
+        template_input: Read
+        attributes:
+          collection: images
+          expected_items: 1
+          sync: none
+      - template_name: Infer
+        class_name: CoreMLInference
+        template_input: BenchmarkStart
+        attributes:
+          model_path: artifacts/mobile_float32.mlpackage
+          input_bindings:
+            images:
+              collection: images
+          compute_units: ALL
+      - template_name: BenchmarkEnd
+        class_name: BenchmarkEnd
+        template_input: Infer
+        attributes:
+          start_template: BenchmarkStart
+          label: mobile_coreml_float32_all
+          workload_id: mobilenet_single_prepared_input_v1
+          scope: host_output_inference
+          artifact_path: artifacts/mobile_float32.mlpackage
+          output_path: reports/mobile_coreml_float32_all.timing.json
+          warmup: 5
+          runs: 20
+      - template_name: Snapshot
+        class_name: PacketArraySnapshot
+        template_input: BenchmarkEnd
+        attributes:
+          collection: images
+          benchmark_template: BenchmarkEnd
+          output_path: reports/mobile_coreml_float32_all.outputs.npz
