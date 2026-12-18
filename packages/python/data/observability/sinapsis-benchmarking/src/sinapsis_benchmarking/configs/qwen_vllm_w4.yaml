@@ -1,0 +1,69 @@
+agent:
+  name: qwen_vllm_w4
+  attributes:
+    description: qwen vllm w4
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Repeat
+  class_name: ForLoop
+  template_input: Input
+  attributes:
+    num_iterations: 12
+    reuse_container: false
+    agent_definition:
+      agent:
+        name: qwen_vllm_w4_iteration
+        attributes:
+          description: qwen vllm w4 iteration
+      templates:
+      - template_name: Input
+        class_name: InputTemplate
+        attributes: {}
+      - template_name: Prompt
+        class_name: TextInput
+        template_input: Input
+        attributes:
+          text: Explain why the sky is blue in three short sentences.
+      - template_name: Conversation
+        class_name: TextToLLMConversation
+        template_input: Prompt
+        attributes:
+          mode: single
+      - template_name: BenchmarkStart
+        class_name: BenchmarkStart
+        template_input: Conversation
+        attributes:
+          collection: llm_conversations
+          expected_items: 1
+          sync: none
+      - template_name: Generate
+        class_name: vLLMTextCompletion
+        template_input: BenchmarkStart
+        attributes:
+          init_args:
+            llm_model_name: artifacts/qwen-compressed
+            max_model_len: 2048
+            dtype: auto
+            seed: 0
+            gpu_memory_utilization: 0.5
+            max_num_seqs: 1
+            disable_log_stats: true
+            enforce_eager: true
+          completion_args:
+            temperature: 0.0
+            max_tokens: 128
+            seed: 0
+      - template_name: BenchmarkEnd
+        class_name: BenchmarkEnd
+        template_input: Generate
+        attributes:
+          start_template: BenchmarkStart
+          label: qwen_vllm_w4
+          workload_id: qwen_1p5b_vllm_prompt_v1
+          scope: single_request_end_to_end
+          warmup: 2
+          runs: 10
+          artifact_path: artifacts/qwen-compressed
+          output_path: reports/qwen_vllm_w4.timing.json

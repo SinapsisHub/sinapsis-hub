@@ -1,0 +1,15 @@
+agent:
+  name: compare_qwen_vllm_w4_vs_qwen_vllm_f16
+  attributes:
+    description: compare qwen vllm w4 vs qwen vllm f16
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Compare
+  class_name: BenchmarkComparison
+  template_input: Input
+  attributes:
+    reference_path: reports/qwen_vllm_f16.timing.json
+    candidate_path: reports/qwen_vllm_w4.timing.json
+    output_path: reports/compare_qwen_vllm_w4_vs_qwen_vllm_f16.json

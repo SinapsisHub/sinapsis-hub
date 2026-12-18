@@ -1,0 +1,17 @@
+agent:
+  name: hf_compressed
+  description: Compress a local Hugging Face checkpoint with LLM Compressor.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: HuggingFaceModelQuantizer
+  class_name: HuggingFaceModelQuantizer
+  template_input: InputTemplate
+  attributes:
+    model_path: models/qwen
+    output_path: artifacts/qwen-compressed
+    conversion_policy: if_missing
+    conversion_args:
+      recipe_path: recipes/llm_compressor/gptq_w4a16.yaml
+      calibration_dataset: data/calibration.jsonl
