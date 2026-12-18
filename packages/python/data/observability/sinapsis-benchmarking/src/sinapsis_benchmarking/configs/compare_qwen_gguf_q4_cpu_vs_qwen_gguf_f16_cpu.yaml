@@ -1,0 +1,15 @@
+agent:
+  name: compare_qwen_gguf_q4_cpu_vs_qwen_gguf_f16_cpu
+  attributes:
+    description: compare qwen gguf q4 cpu vs qwen gguf f16 cpu
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Compare
+  class_name: BenchmarkComparison
+  template_input: Input
+  attributes:
+    reference_path: reports/qwen_gguf_f16_cpu.timing.json
+    candidate_path: reports/qwen_gguf_q4_cpu.timing.json
+    output_path: reports/compare_qwen_gguf_q4_cpu_vs_qwen_gguf_f16_cpu.json

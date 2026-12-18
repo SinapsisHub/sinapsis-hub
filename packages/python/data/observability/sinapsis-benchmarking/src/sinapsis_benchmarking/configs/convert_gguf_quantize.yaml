@@ -1,0 +1,16 @@
+agent:
+  name: gguf_quantize
+  description: Quantize an existing GGUF model using llama-quantize.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: GGUFModelQuantizer
+  class_name: GGUFModelQuantizer
+  template_input: InputTemplate
+  attributes:
+    model_path: artifacts/qwen-f16.gguf
+    output_path: artifacts/qwen-q4.gguf
+    conversion_policy: if_missing
+    conversion_args:
+      quantize_executable: tools/llama.cpp/build/bin/llama-quantize

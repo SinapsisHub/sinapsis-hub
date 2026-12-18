@@ -1,0 +1,68 @@
+agent:
+  name: qwen_gguf_f16_cpu
+  attributes:
+    description: qwen gguf f16 cpu
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Repeat
+  class_name: ForLoop
+  template_input: Input
+  attributes:
+    num_iterations: 12
+    reuse_container: false
+    agent_definition:
+      agent:
+        name: qwen_gguf_f16_cpu_iteration
+        attributes:
+          description: qwen gguf f16 cpu iteration
+      templates:
+      - template_name: Input
+        class_name: InputTemplate
+        attributes: {}
+      - template_name: Prompt
+        class_name: TextInput
+        template_input: Input
+        attributes:
+          text: Explain why the sky is blue in three short sentences.
+      - template_name: Conversation
+        class_name: TextToLLMConversation
+        template_input: Prompt
+        attributes:
+          mode: single
+      - template_name: BenchmarkStart
+        class_name: BenchmarkStart
+        template_input: Conversation
+        attributes:
+          collection: llm_conversations
+          expected_items: 1
+          sync: none
+      - template_name: Generate
+        class_name: LLaMACPPTextCompletion
+        template_input: BenchmarkStart
+        attributes:
+          init_args:
+            llm_model_name: artifacts
+            llm_model_file: qwen-f16.gguf
+            n_ctx: 2048
+            n_gpu_layers: 0
+            n_threads: 8
+            seed: 0
+            offload_kqv: false
+          completion_args:
+            temperature: 0.0
+            max_tokens: 128
+            seed: 0
+      - template_name: BenchmarkEnd
+        class_name: BenchmarkEnd
+        template_input: Generate
+        attributes:
+          start_template: BenchmarkStart
+          label: qwen_gguf_f16_cpu
+          workload_id: qwen_1p5b_gguf_prompt_v1
+          scope: single_request_end_to_end
+          warmup: 2
+          runs: 10
+          artifact_path: artifacts/qwen-f16.gguf
+          output_path: reports/qwen_gguf_f16_cpu.timing.json
