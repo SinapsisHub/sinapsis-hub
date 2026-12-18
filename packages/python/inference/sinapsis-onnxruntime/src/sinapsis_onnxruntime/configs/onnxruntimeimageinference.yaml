@@ -1,0 +1,46 @@
+agent:
+  name: onnxruntimeimageinference
+  attributes:
+    agent_mode: generator
+  description: Run yolo reference images through ONNXRuntimeImageInference; raw output
+    replaces image content.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: FolderImageDatasetCV2
+  class_name: FolderImageDatasetCV2
+  template_input: InputTemplate
+  attributes:
+    root_dir: .
+    data_dir: images/yolo
+    pattern: '**/*.png'
+    shuffle_data: false
+    samples_to_load: -1
+    load_on_init: false
+- template_name: ImageColorConversionNumpy
+  class_name: ImageColorConversionNumpy
+  template_input: FolderImageDatasetCV2
+  attributes:
+    target_color_space: 1
+- template_name: TensorCast
+  class_name: TensorCast
+  template_input: ImageColorConversionNumpy
+  attributes:
+    dtype: float32
+- template_name: TensorNormalize
+  class_name: TensorNormalize
+  template_input: TensorCast
+  attributes:
+    scale: 0.00392156862745098
+    mean:
+    - 0.0
+    std:
+    - 1.0
+- template_name: ONNXRuntimeImageInference
+  class_name: ONNXRuntimeImageInference
+  template_input: TensorNormalize
+  attributes:
+    model_path: models/yolo11n.onnx
+    input_name: images
+    layout: NCHW

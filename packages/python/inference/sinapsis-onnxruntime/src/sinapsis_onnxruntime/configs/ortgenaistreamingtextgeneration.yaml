@@ -1,0 +1,24 @@
+agent:
+  name: ortgenaistreamingtextgeneration
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Prompt
+  class_name: TextInput
+  template_input: InputTemplate
+  attributes:
+    text: What is the capital of France? Answer with just the city name.
+- template_name: Conversation
+  class_name: TextToLLMConversation
+  template_input: Prompt
+  attributes:
+    mode: single
+- template_name: Generate
+  class_name: ORTGenAIStreamingTextGeneration
+  template_input: Conversation
+  attributes:
+    init_args:
+      llm_model_name: artifacts/qwen-ort-genai
+    completion_args:
+      max_tokens: 32
