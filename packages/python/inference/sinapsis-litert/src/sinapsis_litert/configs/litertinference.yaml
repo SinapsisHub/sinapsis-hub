@@ -1,0 +1,62 @@
+agent:
+  name: litertinference
+  attributes:
+    agent_mode: generator
+  description: Run keras reference images through LiteRTInference; raw output replaces
+    image content.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: FolderImageDatasetCV2
+  class_name: FolderImageDatasetCV2
+  template_input: InputTemplate
+  attributes:
+    root_dir: .
+    data_dir: images/keras
+    pattern: '**/*.png'
+    shuffle_data: false
+    samples_to_load: -1
+    load_on_init: false
+- template_name: ImageColorConversionNumpy
+  class_name: ImageColorConversionNumpy
+  template_input: FolderImageDatasetCV2
+  attributes:
+    target_color_space: 1
+- template_name: TensorCast
+  class_name: TensorCast
+  template_input: ImageColorConversionNumpy
+  attributes:
+    dtype: float32
+- template_name: TensorNormalize
+  class_name: TensorNormalize
+  template_input: TensorCast
+  attributes:
+    scale: 0.00784313725490196
+    mean:
+    - 1.0
+    std:
+    - 1.0
+- template_name: TensorReshape
+  class_name: TensorReshape
+  template_input: TensorNormalize
+  attributes:
+    shape:
+    - 1
+    - 224
+    - 224
+    - 3
+- template_name: LiteRTInference
+  class_name: LiteRTInference
+  template_input: TensorReshape
+  attributes:
+    model_path: artifacts/mobilenet_v2_keras.tflite
+    output_shapes:
+      output_0:
+      - 1
+      - 1000
+    output_dtypes:
+      output_0: float32
+    input_bindings:
+      images:
+        collection: images
