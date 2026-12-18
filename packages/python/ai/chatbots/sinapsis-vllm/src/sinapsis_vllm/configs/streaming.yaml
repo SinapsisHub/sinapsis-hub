@@ -1,0 +1,37 @@
+agent:
+  name: vllm_streaming_text_completion_demo
+  description: Demonstrates streaming text generation with vLLM.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: TextInput_1
+  class_name: TextInput
+  template_input: InputTemplate
+  attributes:
+    text: Explain why the sky is blue in one sentence.
+- template_name: TextToLLMConversation
+  class_name: TextToLLMConversation
+  template_input: TextInput_1
+  attributes:
+    mode: single
+- template_name: vLLMStreamingTextCompletion
+  class_name: vLLMStreamingTextCompletion
+  template_input: TextToLLMConversation
+  attributes:
+    init_args:
+      llm_model_name: models/qwen
+      max_model_len: 4096
+      dtype: auto
+      seed: 42
+      gpu_memory_utilization: 0.9
+      cpu_offload_gb: 0
+      max_num_seqs: 8
+      disable_log_stats: true
+    completion_args:
+      temperature: 0.0
+      top_p: 0.8
+      top_k: 20
+      min_p: 0
+      max_tokens: 128
+      seed: 42
