@@ -1,0 +1,14 @@
+agent:
+  name: torch_openvino
+  description: Convert a trusted exported PyTorch program to OpenVINO IR.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: TorchOpenVINOConverter
+  class_name: TorchOpenVINOConverter
+  template_input: InputTemplate
+  attributes:
+    model_path: models/mobilenet_v2.pt2
+    output_path: artifacts/mobilenet_v2_ir
+    conversion_policy: if_missing

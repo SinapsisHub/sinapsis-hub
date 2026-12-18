@@ -1,0 +1,15 @@
+agent:
+  name: torch_onnx
+  description: Export a trusted torch.export program to ONNX with the modern Dynamo
+    exporter.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: TorchONNXConverter
+  class_name: TorchONNXConverter
+  template_input: InputTemplate
+  attributes:
+    model_path: models/mobilenet_v2.pt2
+    output_path: artifacts/mobilenet_v2.onnx
+    conversion_policy: if_missing

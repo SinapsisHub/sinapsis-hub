@@ -1,0 +1,17 @@
+agent:
+  name: torch_tensorrt
+  description: Compile a trusted exported program using the Torch-TensorRT Dynamo
+    frontend.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: TorchTRTConverter
+  class_name: TorchTRTConverter
+  template_input: InputTemplate
+  attributes:
+    model_path: models/mobilenet_v2_cuda.pt2
+    output_path: artifacts/mobilenet_v2_trt.pt2
+    conversion_policy: if_missing
+    conversion_args:
+      allow_tf32: false
