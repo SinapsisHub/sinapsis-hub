@@ -1,0 +1,30 @@
+agent:
+  name: qwen_original_smoke_evaluation
+  attributes:
+    description: Evaluate the original Qwen checkpoint using identical smoke settings.
+templates:
+  - template_name: InputTemplate
+    class_name: InputTemplate
+    attributes: {}
+  - template_name: Evaluate
+    class_name: LMEvalVLLM
+    template_input: InputTemplate
+    attributes:
+      model_path: models/qwen
+      output_path: benchmarks/lm-eval/smoke/original.json
+      tasks: [gsm8k, arc_easy, ifeval]
+      limit: 20
+      num_fewshot: 0
+      apply_chat_template: true
+      fewshot_as_multiturn: false
+      dtype: bfloat16
+      max_model_len: 4096
+      seed: 0
+      bootstrap_iters: 1000
+      vllm:
+        gpu_memory_utilization: 0.5
+        max_num_seqs: 16
+        max_num_batched_tokens: 2048
+        tensor_parallel_size: 1
+        batch_size: 16
+        enforce_eager: false
