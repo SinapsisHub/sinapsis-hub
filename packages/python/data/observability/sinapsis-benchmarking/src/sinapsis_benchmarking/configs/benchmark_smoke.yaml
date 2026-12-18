@@ -1,0 +1,45 @@
+agent:
+  name: benchmark_smoke
+  attributes:
+    description: benchmark smoke
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Repeat
+  class_name: ForLoop
+  template_input: Input
+  attributes:
+    num_iterations: 3
+    reuse_container: false
+    agent_definition:
+      agent:
+        name: benchmark_smoke_iteration
+        attributes:
+          description: benchmark smoke iteration
+      templates:
+      - template_name: Input
+        class_name: InputTemplate
+        attributes: {}
+      - template_name: Read
+        class_name: HelloWorld
+        template_input: Input
+        attributes:
+          display_text: benchmark smoke input
+      - template_name: BenchmarkStart
+        class_name: BenchmarkStart
+        template_input: Read
+        attributes:
+          collection: texts
+          expected_items: 1
+      - template_name: BenchmarkEnd
+        class_name: BenchmarkEnd
+        template_input: BenchmarkStart
+        attributes:
+          start_template: BenchmarkStart
+          label: smoke
+          workload_id: smoke
+          scope: empty_interval
+          warmup: 1
+          runs: 2
+          output_path: reports/smoke.timing.json
