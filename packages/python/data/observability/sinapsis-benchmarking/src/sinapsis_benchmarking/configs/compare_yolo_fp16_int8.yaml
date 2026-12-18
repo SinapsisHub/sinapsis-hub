@@ -1,0 +1,23 @@
+agent:
+  name: compare_yolo_fp16_int8
+  attributes:
+    description: compare yolo fp16 int8
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Timing
+  class_name: BenchmarkComparison
+  template_input: Input
+  attributes:
+    reference_path: reports/yolo_trt_fp16.timing.json
+    candidate_path: reports/yolo_trt_int8.timing.json
+    output_path: reports/compare_yolo_fp16_int8.timing.json
+- template_name: Outputs
+  class_name: PacketArrayComparison
+  template_input: Timing
+  attributes:
+    reference_path: reports/yolo_trt_fp16.outputs.npz
+    candidate_path: reports/yolo_trt_int8.outputs.npz
+    mode: yolo11_raw
+    output_path: reports/compare_yolo_fp16_int8.outputs.json

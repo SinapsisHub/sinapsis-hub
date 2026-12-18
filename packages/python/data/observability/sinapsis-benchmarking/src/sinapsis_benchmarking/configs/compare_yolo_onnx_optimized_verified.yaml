@@ -1,0 +1,23 @@
+agent:
+  name: compare_yolo_onnx_optimized_verified
+  attributes:
+    description: compare yolo onnx optimized verified
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Timing
+  class_name: BenchmarkComparison
+  template_input: Input
+  attributes:
+    reference_path: reports/yolo_onnx_cpu_verified.timing.json
+    candidate_path: reports/yolo_onnx_optimized_cpu_verified.timing.json
+    output_path: reports/compare_yolo_onnx_optimized_verified.timing.json
+- template_name: Outputs
+  class_name: PacketArrayComparison
+  template_input: Timing
+  attributes:
+    reference_path: reports/yolo_onnx_cpu_verified.outputs.npz
+    candidate_path: reports/yolo_onnx_optimized_cpu_verified.outputs.npz
+    mode: yolo11_raw
+    output_path: reports/compare_yolo_onnx_optimized_verified.outputs.json

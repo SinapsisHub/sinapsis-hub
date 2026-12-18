@@ -1,0 +1,69 @@
+agent:
+  name: yolo_openvino_cpu_verified
+  attributes:
+    description: yolo openvino cpu verified
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Repeat
+  class_name: ForLoop
+  template_input: Input
+  attributes:
+    num_iterations: 25
+    reuse_container: false
+    agent_definition:
+      agent:
+        name: yolo_openvino_cpu_verified_iteration
+        attributes:
+          description: yolo openvino cpu verified iteration
+      templates:
+      - template_name: Input
+        class_name: InputTemplate
+        attributes: {}
+      - template_name: Read
+        class_name: NumpyArrayPacketInput
+        template_input: Input
+        attributes:
+          sources:
+          - path: data/yolo_benchmark_input.npz
+            key: packet_000000
+            collection: images
+          cache_arrays: true
+          copy_on_read: false
+      - template_name: BenchmarkStart
+        class_name: BenchmarkStart
+        template_input: Read
+        attributes:
+          collection: images
+          expected_items: 1
+          sync: none
+          fingerprint: true
+      - template_name: Infer
+        class_name: OpenVINOInference
+        template_input: BenchmarkStart
+        attributes:
+          model_path: artifacts/yolo11n_ir/model.xml
+          device: CPU
+          input_bindings:
+            images:
+              collection: images
+      - template_name: BenchmarkEnd
+        class_name: BenchmarkEnd
+        template_input: Infer
+        attributes:
+          start_template: BenchmarkStart
+          label: yolo_openvino_cpu_verified
+          workload_id: yolo_single_prepared_input_v1
+          scope: host_output_inference_verified_replay
+          artifact_path: artifacts/yolo11n_ir
+          output_path: reports/yolo_openvino_cpu_verified.timing.json
+          warmup: 5
+          runs: 20
+      - template_name: Snapshot
+        class_name: PacketArraySnapshot
+        template_input: BenchmarkEnd
+        attributes:
+          collection: images
+          benchmark_template: BenchmarkEnd
+          output_path: reports/yolo_openvino_cpu_verified.outputs.npz

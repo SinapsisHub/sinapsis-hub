@@ -1,0 +1,24 @@
+agent:
+  name: compare_yolo_onnx_trt_fp32
+  attributes:
+    description: compare yolo onnx trt fp32
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Timing
+  class_name: BenchmarkComparison
+  template_input: Input
+  attributes:
+    reference_path: reports/yolo_onnx_cpu.timing.json
+    candidate_path: reports/yolo_trt_fp32.timing.json
+    output_path: reports/compare_yolo_onnx_trt_fp32.timing.json
+
+- template_name: Outputs
+  class_name: PacketArrayComparison
+  template_input: Timing
+  attributes:
+    reference_path: reports/yolo_onnx_cpu.outputs.npz
+    candidate_path: reports/yolo_trt_fp32.outputs.npz
+    mode: yolo11_raw
+    output_path: reports/compare_yolo_onnx_trt_fp32.outputs.json

@@ -1,0 +1,66 @@
+agent:
+  name: yolo_trt_fp32
+  attributes:
+    description: yolo trt fp32
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Repeat
+  class_name: ForLoop
+  template_input: Input
+  attributes:
+    num_iterations: 25
+    reuse_container: false
+    agent_definition:
+      agent:
+        name: yolo_trt_fp32_iteration
+        attributes:
+          description: yolo trt fp32 iteration
+      templates:
+      - template_name: Input
+        class_name: InputTemplate
+        attributes: {}
+      - template_name: Read
+        class_name: NumpyArrayPacketInput
+        template_input: Input
+        attributes:
+          sources:
+          - path: data/yolo_benchmark_input.npz
+            key: packet_000000
+            collection: images
+      - template_name: BenchmarkStart
+        class_name: BenchmarkStart
+        template_input: Read
+        attributes:
+          collection: images
+          expected_items: 1
+          sync: none
+      - template_name: Infer
+        class_name: TensorRTInference
+        template_input: BenchmarkStart
+        attributes:
+          model_path: artifacts/yolo11n_fp32.engine
+          input_bindings:
+            images:
+              collection: images
+          offload_to_numpy: true
+      - template_name: BenchmarkEnd
+        class_name: BenchmarkEnd
+        template_input: Infer
+        attributes:
+          start_template: BenchmarkStart
+          label: yolo_trt_fp32
+          workload_id: yolo_single_prepared_input_v1
+          scope: host_output_inference
+          artifact_path: artifacts/yolo11n_fp32.engine
+          output_path: reports/yolo_trt_fp32.timing.json
+          warmup: 5
+          runs: 20
+      - template_name: Snapshot
+        class_name: PacketArraySnapshot
+        template_input: BenchmarkEnd
+        attributes:
+          collection: images
+          benchmark_template: BenchmarkEnd
+          output_path: reports/yolo_trt_fp32.outputs.npz
