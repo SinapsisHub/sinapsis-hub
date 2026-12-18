@@ -4,7 +4,6 @@ from collections.abc import Callable
 _root_lib_path = "sinapsis_llama_cpp.templates"
 
 _template_lookup = {
-    "LLaMACPPMultiModal": f"{_root_lib_path}.llama_cpp_multimodal",
     "LLaMACPPStreamingTextCompletion": f"{_root_lib_path}.llama_cpp_streaming_text_completion",
     "LLaMACPPTextCompletion": f"{_root_lib_path}.llama_cpp_text_completion",
     "LLaMACPPTextCompletionWithMCP": f"{_root_lib_path}.llama_cpp_text_completion_mcp",
