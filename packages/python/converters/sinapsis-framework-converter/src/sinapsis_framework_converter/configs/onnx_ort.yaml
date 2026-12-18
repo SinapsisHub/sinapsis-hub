@@ -1,0 +1,14 @@
+agent:
+  name: onnx_ort
+  description: Convert ONNX to ORT format and retain generated operator configuration.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: ONNXORTConverter
+  class_name: ONNXORTConverter
+  template_input: InputTemplate
+  attributes:
+    model_path: models/yolo11n.onnx
+    output_path: artifacts/yolo11n_ort
+    conversion_policy: if_missing

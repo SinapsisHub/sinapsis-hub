@@ -1,0 +1,14 @@
+agent:
+  name: onnx_optimize
+  description: Apply ONNX Runtime graph optimizations for CPU deployment.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: ONNXModelOptimizer
+  class_name: ONNXModelOptimizer
+  template_input: InputTemplate
+  attributes:
+    model_path: models/yolo11n.onnx
+    output_path: artifacts/yolo11n_optimized.onnx
+    conversion_policy: if_missing

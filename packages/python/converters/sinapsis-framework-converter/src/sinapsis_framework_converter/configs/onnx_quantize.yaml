@@ -1,0 +1,14 @@
+agent:
+  name: onnx_quantize
+  description: Apply ONNX Runtime dynamic weight quantization.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: ONNXModelQuantizer
+  class_name: ONNXModelQuantizer
+  template_input: InputTemplate
+  attributes:
+    model_path: models/distilbert.onnx
+    output_path: artifacts/distilbert_int8.onnx
+    conversion_policy: if_missing

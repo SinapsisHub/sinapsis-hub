@@ -1,0 +1,14 @@
+agent:
+  name: onnx_openvino
+  description: Convert ONNX to OpenVINO IR with its paired weights file.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: ONNXOpenVINOConverter
+  class_name: ONNXOpenVINOConverter
+  template_input: InputTemplate
+  attributes:
+    model_path: models/yolo11n.onnx
+    output_path: artifacts/yolo11n_ir
+    conversion_policy: if_missing
