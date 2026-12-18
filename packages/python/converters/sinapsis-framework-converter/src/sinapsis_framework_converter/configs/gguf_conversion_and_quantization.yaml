@@ -1,0 +1,26 @@
+agent:
+  name: gguf_conversion_and_quantization
+  description: Export a local Hugging Face checkpoint to GGUF using a pinned llama.cpp
+    script.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: HuggingFaceGGUFConverter
+  class_name: HuggingFaceGGUFConverter
+  template_input: InputTemplate
+  attributes:
+    model_path: models/qwen
+    output_path: artifacts/qwen-f16.gguf
+    conversion_policy: if_missing
+    conversion_args:
+      conversion_script: tools/llama.cpp/convert_hf_to_gguf.py
+- template_name: GGUFModelQuantizer
+  class_name: GGUFModelQuantizer
+  template_input: HuggingFaceGGUFConverter
+  attributes:
+    output_path: artifacts/qwen-q4.gguf
+    conversion_policy: if_missing
+    conversion_args:
+      quantize_executable: tools/llama.cpp/build/bin/llama-quantize
+    source_file_index: 0

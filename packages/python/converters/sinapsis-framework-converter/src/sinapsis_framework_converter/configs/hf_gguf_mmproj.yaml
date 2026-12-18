@@ -1,0 +1,17 @@
+agent:
+  name: hf_gguf_mmproj
+  description: Export a supported multimodal checkpoint as a language GGUF plus a
+    companion projector GGUF.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: HuggingFaceGGUFMultimodalConverter
+  class_name: HuggingFaceGGUFMultimodalConverter
+  template_input: InputTemplate
+  attributes:
+    model_path: models/qwen-vl
+    output_path: artifacts/qwen-vl-gguf
+    conversion_policy: if_missing
+    conversion_args:
+      conversion_script: tools/llama.cpp/convert_hf_to_gguf.py

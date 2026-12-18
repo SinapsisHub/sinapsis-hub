@@ -1,0 +1,17 @@
+agent:
+  name: hf_gguf
+  description: Export a local Hugging Face checkpoint to GGUF using a pinned llama.cpp
+    script.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: HuggingFaceGGUFConverter
+  class_name: HuggingFaceGGUFConverter
+  template_input: InputTemplate
+  attributes:
+    model_path: models/qwen
+    output_path: artifacts/qwen-f16.gguf
+    conversion_policy: if_missing
+    conversion_args:
+      conversion_script: tools/llama.cpp/convert_hf_to_gguf.py

@@ -1,0 +1,14 @@
+agent:
+  name: mlx_quantize
+  description: Quantize a local full-precision MLX checkpoint.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: MLXModelQuantizer
+  class_name: MLXModelQuantizer
+  template_input: InputTemplate
+  attributes:
+    model_path: artifacts/qwen-mlx-fp
+    output_path: artifacts/qwen-mlx-q4
+    conversion_policy: if_missing
