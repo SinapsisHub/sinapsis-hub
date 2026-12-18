@@ -1,0 +1,80 @@
+agent:
+  name: distilbert_coreml_float16
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Repeat
+  class_name: ForLoop
+  template_input: Input
+  attributes:
+    num_iterations: 25
+    reuse_container: false
+    agent_definition:
+      agent:
+        name: distilbert_coreml_float16_iteration
+      templates:
+      - template_name: Input
+        class_name: InputTemplate
+        attributes: {}
+      - template_name: Read
+        class_name: NumpyArrayPacketInput
+        template_input: Input
+        attributes:
+          sources:
+          - path: data/distilbert_inputs.npz
+            key: input_ids
+            collection: texts
+          - path: data/distilbert_inputs.npz
+            key: attention_mask
+            collection: texts
+      - template_name: Cast
+        class_name: TensorCast
+        template_input: Read
+        attributes:
+          collections:
+          - texts
+          dtype: int32
+      - template_name: BenchmarkStart
+        class_name: BenchmarkStart
+        template_input: Cast
+        attributes:
+          collection: texts
+          expected_items: 2
+      - template_name: Infer
+        class_name: CoreMLInference
+        template_input: BenchmarkStart
+        attributes:
+          model_path: artifacts/distilbert_float16.mlpackage
+          compute_units: ALL
+          input_bindings:
+            values_0:
+              collection: texts
+              index: 0
+            values_1:
+              collection: texts
+              index: 1
+          output_bindings:
+          - collection: texts
+            index: 0
+      - template_name: BenchmarkEnd
+        class_name: BenchmarkEnd
+        template_input: Infer
+        attributes:
+          start_template: BenchmarkStart
+          label: distilbert_coreml_float16
+          workload_id: distilbert_token_mask_v1
+          scope: host_output_inference
+          warmup: 5
+          runs: 20
+          artifact_path: artifacts/distilbert_float16.mlpackage
+          output_path: reports/distilbert_coreml_float16.timing.json
+      - template_name: Snapshot
+        class_name: PacketArraySnapshot
+        template_input: BenchmarkEnd
+        attributes:
+          collection: texts
+          indices:
+          - 0
+          benchmark_template: BenchmarkEnd
+          output_path: reports/distilbert_coreml_float16.outputs.npz

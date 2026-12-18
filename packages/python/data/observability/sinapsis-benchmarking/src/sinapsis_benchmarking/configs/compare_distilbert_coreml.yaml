@@ -1,0 +1,21 @@
+agent:
+  name: compare_distilbert_coreml
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Timing
+  class_name: BenchmarkComparison
+  template_input: Input
+  attributes:
+    reference_path: reports/distilbert_coreml_float32.timing.json
+    candidate_path: reports/distilbert_coreml_float16.timing.json
+    output_path: reports/compare_distilbert_coreml.timing.json
+- template_name: Outputs
+  class_name: PacketArrayComparison
+  template_input: Timing
+  attributes:
+    reference_path: reports/distilbert_coreml_float32.outputs.npz
+    candidate_path: reports/distilbert_coreml_float16.outputs.npz
+    mode: classification
+    output_path: reports/compare_distilbert_coreml.outputs.json

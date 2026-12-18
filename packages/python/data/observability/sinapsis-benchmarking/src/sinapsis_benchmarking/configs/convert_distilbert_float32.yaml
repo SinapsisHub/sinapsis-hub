@@ -1,0 +1,18 @@
+agent:
+  name: convert_distilbert_float32
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Convert
+  class_name: HuggingFaceCoreMLConverter
+  template_input: Input
+  attributes:
+    model_path: models/distilbert
+    output_path: artifacts/distilbert_float32.mlpackage
+    conversion_policy: if_missing
+    conversion_args:
+      task: text-classification
+      sample_inputs: data/distilbert_inputs.npz
+      compute_precision: float32
+      deployment_target: iOS18
