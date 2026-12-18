@@ -1,0 +1,25 @@
+agent:
+  name: litertlmtextgeneration
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: TextInput_1
+  class_name: TextInput
+  template_input: InputTemplate
+  attributes:
+    text: Explain why the sky is blue in one sentence.
+- template_name: TextToLLMConversation
+  class_name: TextToLLMConversation
+  template_input: TextInput_1
+  attributes:
+    mode: single
+- template_name: LiteRTLMTextGeneration
+  class_name: LiteRTLMTextGeneration
+  template_input: TextToLLMConversation
+  attributes:
+    init_args:
+      llm_model_name: models/gemma.litertlm
+      backend: CPU
+    completion_args:
+      max_tokens: 128
