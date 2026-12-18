@@ -1,0 +1,59 @@
+agent:
+  name: yolo_trt_fp16_cpu_gpu
+  attributes:
+    description: yolo trt fp16
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Repeat
+  class_name: ForLoop
+  template_input: Input
+  attributes:
+    num_iterations: 25
+    reuse_container: false
+    agent_definition:
+      agent:
+        name: yolo_trt_fp16_cpu_gpu_iteration
+        attributes:
+          description: yolo trt fp16 iteration
+      templates:
+      - template_name: Input
+        class_name: InputTemplate
+        attributes: {}
+      - template_name: Read
+        class_name: NumpyArrayPacketInput
+        template_input: Input
+        attributes:
+          sources:
+          - path: data/yolo_benchmark_input.npz
+            key: packet_000000
+            collection: images
+      - template_name: BenchmarkStart
+        class_name: BenchmarkStart
+        template_input: Read
+        attributes:
+          collection: images
+          expected_items: 1
+          sync: cuda
+      - template_name: Infer
+        class_name: TensorRTInference
+        template_input: BenchmarkStart
+        attributes:
+          model_path: artifacts/yolo11n_fp16.engine
+          input_bindings:
+            images:
+              collection: images
+          offload_to_numpy: false
+      - template_name: BenchmarkEnd
+        class_name: BenchmarkEnd
+        template_input: Infer
+        attributes:
+          start_template: BenchmarkStart
+          label: yolo_trt_fp16_cpu_gpu
+          workload_id: yolo_single_prepared_input_v1
+          scope: inference_template_boundary
+          artifact_path: artifacts/yolo11n_fp16.engine
+          output_path: reports/yolo_trt_fp16_cpu_gpu.timing.json
+          warmup: 5
+          runs: 20

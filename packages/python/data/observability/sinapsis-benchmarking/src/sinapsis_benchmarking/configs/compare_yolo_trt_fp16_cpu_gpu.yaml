@@ -1,0 +1,14 @@
+agent:
+  name: compare_yolo_trt_fp16_cpu_gpu
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Compare
+  class_name: BenchmarkComparison
+  template_input: Input
+  attributes:
+    reference_path: reports/yolo_trt_fp16_cpu_cpu.timing.json
+    candidate_path: reports/yolo_trt_fp16_cpu_gpu.timing.json
+    output_path: reports/compare_yolo_trt_fp16_cpu_gpu.json
+    allow_unverified_workload: false
