@@ -1,0 +1,13 @@
+agent:
+  name: compare_qwen_gguf
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Compare
+  class_name: LMEvalComparison
+  template_input: Input
+  attributes:
+    reference_path: reports/qwen_gguf_f16.quality.json
+    candidate_path: reports/qwen_gguf_q4.quality.json
+    output_path: reports/qwen_gguf_quality_comparison.json

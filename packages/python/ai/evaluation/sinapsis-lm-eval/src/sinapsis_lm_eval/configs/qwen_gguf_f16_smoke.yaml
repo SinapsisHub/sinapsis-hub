@@ -1,0 +1,26 @@
+agent:
+  name: qwen_gguf_f16_eval
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Evaluate
+  class_name: LMEvalGGUF
+  template_input: Input
+  attributes:
+    model_path: artifacts/qwen-f16.gguf
+    tokenizer_path: models/qwen
+    server_executable: tools/llama.cpp/build/bin/llama-server
+    harness_checkout: tools/lm-eval-gguf
+    tasks:
+    - gsm8k
+    - arc_easy
+    - ifeval
+    limit: 20
+    gguf:
+      gpu_layers: 99
+      threads: 8
+      parallel: 4
+      max_gen_tokens: 256
+      verify_cuda: true
+    output_path: reports/qwen_gguf_f16.quality.json
