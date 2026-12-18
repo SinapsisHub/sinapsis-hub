@@ -1,0 +1,15 @@
+agent:
+  name: onnx_tensorrt
+  description: Compile ONNX to native TensorRT without Torch. Precision is encoded
+    by the input graph.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: ONNXTRTConverter
+  class_name: ONNXTRTConverter
+  template_input: InputTemplate
+  attributes:
+    model_path: models/yolo11n.onnx
+    output_path: artifacts/yolo11n.engine
+    conversion_policy: if_missing
