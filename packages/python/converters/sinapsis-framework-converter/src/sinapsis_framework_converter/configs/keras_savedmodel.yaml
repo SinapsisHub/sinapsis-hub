@@ -1,0 +1,14 @@
+agent:
+  name: keras_savedmodel
+  description: Export a trusted Keras v3 model to a TensorFlow SavedModel.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: KerasTensorFlowConverter
+  class_name: KerasTensorFlowConverter
+  template_input: InputTemplate
+  attributes:
+    model_path: models/mobilenet_v2.keras
+    output_path: artifacts/keras_saved_model
+    conversion_policy: if_missing

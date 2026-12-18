@@ -1,0 +1,14 @@
+agent:
+  name: tensorflow_litert
+  description: Convert a TensorFlow SavedModel to a LiteRT flatbuffer.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: TensorFlowLiteRTConverter
+  class_name: TensorFlowLiteRTConverter
+  template_input: InputTemplate
+  attributes:
+    model_path: artifacts/keras_saved_model
+    output_path: artifacts/mobilenet_v2_keras.tflite
+    conversion_policy: if_missing
