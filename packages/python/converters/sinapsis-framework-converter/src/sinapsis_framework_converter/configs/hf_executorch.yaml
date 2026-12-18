@@ -1,0 +1,14 @@
+agent:
+  name: hf_executorch
+  description: Export a supported local language model using Optimum ExecuTorch.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: HuggingFaceExecuTorchConverter
+  class_name: HuggingFaceExecuTorchConverter
+  template_input: InputTemplate
+  attributes:
+    model_path: models/qwen
+    output_path: artifacts/qwen-executorch
+    conversion_policy: if_missing

@@ -1,0 +1,14 @@
+agent:
+  name: hf_litert
+  description: Export a supported local language model into a LiteRT-LM bundle directory.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: HuggingFaceLiteRTConverter
+  class_name: HuggingFaceLiteRTConverter
+  template_input: InputTemplate
+  attributes:
+    model_path: models/gemma
+    output_path: artifacts/gemma-litert
+    conversion_policy: if_missing

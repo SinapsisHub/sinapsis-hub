@@ -1,0 +1,15 @@
+agent:
+  name: hf_ort_genai
+  description: Build an ONNX Runtime GenAI model directory from a supported local
+    checkpoint.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: HuggingFaceORTGenAIConverter
+  class_name: HuggingFaceORTGenAIConverter
+  template_input: InputTemplate
+  attributes:
+    model_path: models/qwen
+    output_path: artifacts/qwen-ort-genai
+    conversion_policy: if_missing

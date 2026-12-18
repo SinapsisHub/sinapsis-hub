@@ -1,0 +1,15 @@
+agent:
+  name: hf_openvino
+  description: Export a supported causal language model to OpenVINO with optional
+    weight compression.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: HuggingFaceOpenVINOConverter
+  class_name: HuggingFaceOpenVINOConverter
+  template_input: InputTemplate
+  attributes:
+    model_path: models/qwen
+    output_path: artifacts/qwen-openvino
+    conversion_policy: if_missing
