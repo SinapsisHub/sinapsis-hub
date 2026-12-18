@@ -1,0 +1,15 @@
+agent:
+  name: compare_native_gguf_q4_vs_f16_cuda
+  attributes:
+    description: compare native gguf q4 vs f16 cuda
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Compare
+  class_name: NativeBenchmarkComparison
+  template_input: Input
+  attributes:
+    reference_path: reports/native_gguf_f16_cuda.json
+    candidate_path: reports/native_gguf_q4_cuda.json
+    output_path: reports/compare_native_gguf_q4_vs_f16_cuda.json

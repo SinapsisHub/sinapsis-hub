@@ -1,0 +1,20 @@
+agent:
+  name: native_gguf_q4_cuda
+  attributes:
+    description: native gguf q4 cuda
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Bench
+  class_name: LlamaCppBenchmark
+  template_input: Input
+  attributes:
+    model_path: artifacts/qwen-q4.gguf
+    executable: tools/llama.cpp/build/bin/llama-bench
+    device: cuda
+    threads: 8
+    prompt_tokens: 256
+    generation_tokens: 128
+    repetitions: 5
+    output_path: reports/native_gguf_q4_cuda.json

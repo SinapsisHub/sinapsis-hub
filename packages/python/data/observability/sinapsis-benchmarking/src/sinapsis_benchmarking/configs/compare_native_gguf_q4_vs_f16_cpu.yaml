@@ -1,0 +1,15 @@
+agent:
+  name: compare_native_gguf_q4_vs_f16_cpu
+  attributes:
+    description: compare native gguf q4 vs f16 cpu
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Compare
+  class_name: NativeBenchmarkComparison
+  template_input: Input
+  attributes:
+    reference_path: reports/native_gguf_f16_cpu.json
+    candidate_path: reports/native_gguf_q4_cpu.json
+    output_path: reports/compare_native_gguf_q4_vs_f16_cpu.json
