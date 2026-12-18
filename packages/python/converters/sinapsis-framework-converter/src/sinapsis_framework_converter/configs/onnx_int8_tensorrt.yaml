@@ -1,0 +1,28 @@
+agent:
+  name: onnx_int8_tensorrt
+  description: Prepare int8 ONNX and compile TensorRT using the resulting FilePacket.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: ONNXModelOptQuantizer
+  class_name: ONNXModelOptQuantizer
+  template_input: InputTemplate
+  attributes:
+    model_path: models/yolo11n.onnx
+    output_path: models/yolo11n_int8.onnx
+    conversion_policy: if_missing
+    conversion_args:
+      quantize_mode: int8
+      calibration_data_path: data/yolo_calibration.npz
+      calibration_method: entropy
+      high_precision_dtype: fp32
+- template_name: ONNXTRTConverter
+  class_name: ONNXTRTConverter
+  template_input: ONNXModelOptQuantizer
+  attributes:
+    source_file_index: 0
+    output_path: artifacts/yolo11n_int8.engine
+    conversion_policy: if_missing
+    conversion_args:
+      allow_tf32: false

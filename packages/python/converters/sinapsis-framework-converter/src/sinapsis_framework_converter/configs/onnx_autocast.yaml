@@ -1,0 +1,17 @@
+agent:
+  name: onnx_autocast
+  description: Convert an ONNX graph to mixed FP16 or BF16 with ModelOpt.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: ONNXModelAutoCaster
+  class_name: ONNXModelAutoCaster
+  template_input: InputTemplate
+  attributes:
+    model_path: models/yolo11n.onnx
+    output_path: models/yolo11n_fp16.onnx
+    conversion_policy: if_missing
+    conversion_args:
+      low_precision_type: fp16
+      keep_io_types: true

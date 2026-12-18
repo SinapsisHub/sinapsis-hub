@@ -1,0 +1,19 @@
+agent:
+  name: onnx_modelopt_quantize
+  description: Calibrate an ONNX graph and emit explicit INT8 or FP8 Q/DQ nodes.
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: ONNXModelOptQuantizer
+  class_name: ONNXModelOptQuantizer
+  template_input: InputTemplate
+  attributes:
+    model_path: models/yolo11n.onnx
+    output_path: models/yolo11n_int8.onnx
+    conversion_policy: if_missing
+    conversion_args:
+      quantize_mode: int8
+      calibration_data_path: data/yolo_calibration.npz
+      calibration_method: entropy
+      high_precision_dtype: fp32
