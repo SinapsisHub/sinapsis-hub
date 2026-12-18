@@ -1,0 +1,24 @@
+agent:
+  name: native_vllm_w4
+  attributes:
+    description: native vllm w4
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Latency
+  class_name: VLLMNativeBenchmark
+  template_input: Input
+  attributes:
+    model_path: artifacts/qwen-compressed
+    tokenizer_path: models/qwen
+    mode: latency
+    output_path: reports/native_vllm_w4.latency.json
+- template_name: Throughput
+  class_name: VLLMNativeBenchmark
+  template_input: Latency
+  attributes:
+    model_path: artifacts/qwen-compressed
+    tokenizer_path: models/qwen
+    mode: throughput
+    output_path: reports/native_vllm_w4.throughput.json

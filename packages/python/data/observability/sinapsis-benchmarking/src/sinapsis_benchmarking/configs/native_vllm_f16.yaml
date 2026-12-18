@@ -1,0 +1,24 @@
+agent:
+  name: native_vllm_f16
+  attributes:
+    description: native vllm f16
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Latency
+  class_name: VLLMNativeBenchmark
+  template_input: Input
+  attributes:
+    model_path: models/qwen
+    tokenizer_path: models/qwen
+    mode: latency
+    output_path: reports/native_vllm_f16.latency.json
+- template_name: Throughput
+  class_name: VLLMNativeBenchmark
+  template_input: Latency
+  attributes:
+    model_path: models/qwen
+    tokenizer_path: models/qwen
+    mode: throughput
+    output_path: reports/native_vllm_f16.throughput.json

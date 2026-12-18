@@ -1,0 +1,15 @@
+agent:
+  name: compare_native_vllm_throughput
+  attributes:
+    description: compare native vllm throughput
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Compare
+  class_name: NativeBenchmarkComparison
+  template_input: Input
+  attributes:
+    reference_path: reports/native_vllm_f16.throughput.json
+    candidate_path: reports/native_vllm_w4.throughput.json
+    output_path: reports/compare_native_vllm_throughput.json
