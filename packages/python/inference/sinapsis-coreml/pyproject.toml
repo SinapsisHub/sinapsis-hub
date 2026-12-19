@@ -1,6 +1,6 @@
 [project]
 name = "sinapsis-coreml"
-version = "1.0.0a1"
+version = "1.0.0"
 description = "Persistent Core ML graph inference on macOS."
 requires-python = ">=3.13"
 readme = "README.md"
@@ -14,13 +14,13 @@ license = "MIT OR Apache-2.0"
 license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
 dependencies = [
     "sinapsis>=1,<2",
-    "sinapsis-inference-base>=1.0.0a1,<2",
+    "sinapsis-inference-base>=1.0.0,<2",
     "numpy>=2,<3",
     "pydantic>=2.11,<3",
     "coremltools>=9,<10",
 ]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
 ]
 
 [project.urls]

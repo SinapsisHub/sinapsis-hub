@@ -15,8 +15,6 @@ Sinapsis Core ML
 
 [Documentation](https://docs.sinapsis.tech/docs/latest) · [Tutorials](https://docs.sinapsis.tech/docs/latest/tutorials) · [Repository](https://github.com/SinapsisHub/sinapsis-hub) · [Issues](https://github.com/SinapsisHub/sinapsis-hub/issues) · [Discord](https://discord.gg/uuBqQqu2vS)
 
-> **Alpha release:** Intended for evaluation and integration testing, not production deployments.
-
 Run preconverted models with coreml inside Sinapsis Agents. This inference package executes model artifacts, not training or conversion. It keeps a runtime/session resident and processes canonical packet contents in place. The backend is interchangeable with other compatible inference Templates when model interfaces match.
 
 ## Contents
@@ -34,16 +32,16 @@ Run preconverted models with coreml inside Sinapsis Agents. This inference packa
 
 Python 3.13+, Sinapsis 1.x. Target: macOS; Apple Silicon recommended. Load an ML Program package or compiled .mlmodelc. Only numeric multiarray inputs/outputs are supported by this adapter; Core ML dictionary classifier and image features require custom adaptation. Core ML chooses actual compute resources based on supported operators.
 
-Install the alpha distribution from PyPI:
+Install from PyPI:
 
 ```bash
 uv venv --python 3.13
 source .venv/bin/activate
-uv pip install --prerelease allow 'sinapsis-coreml==1.0.0a1' \
+uv pip install 'sinapsis-coreml==1.0.0' \
     sinapsis-cli \
     'sinapsis-data-readers[opencv]' \
     'sinapsis-generic-data-tools[cv2,numpy]' \
-    'sinapsis-tensor-tools>=1.0.0a1,<2'
+    'sinapsis-tensor-tools>=1.0.0,<2'
 ```
 
 ## Models and fixtures
