@@ -1,0 +1,235 @@
+[project]
+name = "sinapsis-llama-cpp"
+description = "Sinapsis templates for llama.cpp text generation."
+requires-python = ">=3.13"
+version = "1.0.0"
+
+authors = [
+    { name = "Ariel Ruiz-Garcia", email = "ariel@sinapsis.tech" },
+]
+
+maintainers = [
+    { name = "sinapsis", email = "dev@sinapsis.tech" },
+]
+
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+readme = "README.md"
+
+dependencies = [
+    "huggingface-hub>=0.32.4",
+    "llama-cpp-python>=0.3.36",
+    "sinapsis>=1,<2",
+    "sinapsis-chatbots-base>=1.0.1,<2",
+]
+
+
+[project.optional-dependencies]
+
+# CUDA 12.1 — Linux x86_64
+cu121 = [
+    "llama-cpp-python; sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+
+# CUDA 12.4 — Linux and Windows x86_64
+cu124 = [
+    "llama-cpp-python; (sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and platform_machine == 'AMD64')",
+]
+
+# CUDA 12.5 — Linux and Windows x86_64
+cu125 = [
+    "llama-cpp-python; (sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and platform_machine == 'AMD64')",
+]
+
+# CUDA 13.0 — Linux and Windows x86_64
+cu130 = [
+    "llama-cpp-python; (sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and platform_machine == 'AMD64')",
+]
+
+# CUDA 13.2 — Linux and Windows x86_64
+cu132 = [
+    "llama-cpp-python; (sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and platform_machine == 'AMD64')",
+]
+
+# Source build with CUDA enabled via CMake arguments
+cuda-src = [
+    "llama-cpp-python; sys_platform == 'linux' or sys_platform == 'win32'",
+]
+
+# Default PyPI distribution
+cpu = [
+    "llama-cpp-python",
+]
+
+
+[project.urls]
+Homepage = "https://sinapsis.tech"
+Documentation = "https://docs.sinapsis.tech/docs"
+Tutorials = "https://docs.sinapsis.tech/tutorials"
+Repository = "https://github.com/SinapsisHub/sinapsis-hub.git"
+
+
+# ============================================================
+# UV configuration
+# ============================================================
+
+[tool.uv]
+
+# Backend extras cannot be installed simultaneously.
+conflicts = [
+    [
+        { extra = "cu121" },
+        { extra = "cu124" },
+        { extra = "cu125" },
+        { extra = "cu130" },
+        { extra = "cu132" },
+        { extra = "cuda-src" },
+        { extra = "cpu" },
+    ],
+]
+
+
+[tool.uv.sources]
+
+llama-cpp-python = [
+    # CUDA 12.1
+    { index = "llama-cu121", extra = "cu121", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" },
+
+    # CUDA 12.4
+    { index = "llama-cu124", extra = "cu124", marker = "(sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and platform_machine == 'AMD64')" },
+
+    # CUDA 12.5
+    { index = "llama-cu125", extra = "cu125", marker = "(sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and platform_machine == 'AMD64')" },
+
+    # CUDA 13.0
+    { index = "llama-cu130", extra = "cu130", marker = "(sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and platform_machine == 'AMD64')" },
+
+    # CUDA 13.2
+    { index = "llama-cu132", extra = "cu132", marker = "(sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and platform_machine == 'AMD64')" },
+
+    # Automatic Metal support on Apple Silicon
+    { index = "llama-metal", marker = "sys_platform == 'darwin' and platform_machine == 'arm64'" },
+]
+
+
+# ============================================================
+# llama-cpp-python wheel indexes
+# ============================================================
+
+[[tool.uv.index]]
+name = "llama-metal"
+url = "https://abetlen.github.io/llama-cpp-python/whl/metal"
+explicit = true
+
+
+[[tool.uv.index]]
+name = "llama-cu121"
+url = "https://abetlen.github.io/llama-cpp-python/whl/cu121"
+explicit = true
+
+
+[[tool.uv.index]]
+name = "llama-cu124"
+url = "https://abetlen.github.io/llama-cpp-python/whl/cu124"
+explicit = true
+
+
+[[tool.uv.index]]
+name = "llama-cu125"
+url = "https://abetlen.github.io/llama-cpp-python/whl/cu125"
+explicit = true
+
+
+[[tool.uv.index]]
+name = "llama-cu130"
+url = "https://abetlen.github.io/llama-cpp-python/whl/cu130"
+explicit = true
+
+
+[[tool.uv.index]]
+name = "llama-cu132"
+url = "https://abetlen.github.io/llama-cpp-python/whl/cu132"
+explicit = true
+
+
+# ============================================================
+# Sinapsis package indexes
+# ============================================================
+
+[[tool.uv.index]]
+name = "sinapsis-protected"
+url = "https://private.pypi.sinapsis.tech/"
+explicit = true
+
+
+[[tool.uv.index]]
+name = "sinapsis-private"
+url = "https://pypi.sinapsis.tech/"
+explicit = true
+
+
+# ============================================================
+# Development dependencies
+# ============================================================
+
+[dependency-groups]
+
+dev = [
+    "ruff>=0.8.3",
+    "pre-commit>=4.0.1",
+]
+
+
+# ============================================================
+# Ruff configuration
+# ============================================================
+
+[tool.ruff]
+line-length = 120
+show-fixes = true
+
+
+[tool.ruff.lint]
+select = [
+    "ARG",
+    "ANN",
+    "BLE",
+    "C4",
+    "E",
+    "F",
+    "FIX",
+    "FLY",
+    "I",
+    "PERF",
+    "PIE",
+    "RUF",
+    "RSE",
+    "SIM",
+    "SLOT",
+    "T10",
+    "T20",
+    "TD",
+    "TID",
+]
+
+ignore = [
+    "ANN401",
+    "E501",
+]
+
+
+[tool.ruff.format]
+skip-magic-trailing-comma = true
+
+
+# ============================================================
+# Hatch build configuration
+# ============================================================
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sinapsis_llama_cpp"]
+
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"

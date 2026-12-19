@@ -21,6 +21,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+multimodal = [
+    "pillow>=11,<14",
+]
 infra = [
     "sinapsis-infra>=0.1.0",
 ]

@@ -248,6 +248,18 @@ Include the Sinapsis and `llama-cpp-python` versions, operating system, Python v
 - [NVIDIA CUDA compatibility](https://docs.nvidia.com/deploy/cuda-compatibility/)
 - [uv documentation](https://docs.astral.sh/uv/)
 
+## Multimodal GGUF
+Install `sinapsis-llama-cpp[multimodal]` using a llama.cpp Python runtime that supports
+Qwen2.5-VL. Convert the language model and matching vision projector with
+`HuggingFaceGGUFMultimodalConverter` or obtain compatible GGUF artifacts.
+Use `LLaMACPPMultiModal` after image input and `TextToLLMConversation`.
+Set `init_args.llm_model_name` to a local directory and specify
+`llm_model_file: model.gguf`, `mmproj_file: mmproj.gguf`, and adequate `n_ctx`.
+Select CPU or the installed accelerator with `n_gpu_layers`. Both file paths must
+remain inside the local model directory. Run the packaged example with
+`sinx local jobs run multimodal.yaml`. The template preserves image packets and
+publishes the answer to the existing conversation packet.
+
 ## License
 
 Sinapsis open-source components are available under your choice of the [MIT License](LICENSE-MIT) or the [Apache License 2.0](LICENSE-APACHE), unless otherwise noted.

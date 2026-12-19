@@ -1,0 +1,37 @@
+name: Tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.13'
+      # Requires the compatible public glassbox-yolo release.
+      - run: uv sync --all-extras
+      - run: uv run pre-commit run --all-files
+      - run: uv run pytest --cov
+      - run: uv run ty check src/sinapsis_glassbox_yolo
+        continue-on-error: true
+      - run: uv build
+      - run: uv run twine check dist/*
+      - name: Inspect wheel contents
+        run: |
+          uv run python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          wheel = next(Path('dist').glob('*.whl'))
+          with ZipFile(wheel) as archive:
+              names = archive.namelist()
+              assert any(name.endswith('/configs/glassbox_yolo_inference.yaml') for name in names)
+              assert all(name.startswith('sinapsis_glassbox_yolo/') or '.dist-info/' in name for name in names)
+              assert not any(name.endswith(('.pt', '.onnx')) for name in names)
+          PY
