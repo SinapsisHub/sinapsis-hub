@@ -1,0 +1,20 @@
+agent:
+  name: quantize_qwen_w4a16
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Convert
+  class_name: HuggingFaceModelQuantizer
+  template_input: Input
+  attributes:
+    model_path: models/qwen
+    output_path: artifacts/qwen-compressed
+    conversion_policy: if_missing
+    conversion_args:
+      recipe_path: agents/gptq_w4a16.yaml
+      calibration_dataset: data/calibration.jsonl
+      num_calibration_samples: 128
+      max_seq_length: 512
