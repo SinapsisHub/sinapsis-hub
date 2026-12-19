@@ -1,0 +1,15 @@
+agent:
+  name: compare_qwen_quality
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: InputTemplate
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Compare
+  class_name: LMEvalComparison
+  template_input: InputTemplate
+  attributes:
+    reference_path: benchmarks/lm-eval/smoke/original.json
+    candidate_path: benchmarks/lm-eval/smoke/w4a16.json
+    output_path: benchmarks/lm-eval/smoke/comparison.json
