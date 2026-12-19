@@ -15,8 +15,6 @@ Sinapsis Benchmarking
 
 [Documentation](https://docs.sinapsis.tech/docs/latest) · [Tutorials](https://docs.sinapsis.tech/docs/latest/tutorials) · [Repository](https://github.com/SinapsisHub/sinapsis-hub) · [Issues](https://github.com/SinapsisHub/sinapsis-hub/issues) · [Discord](https://discord.gg/uuBqQqu2vS)
 
-> **Alpha release:** Intended for evaluation and integration testing, not production deployments.
-
 Measure a real Sinapsis Agent rather than write a separate Python benchmark for every backend. Run identical inputs against different model formats, collect warm latency and artifact footprint, and compare saved numerical outputs. Benchmarking is an optional **development/evaluation** package; production inference packages do not depend on it.
 
 ## Contents
@@ -34,12 +32,12 @@ Measure a real Sinapsis Agent rather than write a separate Python benchmark for 
 
 Python 3.13+ and Sinapsis 1.x. Install from PyPI in a dedicated environment.
 
-Install the alpha distribution from PyPI:
+Install from PyPI:
 
 ```bash
 uv venv --python 3.13
 source .venv/bin/activate
-uv pip install --prerelease allow 'sinapsis-benchmarking==1.0.0a1' \
+uv pip install 'sinapsis-benchmarking==1.0.0' \
     sinapsis-cli \
     sinapsis-sub-agents
 ```
