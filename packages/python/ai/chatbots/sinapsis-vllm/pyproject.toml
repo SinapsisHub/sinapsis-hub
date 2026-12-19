@@ -2,7 +2,7 @@
 name = "sinapsis-vllm"
 description = "Sinapsis templates for text, batch, streaming, and multimodal generation with vLLM."
 requires-python = ">=3.13"
-version = "1.0.0a1"
+version = "1.0.0"
 authors = [
     { name = "Ariel Ruiz-Garcia", email = "ariel@sinapsis.tech" },
 ]
@@ -20,7 +20,7 @@ dependencies = [
     "vllm>=0.15,<0.16",
 ]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
 ]
 
 [project.optional-dependencies]

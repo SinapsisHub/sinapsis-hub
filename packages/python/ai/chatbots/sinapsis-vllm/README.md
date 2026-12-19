@@ -15,8 +15,6 @@ Sinapsis vLLM
 
 [Documentation](https://docs.sinapsis.tech/docs/latest) · [Tutorials](https://docs.sinapsis.tech/docs/latest/tutorials) · [Repository](https://github.com/SinapsisHub/sinapsis-hub) · [Issues](https://github.com/SinapsisHub/sinapsis-hub/issues) · [Discord](https://discord.gg/uuBqQqu2vS)
 
-> **Alpha release:** Intended for evaluation and integration testing, not production deployments.
-
 Local language model execution inside Sinapsis Agents, using the shared `sinapsis-chatbots-base` conversation contracts. This is an independently installable inference integration; no training or conversion SDK is needed beyond the native backend's own dependencies.
 
 ## Contents
@@ -35,12 +33,12 @@ Local language model execution inside Sinapsis Agents, using the shared `sinapsi
 
 Python 3.13+ and Sinapsis 1.x. Target: supported CUDA Linux environment with matching vLLM/Torch native wheels. Use a dedicated environment; do not downgrade Python to satisfy an incompatible wheel.
 
-Install the alpha distribution from PyPI:
+Install from PyPI:
 
 ```bash
 uv venv --python 3.13
 source .venv/bin/activate
-uv pip install --torch-backend=auto --prerelease allow 'sinapsis-vllm==1.0.0a1' \
+uv pip install --torch-backend=auto 'sinapsis-vllm==1.0.0' \
     sinapsis-cli \
     'sinapsis-data-readers[opencv]'
 ```
