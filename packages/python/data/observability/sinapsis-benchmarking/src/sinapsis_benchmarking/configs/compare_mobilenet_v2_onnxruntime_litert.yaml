@@ -1,0 +1,19 @@
+agent:
+  name: compare_mobilenet_v2_onnxruntime_litert
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Outputs
+  class_name: PacketArrayComparison
+  template_input: Input
+  attributes:
+    reference_path: reports/onnx_cpu.outputs.npz
+    candidate_path: reports/litert_cpu.outputs.npz
+    mode: classification
+    rtol: 0.01
+    atol: 0.001
+    output_path: reports/compare_onnx_litert_cpu.outputs.json
+    overwrite: true
