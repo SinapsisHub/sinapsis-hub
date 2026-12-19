@@ -1,0 +1,20 @@
+agent:
+  name: convert_mobilenet_v2_to_coreai
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Convert
+  class_name: TorchCoreAIConverter
+  template_input: Input
+  attributes:
+    model_path: models/mobilenet_v2.pt2
+    output_path: artifacts/mobilenet_v2.aimodel
+    conversion_policy: if_missing
+    conversion_args:
+      input_names:
+      - images
+      output_names:
+      - logits

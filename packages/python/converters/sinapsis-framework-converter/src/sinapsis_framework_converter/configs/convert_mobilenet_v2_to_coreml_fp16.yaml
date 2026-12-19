@@ -1,0 +1,17 @@
+agent:
+  name: convert_mobilenet_v2_to_coreml_fp16
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Convert
+  class_name: TorchCoreMLConverter
+  template_input: Input
+  attributes:
+    model_path: models/mobilenet_v2.pt2
+    output_path: artifacts/mobile_float16.mlpackage
+    conversion_policy: if_missing
+    conversion_args:
+      compute_precision: float16
