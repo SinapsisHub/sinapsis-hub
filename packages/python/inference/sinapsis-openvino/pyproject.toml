@@ -1,6 +1,6 @@
 [project]
 name = "sinapsis-openvino"
-version = "1.0.0a1"
+version = "1.0.0"
 description = "Persistent OpenVINO inference on Intel and supported devices."
 requires-python = ">=3.13"
 readme = "README.md"
@@ -14,18 +14,18 @@ license = "MIT OR Apache-2.0"
 license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
 dependencies = [
     "sinapsis>=1,<2",
-    "sinapsis-inference-base>=1.0.0a1,<2",
+    "sinapsis-inference-base>=1.0.0,<2",
     "numpy>=2,<3",
     "pydantic>=2.11,<3",
     "openvino>=2025.4,<2027",
 ]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
 ]
 
 [project.optional-dependencies]
 genai = [
-    "sinapsis-inference-base[llm]>=1.0.0a1,<2",
+    "sinapsis-inference-base[llm]>=1.0.0,<2",
     "openvino-genai>=2026.0,<2027",
 ]
 

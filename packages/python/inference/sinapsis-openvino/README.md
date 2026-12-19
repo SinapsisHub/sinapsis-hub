@@ -15,8 +15,6 @@ Sinapsis OpenVINO
 
 [Documentation](https://docs.sinapsis.tech/docs/latest) · [Tutorials](https://docs.sinapsis.tech/docs/latest/tutorials) · [Repository](https://github.com/SinapsisHub/sinapsis-hub) · [Issues](https://github.com/SinapsisHub/sinapsis-hub/issues) · [Discord](https://discord.gg/uuBqQqu2vS)
 
-> **Alpha release:** Intended for evaluation and integration testing, not production deployments.
-
 Run preconverted models with openvino inside Sinapsis Agents. This inference package executes model artifacts, not training or conversion. It keeps a runtime/session resident and processes canonical packet contents in place. The backend is interchangeable with other compatible inference Templates when model interfaces match.
 
 ## Contents
@@ -34,16 +32,16 @@ Run preconverted models with openvino inside Sinapsis Agents. This inference pac
 
 Python 3.13+, Sinapsis 1.x. Target: CPU and supported Intel GPU/NPU devices. Keep model.xml and model.bin together. Set device=GPU or NPU only if the installed OpenVINO plugins and model support it. Conversion may compress weights to FP16; compare using task-appropriate tolerances.
 
-Install the alpha distribution from PyPI:
+Install from PyPI:
 
 ```bash
 uv venv --python 3.13
 source .venv/bin/activate
-uv pip install --prerelease allow 'sinapsis-openvino==1.0.0a1' \
+uv pip install 'sinapsis-openvino==1.0.0' \
     sinapsis-cli \
     'sinapsis-data-readers[opencv]' \
     'sinapsis-generic-data-tools[cv2,numpy]' \
-    'sinapsis-tensor-tools>=1.0.0a1,<2'
+    'sinapsis-tensor-tools>=1.0.0,<2'
 ```
 
 ## Models and fixtures
@@ -128,7 +126,7 @@ Model-loading errors usually mean an incompatible artifact, SDK or hardware; reg
 ## Text generation
 Install the optional dependency group:
 ```bash
-uv pip install --prerelease allow 'sinapsis-openvino[genai]==1.0.0a1' sinapsis-cli sinapsis-data-readers
+uv pip install 'sinapsis-openvino[genai]==1.0.0' sinapsis-cli sinapsis-data-readers
 ```
 Requires a local GenAI model directory with weights, model IR, tokenizer and detokenizer IR. CPU is the default; GPU and NPU require appropriate OpenVINO support. `OpenVINOGenAIStreamingTextGeneration` uses native streaming callbacks.
 
