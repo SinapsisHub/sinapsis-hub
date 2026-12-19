@@ -1,6 +1,6 @@
 [project]
 name = "sinapsis-mlx"
-version = "1.0.0a1"
+version = "1.0.0"
 description = "Local MLX-LM inference on Apple Silicon."
 requires-python = ">=3.13"
 readme = "README.md"
@@ -19,7 +19,7 @@ dependencies = [
     "mlx-lm>=0.32,<0.33",
 ]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
 ]
 
 [project.urls]
