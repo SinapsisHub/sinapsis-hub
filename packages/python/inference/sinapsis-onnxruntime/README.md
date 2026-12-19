@@ -15,8 +15,6 @@ Sinapsis ONNX Runtime
 
 [Documentation](https://docs.sinapsis.tech/docs/latest) · [Tutorials](https://docs.sinapsis.tech/docs/latest/tutorials) · [Repository](https://github.com/SinapsisHub/sinapsis-hub) · [Issues](https://github.com/SinapsisHub/sinapsis-hub/issues) · [Discord](https://discord.gg/uuBqQqu2vS)
 
-> **Alpha release:** Intended for evaluation and integration testing, not production deployments.
-
 Run preconverted models with onnxruntime inside Sinapsis Agents. This inference package executes model artifacts, not training or conversion. It keeps a runtime/session resident and processes canonical packet contents in place. The backend is interchangeable with other compatible inference Templates when model interfaces match.
 
 ## Contents
@@ -34,16 +32,16 @@ Run preconverted models with onnxruntime inside Sinapsis Agents. This inference 
 
 Python 3.13+, Sinapsis 1.x. Target: CPU on supported wheels; CUDA with matching CUDA/cuDNN libraries. CPU and CUDA extras are mutually exclusive. Set provider to CUDAExecutionProvider for the GPU extra. Missing accelerator/provider fails instead of silently falling back. This adapter returns CPU NumPy outputs; device I/O binding is not implemented.
 
-Install the alpha distribution from PyPI:
+Install from PyPI:
 
 ```bash
 uv venv --python 3.13
 source .venv/bin/activate
-uv pip install --prerelease allow 'sinapsis-onnxruntime==1.0.0a1' \
+uv pip install 'sinapsis-onnxruntime==1.0.0' \
     sinapsis-cli \
     'sinapsis-data-readers[opencv]' \
     'sinapsis-generic-data-tools[cv2,numpy]' \
-    'sinapsis-tensor-tools>=1.0.0a1,<2'
+    'sinapsis-tensor-tools>=1.0.0,<2'
 ```
 
 ## Models and fixtures
@@ -128,7 +126,7 @@ Model-loading errors usually mean an incompatible artifact, SDK or hardware; reg
 ## Text generation
 Install the optional dependency group:
 ```bash
-uv pip install --prerelease allow 'sinapsis-onnxruntime[genai]==1.0.0a1' sinapsis-cli sinapsis-data-readers
+uv pip install 'sinapsis-onnxruntime[genai]==1.0.0' sinapsis-cli sinapsis-data-readers
 ```
 Requires a preconverted CPU GenAI directory containing `genai_config.json`, graph, tokenizer and chat template. `ORTGenAIStreamingTextGeneration` emits native token deltas. The separate `optimum` extra provides `ONNXOptimumTextGeneration` for Optimum ONNX exports; unlike the native GenAI adapter that extra requires Torch and Transformers.
 
