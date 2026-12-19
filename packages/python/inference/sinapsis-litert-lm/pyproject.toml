@@ -1,6 +1,6 @@
 [project]
 name = "sinapsis-litert-lm"
-version = "1.0.0a1"
+version = "1.0.0"
 description = "Local LiteRT-LM inference using the native Python API."
 requires-python = ">=3.13"
 readme = "README.md"
@@ -19,7 +19,7 @@ dependencies = [
     "litert-lm-api>=0.20,<0.21",
 ]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
 ]
 
 [project.urls]
