@@ -15,8 +15,6 @@ Sinapsis LiteRT
 
 [Documentation](https://docs.sinapsis.tech/docs/latest) · [Tutorials](https://docs.sinapsis.tech/docs/latest/tutorials) · [Repository](https://github.com/SinapsisHub/sinapsis-hub) · [Issues](https://github.com/SinapsisHub/sinapsis-hub/issues) · [Discord](https://discord.gg/uuBqQqu2vS)
 
-> **Alpha release:** Intended for evaluation and integration testing, not production deployments.
-
 Run preconverted models with litert inside Sinapsis Agents. This inference package executes model artifacts, not training or conversion. It keeps a runtime/session resident and processes canonical packet contents in place. The backend is interchangeable with other compatible inference Templates when model interfaces match.
 
 ## Contents
@@ -34,16 +32,16 @@ Run preconverted models with litert inside Sinapsis Agents. This inference packa
 
 Python 3.13+, Sinapsis 1.x. Target: supported CPU/GPU LiteRT CompiledModel wheels. Requires named LiteRT signatures and static output shapes. Inspect the exported signature; set exact input/output names, output_shapes and output_dtypes. The example expects serving_default/images/output_0; exported names can differ. Quantized int8 tensors require explicit scale/zero point transforms; do not reuse the float32 preprocessing blindly. No TensorFlow installed for inference.
 
-Install the alpha distribution from PyPI:
+Install from PyPI:
 
 ```bash
 uv venv --python 3.13
 source .venv/bin/activate
-uv pip install --prerelease allow 'sinapsis-litert==1.0.0a1' \
+uv pip install 'sinapsis-litert==1.0.0' \
     sinapsis-cli \
     'sinapsis-data-readers[opencv]' \
     'sinapsis-generic-data-tools[cv2,numpy]' \
-    'sinapsis-tensor-tools>=1.0.0a1,<2'
+    'sinapsis-tensor-tools>=1.0.0,<2'
 ```
 
 ## Models and fixtures
