@@ -1,0 +1,54 @@
+agent:
+  name: qwen_ort_genai_generation
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Prompt
+  class_name: TextInput
+  template_input: Input
+  attributes:
+    text: What is the capital of France? Answer with just the city name.
+- template_name: Conversation
+  class_name: TextToLLMConversation
+  template_input: Prompt
+  attributes:
+    mode: single
+- template_name: Start
+  class_name: BenchmarkStart
+  template_input: Conversation
+  attributes:
+    collection: llm_conversations
+    expected_items: 1
+    fingerprint: true
+- template_name: Infer
+  class_name: ORTGenAITextGeneration
+  template_input: Start
+  attributes:
+    init_args:
+      llm_model_name: artifacts/qwen-ort-genai
+    completion_args:
+      max_tokens: 24
+      temperature: 0.0
+- template_name: End
+  class_name: BenchmarkEnd
+  template_input: Infer
+  attributes:
+    start_template: Start
+    label: ort_genai
+    workload_id: ort_genai
+    scope: single_request_end_to_end
+    artifact_path: artifacts/qwen-ort-genai
+    warmup: 0
+    runs: 1
+    output_path: reports/ort_genai.timing.json
+    overwrite: true
+- template_name: Save
+  class_name: LLMConversationSnapshot
+  template_input: End
+  attributes:
+    benchmark_template: End
+    output_path: reports/ort_genai.responses.json
+    overwrite: true
