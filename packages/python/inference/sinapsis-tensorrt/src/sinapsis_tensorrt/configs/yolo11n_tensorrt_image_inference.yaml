@@ -1,0 +1,51 @@
+agent:
+  name: yolo11n_tensorrt_image_inference
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Read
+  class_name: FolderImageDatasetCV2
+  template_input: Input
+  attributes:
+    root_dir: .
+    data_dir: images
+    pattern: sample.png
+    batch_size: 1
+    shuffle_data: false
+    samples_to_load: 1
+    load_on_init: false
+- template_name: Resize
+  class_name: ImageResize
+  template_input: Read
+  attributes:
+    height: 640
+    width: 640
+- template_name: Cast
+  class_name: TensorCast
+  template_input: Resize
+  attributes:
+    dtype: float32
+- template_name: Normalize
+  class_name: TensorNormalize
+  template_input: Cast
+  attributes:
+    scale: 0.00392156862745098
+- template_name: Infer
+  class_name: TensorRTImageInference
+  template_input: Normalize
+  attributes:
+    model_path: artifacts/yolo11n.engine
+    input_name: images
+    layout: NCHW
+    offload_to_numpy: true
+- template_name: Save
+  class_name: PacketArraySnapshot
+  template_input: Infer
+  attributes:
+    collection: images
+    workload_id: yolo_single_image
+    output_path: reports/yolo_tensor.outputs.npz
+    overwrite: true
