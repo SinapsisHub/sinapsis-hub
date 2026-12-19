@@ -1,0 +1,27 @@
+agent:
+  name: build_yolo11n_tensorrt_fp16
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Cast
+  class_name: ONNXModelAutoCaster
+  template_input: Input
+  attributes:
+    model_path: models/yolo11n.onnx
+    output_path: models/yolo11n_fp16.onnx
+    conversion_policy: if_missing
+    conversion_args:
+      low_precision_type: fp16
+      keep_io_types: true
+- template_name: Compile
+  class_name: ONNXTRTConverter
+  template_input: Cast
+  attributes:
+    model_path: models/yolo11n_fp16.onnx
+    output_path: artifacts/yolo11n_fp16.engine
+    conversion_policy: if_missing
+    conversion_args:
+      allow_tf32: false

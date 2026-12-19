@@ -1,0 +1,29 @@
+agent:
+  name: build_yolo11n_tensorrt_int8
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Quantize
+  class_name: ONNXModelOptQuantizer
+  template_input: Input
+  attributes:
+    model_path: models/yolo11n.onnx
+    output_path: models/yolo11n_int8.onnx
+    conversion_policy: if_missing
+    conversion_args:
+      quantize_mode: int8
+      calibration_data_path: data/yolo_calibration.npz
+      calibration_method: entropy
+      high_precision_dtype: fp32
+- template_name: Compile
+  class_name: ONNXTRTConverter
+  template_input: Quantize
+  attributes:
+    model_path: models/yolo11n_int8.onnx
+    output_path: artifacts/yolo11n_int8.engine
+    conversion_policy: if_missing
+    conversion_args:
+      allow_tf32: false

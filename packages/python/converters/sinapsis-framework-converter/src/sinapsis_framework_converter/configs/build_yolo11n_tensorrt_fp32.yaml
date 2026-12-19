@@ -1,0 +1,17 @@
+agent:
+  name: build_yolo11n_tensorrt_fp32
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Convert
+  class_name: ONNXTRTConverter
+  template_input: Input
+  attributes:
+    model_path: models/yolo11n.onnx
+    output_path: artifacts/yolo11n.engine
+    conversion_policy: if_missing
+    conversion_args:
+      allow_tf32: false
