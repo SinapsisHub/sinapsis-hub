@@ -1,0 +1,63 @@
+agent:
+  name: qwen_vllm_batch_generation
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Prompt
+  class_name: TextInput
+  template_input: Input
+  attributes:
+    text: What is the capital of France? Answer with just the city name.
+- template_name: Prompt2
+  class_name: TextInput
+  template_input: Prompt
+  attributes:
+    text: What is 2+2?
+- template_name: Conversation
+  class_name: TextToLLMConversation
+  template_input: Prompt2
+  attributes:
+    mode: per_text_packet
+- template_name: Start
+  class_name: BenchmarkStart
+  template_input: Conversation
+  attributes:
+    collection: llm_conversations
+    expected_items: 2
+    fingerprint: true
+- template_name: Infer
+  class_name: vLLMBatchTextCompletion
+  template_input: Start
+  attributes:
+    init_args:
+      llm_model_name: models/qwen-small
+      max_model_len: 512
+      max_num_seqs: 2
+      gpu_memory_utilization: 0.65
+      enforce_eager: true
+    completion_args:
+      max_tokens: 24
+      temperature: 0.0
+- template_name: End
+  class_name: BenchmarkEnd
+  template_input: Infer
+  attributes:
+    start_template: Start
+    label: vllm_batch
+    workload_id: vllm_batch
+    scope: single_request_end_to_end
+    artifact_path: models/qwen-small
+    warmup: 0
+    runs: 1
+    output_path: reports/vllm_batch.timing.json
+    overwrite: true
+- template_name: Save
+  class_name: LLMConversationSnapshot
+  template_input: End
+  attributes:
+    benchmark_template: End
+    output_path: reports/vllm_batch.responses.json
+    overwrite: true
