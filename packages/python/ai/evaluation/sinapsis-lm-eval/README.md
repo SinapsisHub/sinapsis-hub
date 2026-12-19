@@ -15,8 +15,6 @@ Sinapsis LM Eval
 
 [Documentation](https://docs.sinapsis.tech/docs/latest) · [Tutorials](https://docs.sinapsis.tech/docs/latest/tutorials) · [Repository](https://github.com/SinapsisHub/sinapsis-hub) · [Issues](https://github.com/SinapsisHub/sinapsis-hub/issues) · [Discord](https://discord.gg/uuBqQqu2vS)
 
-> **Alpha release:** Intended for evaluation and integration testing, not production deployments.
-
 Evaluate language-model checkpoints through [Sinapsis](https://sinapsis.tech)
 Agents using [EleutherAI's LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness).
 Compare a full-precision Hugging Face checkpoint with an independently converted
@@ -41,15 +39,15 @@ of the model conversion and production chatbot packages.
 
 Python 3.13+ and Sinapsis 1.x. Install from PyPI in a dedicated environment.
 
-Install the alpha distribution from PyPI:
+Install from PyPI:
 
 ```bash
 uv venv --python 3.13
 source .venv/bin/activate
-uv pip install --torch-backend=auto --prerelease allow 'sinapsis-lm-eval[vllm,cli]==1.0.0a1'
+uv pip install --torch-backend=auto 'sinapsis-lm-eval[vllm,cli]==1.0.0'
 ```
 
-For report comparison without a model runtime, install `sinapsis-lm-eval[cli]==1.0.0a1`. Use the vLLM installation guide to select the wheel compatible with your GPU driver. The vLLM extra pins the harness task implementation so score comparisons retain consistent metric definitions. Keep GGUF evaluation in a separate environment.
+For report comparison without a model runtime, install `sinapsis-lm-eval[cli]==1.0.0`. Use the vLLM installation guide to select the wheel compatible with your GPU driver. The vLLM extra pins the harness task implementation so score comparisons retain consistent metric definitions. Keep GGUF evaluation in a separate environment.
 
 ## Quick start: Qwen original vs W4A16
 
