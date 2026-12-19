@@ -1,0 +1,61 @@
+agent:
+  name: mobilenet_v2_executorch_cpu
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Read
+  class_name: NumpyArrayPacketInput
+  template_input: Input
+  attributes:
+    sources:
+    - path: data/mobilenet_inputs.npz
+      key: images
+      collection: images
+    cache_arrays: true
+    copy_on_read: true
+- template_name: Start
+  class_name: BenchmarkStart
+  template_input: Read
+  attributes:
+    collection: images
+    expected_items: 1
+    sync: none
+    fingerprint: true
+- template_name: Infer
+  class_name: ExecuTorchInference
+  template_input: Start
+  attributes:
+    model_path: artifacts/mobilenet_v2.pte
+    input_bindings:
+      images:
+        collection: images
+    input_names:
+    - images
+    output_names:
+    - logits
+- template_name: End
+  class_name: BenchmarkEnd
+  template_input: Infer
+  attributes:
+    start_template: Start
+    label: executorch_cpu
+    workload_id: mobilenet_v2_torchvision_imagenet1k_v2_nchw_fp32
+    scope: host_output_inference_verified_replay
+    artifact_path: artifacts/mobilenet_v2.pte
+    output_path: reports/executorch_cpu.timing.json
+    warmup: 0
+    runs: 1
+    overwrite: true
+- template_name: Save
+  class_name: PacketArraySnapshot
+  template_input: End
+  attributes:
+    collection: images
+    indices:
+    - 0
+    benchmark_template: End
+    output_path: reports/executorch_cpu.outputs.npz
+    overwrite: true
