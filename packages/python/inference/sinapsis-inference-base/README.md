@@ -15,8 +15,6 @@ Sinapsis Inference Base
 
 [Documentation](https://docs.sinapsis.tech/docs/latest) · [Tutorials](https://docs.sinapsis.tech/docs/latest/tutorials) · [Repository](https://github.com/SinapsisHub/sinapsis-hub) · [Issues](https://github.com/SinapsisHub/sinapsis-hub/issues) · [Discord](https://discord.gg/uuBqQqu2vS)
 
-> **Alpha release:** Intended for evaluation and integration testing, not production deployments.
-
 Small shared implementation layer for production graph inference integrations. Python 3.13+ and Sinapsis 1.x; NumPy and Pydantic only in addition to Sinapsis. It intentionally exposes no concrete inference Template: install one of `sinapsis-tensorrt`, `sinapsis-onnxruntime`, `sinapsis-coreml`, `sinapsis-coreai`, `sinapsis-openvino`, `sinapsis-litert` or `sinapsis-executorch` to run a model. LLM integrations use `sinapsis-chatbots-base`.
 
 ## Contents
@@ -32,12 +30,12 @@ Small shared implementation layer for production graph inference integrations. P
 
 Python 3.13+ and Sinapsis 1.x. Install from PyPI in a dedicated environment.
 
-Install the alpha distribution from PyPI:
+Install from PyPI:
 
 ```bash
 uv venv --python 3.13
 source .venv/bin/activate
-uv pip install --prerelease allow 'sinapsis-inference-base==1.0.0a1'
+uv pip install 'sinapsis-inference-base==1.0.0'
 ```
 
 ## Build a custom runtime Template
