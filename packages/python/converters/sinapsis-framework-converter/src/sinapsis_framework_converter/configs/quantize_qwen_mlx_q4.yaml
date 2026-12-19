@@ -1,0 +1,18 @@
+agent:
+  name: quantize_qwen_mlx_q4
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Convert
+  class_name: MLXModelQuantizer
+  template_input: Input
+  attributes:
+    model_path: artifacts/qwen-mlx-fp
+    output_path: artifacts/qwen-mlx-q4
+    conversion_policy: if_missing
+    conversion_args:
+      q_bits: 4
+      q_group_size: 64
