@@ -1,0 +1,17 @@
+agent:
+  name: convert_smollm2_to_litert_lm
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Convert
+  class_name: HuggingFaceLiteRTConverter
+  template_input: Input
+  attributes:
+    model_path: models/smollm
+    output_path: artifacts/smollm-litert
+    conversion_policy: if_missing
+    conversion_args:
+      litert_executable: .venv-litert-sdk/bin/litert-torch
