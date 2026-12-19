@@ -1,0 +1,16 @@
+agent:
+  name: convert_qwen_to_openvino
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Convert
+  class_name: HuggingFaceOpenVINOConverter
+  template_input: Input
+  attributes:
+    model_path: models/qwen-small
+    output_path: artifacts/qwen-openvino
+    conversion_policy: if_missing
+    conversion_args: {}
