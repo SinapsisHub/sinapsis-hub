@@ -1,0 +1,16 @@
+agent:
+  name: convert_mobilenet_v2_to_executorch
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Convert
+  class_name: TorchExecuTorchConverter
+  template_input: Input
+  attributes:
+    model_path: models/mobilenet_v2.pt2
+    output_path: artifacts/mobilenet_v2.pte
+    conversion_policy: if_missing
+    conversion_args: {}
