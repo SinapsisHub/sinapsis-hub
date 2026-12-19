@@ -1,6 +1,6 @@
 [project]
 name = "sinapsis-executorch"
-version = "1.0.0a1"
+version = "1.0.0"
 description = "ExecuTorch host Python inference for pre-exported programs."
 requires-python = ">=3.13"
 readme = "README.md"
@@ -14,19 +14,19 @@ license = "MIT OR Apache-2.0"
 license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
 dependencies = [
     "sinapsis>=1,<2",
-    "sinapsis-inference-base>=1.0.0a1,<2",
+    "sinapsis-inference-base>=1.0.0,<2",
     "numpy>=2,<3",
     "pydantic>=2.11,<3",
     "executorch>=1.5,<2",
     "torch>=2.9,<3",
 ]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
 ]
 
 [project.optional-dependencies]
 llm = [
-    "sinapsis-inference-base[llm]>=1.0.0a1,<2",
+    "sinapsis-inference-base[llm]>=1.0.0,<2",
     "optimum-executorch>=1.1,<2",
     "transformers>=4.56,<6",
 ]

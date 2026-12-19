@@ -15,8 +15,6 @@ Sinapsis ExecuTorch
 
 [Documentation](https://docs.sinapsis.tech/docs/latest) · [Tutorials](https://docs.sinapsis.tech/docs/latest/tutorials) · [Repository](https://github.com/SinapsisHub/sinapsis-hub) · [Issues](https://github.com/SinapsisHub/sinapsis-hub/issues) · [Discord](https://discord.gg/uuBqQqu2vS)
 
-> **Alpha release:** Intended for evaluation and integration testing, not production deployments.
-
 Run preconverted models with executorch inside Sinapsis Agents. This inference package executes model artifacts, not training or conversion. It keeps a runtime/session resident and processes canonical packet contents in place. The backend is interchangeable with other compatible inference Templates when model interfaces match.
 
 ## Contents
@@ -34,16 +32,16 @@ Run preconverted models with executorch inside Sinapsis Agents. This inference p
 
 Python 3.13+, Sinapsis 1.x. Target: supported CPU Python host runtime. ExecuTorch Python uses Torch tensors and therefore requires Torch. Native mobile deployment may use a different C++ runtime. Input/output names are local aliases for ordered model arguments/results; maintain positional order.
 
-Install the alpha distribution from PyPI:
+Install from PyPI:
 
 ```bash
 uv venv --python 3.13
 source .venv/bin/activate
-uv pip install --prerelease allow 'sinapsis-executorch==1.0.0a1' \
+uv pip install 'sinapsis-executorch==1.0.0' \
     sinapsis-cli \
     'sinapsis-data-readers[opencv]' \
     'sinapsis-generic-data-tools[cv2,numpy]' \
-    'sinapsis-tensor-tools>=1.0.0a1,<2'
+    'sinapsis-tensor-tools>=1.0.0,<2'
 ```
 
 ## Models and fixtures
@@ -128,7 +126,7 @@ Model-loading errors usually mean an incompatible artifact, SDK or hardware; reg
 ## Text generation
 Install the optional dependency group:
 ```bash
-uv pip install --prerelease allow 'sinapsis-executorch[llm]==1.0.0a1' sinapsis-cli sinapsis-data-readers
+uv pip install 'sinapsis-executorch[llm]==1.0.0' sinapsis-cli sinapsis-data-readers
 ```
 Requires a previously exported Optimum ExecuTorch LLM directory containing the PTE, tokenizer and companion files. The exported model determines the sampling policy and maximum context. This Python adapter uses Optimum and Transformers; the existing graph runtime does not require the LLM extra.
 
