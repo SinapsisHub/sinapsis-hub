@@ -15,8 +15,6 @@ Sinapsis TensorRT
 
 [Documentation](https://docs.sinapsis.tech/docs/latest) · [Tutorials](https://docs.sinapsis.tech/docs/latest/tutorials) · [Repository](https://github.com/SinapsisHub/sinapsis-hub) · [Issues](https://github.com/SinapsisHub/sinapsis-hub/issues) · [Discord](https://discord.gg/uuBqQqu2vS)
 
-> **Alpha release:** Intended for evaluation and integration testing, not production deployments.
-
 Run preconverted models with tensorrt inside Sinapsis Agents. This inference package executes model artifacts, not training or conversion. It keeps a runtime/session resident and processes canonical packet contents in place. The backend is interchangeable with other compatible inference Templates when model interfaces match.
 
 ## Contents
@@ -35,16 +33,16 @@ Run preconverted models with tensorrt inside Sinapsis Agents. This inference pac
 
 Python 3.13+, Sinapsis 1.x. Target: Linux/Windows where the selected CUDA/TensorRT wheels and driver are supported. Compile on the deployment GPU or a supported compatible target. Engine compatibility depends on GPU architecture, TensorRT, driver and build options. CUDA 12 and CUDA 13 extras are mutually exclusive. Native TensorRT needs neither Torch nor CuPy. `offload_to_numpy` defaults to true; false requires the `device-interop` extra and returns owned local CUDA DLPack views. Both modes synchronize before returning. Static/shape-resolved outputs only; data-dependent output allocation is not implemented.
 
-Install the alpha distribution from PyPI:
+Install from PyPI:
 
 ```bash
 uv venv --python 3.13
 source .venv/bin/activate
-uv pip install --prerelease allow 'sinapsis-tensorrt[cu12]==1.0.0a1' \
+uv pip install 'sinapsis-tensorrt[cu12]==1.0.0' \
     sinapsis-cli \
     'sinapsis-data-readers[opencv]' \
     'sinapsis-generic-data-tools[cv2,numpy]' \
-    'sinapsis-tensor-tools>=1.0.0a1,<2'
+    'sinapsis-tensor-tools>=1.0.0,<2'
 ```
 
 Use the `cu13` extra instead of `cu12` for a compatible CUDA 13 environment; never install both. The optional `device-interop` extra enables device-resident output.
@@ -143,7 +141,7 @@ then the matching Torch-TensorRT wheel without resolving that incorrect dependen
 ```bash
 uv venv --python 3.13
 source .venv/bin/activate
-uv pip install --prerelease allow 'sinapsis-tensorrt[cu12]==1.0.0a1' \
+uv pip install 'sinapsis-tensorrt[cu12]==1.0.0' \
     sinapsis-cli \
     'https://download-r2.pytorch.org/whl/cu128/torch-2.9.0%2Bcu128-cp313-cp313-manylinux_2_28_x86_64.whl' \
     'tensorrt-cu12==10.13.3.9.post1' 'cuda-bindings>=12.8,<13' \
