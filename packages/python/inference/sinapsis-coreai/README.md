@@ -15,8 +15,6 @@ Sinapsis Core AI
 
 [Documentation](https://docs.sinapsis.tech/docs/latest) · [Tutorials](https://docs.sinapsis.tech/docs/latest/tutorials) · [Repository](https://github.com/SinapsisHub/sinapsis-hub) · [Issues](https://github.com/SinapsisHub/sinapsis-hub/issues) · [Discord](https://discord.gg/uuBqQqu2vS)
 
-> **Alpha release:** Intended for evaluation and integration testing, not production deployments.
-
 Run preconverted models with coreai inside Sinapsis Agents. This inference package executes model artifacts, not training or conversion. It keeps a runtime/session resident and processes canonical packet contents in place. The backend is interchangeable with other compatible inference Templates when model interfaces match.
 
 ## Contents
@@ -34,16 +32,16 @@ Run preconverted models with coreai inside Sinapsis Agents. This inference packa
 
 Python 3.13+, Sinapsis 1.x. Target: Apple Silicon macOS with the supported Core AI beta SDK. Core AI is a beta integration. Verify OS/SDK requirements on the actual machine. The runtime retains the native executable and its event loop on a dedicated worker thread so synchronous templates can run inside a CLI-managed asyncio loop. Close the runtime when the agent is no longer needed. No stateful autoregressive export is claimed.
 
-Install the alpha distribution from PyPI:
+Install from PyPI. The native Core AI SDK may require a beta dependency; Sinapsis itself is pinned to 1.0.0:
 
 ```bash
 uv venv --python 3.13
 source .venv/bin/activate
-uv pip install --prerelease allow 'sinapsis-coreai==1.0.0a1' \
+uv pip install --prerelease allow 'sinapsis-coreai==1.0.0' \
     sinapsis-cli \
     'sinapsis-data-readers[opencv]' \
     'sinapsis-generic-data-tools[cv2,numpy]' \
-    'sinapsis-tensor-tools>=1.0.0a1,<2'
+    'sinapsis-tensor-tools>=1.0.0,<2'
 ```
 
 ## Models and fixtures
