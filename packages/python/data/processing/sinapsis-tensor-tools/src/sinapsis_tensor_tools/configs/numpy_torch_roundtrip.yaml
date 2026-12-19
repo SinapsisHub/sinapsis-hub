@@ -1,0 +1,36 @@
+agent:
+  name: numpy_torch_roundtrip
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Read
+  class_name: NumpyArrayPacketInput
+  template_input: Input
+  attributes:
+    sources:
+    - path: data/prepared_image.npz
+      key: packet_000000
+      collection: images
+    copy_on_read: true
+- template_name: ToTorch
+  class_name: NumPyToTorch
+  template_input: Read
+  attributes:
+    device: cpu
+    copy: true
+- template_name: ToNumPy
+  class_name: TorchToNumPy
+  template_input: ToTorch
+  attributes:
+    copy: true
+- template_name: Save
+  class_name: PacketArraySnapshot
+  template_input: ToNumPy
+  attributes:
+    collection: images
+    workload_id: mobilenet_prepared_image
+    output_path: data/roundtrip_image.npz
+    overwrite: true
