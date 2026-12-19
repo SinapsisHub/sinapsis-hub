@@ -1,6 +1,6 @@
 [project]
 name = "sinapsis-framework-converter"
-version = "1.0.0a1"
+version = "1.0.0"
 description = "Sinapsis Templates for model conversion, quantization and deployment preparation across AI frameworks."
 requires-python = ">=3.13"
 readme = "README.md"
@@ -20,7 +20,7 @@ keywords = [
     "quantization",
 ]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
@@ -222,10 +222,10 @@ coreai-opt = [
 ]
 # Validation only: never a dependency of the production runtime on the converter.
 validate-trt-cu12 = [
-    "sinapsis-tensorrt[cu12]>=1.0.0a1,<2",
+    "sinapsis-tensorrt[cu12]>=1.0.0,<2",
 ]
 validate-trt-cu13 = [
-    "sinapsis-tensorrt[cu13]>=1.0.0a1,<2",
+    "sinapsis-tensorrt[cu13]>=1.0.0,<2",
 ]
 
 [project.scripts]

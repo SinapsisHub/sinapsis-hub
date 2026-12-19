@@ -20,7 +20,7 @@ Sinapsis Framework Converter
 Paquete de conversión, cuantización y optimización de modelos con Python 3.13+ y Sinapsis 1.x. Instale únicamente el extra necesario para su conversión; la inferencia de producción utiliza paquetes independientes.
 
 ```bash
-uv pip install --prerelease allow 'sinapsis-framework-converter[llm-compressor]==1.0.0a1'
+uv pip install 'sinapsis-framework-converter[llm-compressor]==1.0.0'
 ```
 
 Las Templates producen FilePackets con rutas locales a los artefactos; los resultados diagnósticos son suplementarios. La ejecución de agentes utiliza sinx, no un ejecutor propio. Los ejemplos, comandos de instalación, preparación de modelos reales y matriz de pruebas se detallan en el [README principal](README.md). 

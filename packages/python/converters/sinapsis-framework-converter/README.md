@@ -15,8 +15,6 @@ Sinapsis Framework Converter
 
 [Documentation](https://docs.sinapsis.tech/docs/latest) · [Tutorials](https://docs.sinapsis.tech/docs/latest/tutorials) · [Repository](https://github.com/SinapsisHub/sinapsis-hub) · [Issues](https://github.com/SinapsisHub/sinapsis-hub/issues) · [Discord](https://discord.gg/uuBqQqu2vS)
 
-> **Alpha release:** Intended for evaluation and integration testing, not production deployments.
-
 Sinapsis Templates for converting, quantizing and optimizing models for server, mobile and edge deployment. Each Template uses the public Sinapsis 1.x API and shares its conversion implementation with a standalone Python API and CLI. Agent execution belongs to the existing Sinapsis CLI (`sinx`).
 
 ## Contents
@@ -37,12 +35,12 @@ Sinapsis Templates for converting, quantizing and optimizing models for server, 
 
 Python 3.13+ and Sinapsis 1.x. Install from PyPI in a dedicated environment.
 
-Install the alpha distribution from PyPI:
+Install from PyPI:
 
 ```bash
 uv venv --python 3.13
 source .venv/bin/activate
-uv pip install --prerelease allow 'sinapsis-framework-converter[llm-compressor]==1.0.0a1' \
+uv pip install 'sinapsis-framework-converter[llm-compressor]==1.0.0' \
     sinapsis-cli
 ```
 
@@ -57,7 +55,7 @@ then the matching Torch-TensorRT wheel without resolving that incorrect dependen
 ```bash
 uv venv --python 3.13
 source .venv/bin/activate
-uv pip install --prerelease allow 'sinapsis-framework-converter==1.0.0a1' \
+uv pip install 'sinapsis-framework-converter==1.0.0' \
     sinapsis-cli \
     'https://download-r2.pytorch.org/whl/cu128/torch-2.9.0%2Bcu128-cp313-cp313-manylinux_2_28_x86_64.whl' \
     'tensorrt-cu12==10.13.3.9.post1' 'cuda-bindings>=12.8,<13' \
