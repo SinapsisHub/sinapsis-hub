@@ -1,0 +1,72 @@
+agent:
+  name: benchmark_yolo11n_tensorrt_fp16_host
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Repeat
+  class_name: ForLoop
+  template_input: Input
+  attributes:
+    num_iterations: 25
+    reuse_container: false
+    lazy_agent: false
+    agent_definition:
+      agent:
+        name: benchmark_yolo11n_tensorrt_fp16_host_iteration
+        attributes:
+          shut_down_templates: false
+      templates:
+      - template_name: Input
+        class_name: InputTemplate
+        attributes: {}
+      - template_name: Read
+        class_name: NumpyArrayPacketInput
+        template_input: Input
+        attributes:
+          sources:
+          - path: data/yolo_benchmark_input.npz
+            key: packet_000000
+            collection: images
+          cache_arrays: true
+          copy_on_read: true
+      - template_name: Start
+        class_name: BenchmarkStart
+        template_input: Read
+        attributes:
+          collection: images
+          expected_items: 1
+          fingerprint: true
+          sync: cuda
+      - template_name: Infer
+        class_name: TensorRTInference
+        template_input: Start
+        attributes:
+          model_path: artifacts/yolo11n_fp16.engine
+          input_bindings:
+            images:
+              collection: images
+          offload_to_numpy: true
+      - template_name: End
+        class_name: BenchmarkEnd
+        template_input: Infer
+        attributes:
+          start_template: Start
+          label: yolo_fp16
+          workload_id: yolo_prepared_input_v1
+          scope: host_output_inference_verified_replay
+          artifact_path: artifacts/yolo11n_fp16.engine
+          output_path: reports/yolo_fp16.timing.json
+          warmup: 5
+          runs: 20
+          overwrite: true
+      - template_name: Save
+        class_name: PacketArraySnapshot
+        template_input: End
+        attributes:
+          collection: images
+          benchmark_template: End
+          output_path: reports/yolo_fp16.outputs.npz
+          overwrite: true
