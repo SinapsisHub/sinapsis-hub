@@ -1,0 +1,18 @@
+agent:
+  name: convert_qwen_to_gguf_f16
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Convert
+  class_name: HuggingFaceGGUFConverter
+  template_input: Input
+  attributes:
+    model_path: models/qwen
+    output_path: artifacts/qwen_f16.gguf
+    conversion_policy: if_missing
+    conversion_args:
+      conversion_script: tools/llama.cpp/convert_hf_to_gguf.py
+      output_type: f16

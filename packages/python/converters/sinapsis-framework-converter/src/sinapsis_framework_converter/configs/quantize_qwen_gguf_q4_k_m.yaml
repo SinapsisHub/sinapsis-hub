@@ -1,0 +1,19 @@
+agent:
+  name: quantize_qwen_gguf_q4_k_m
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Convert
+  class_name: GGUFModelQuantizer
+  template_input: Input
+  attributes:
+    model_path: artifacts/qwen_f16.gguf
+    output_path: artifacts/qwen_q4_k_m.gguf
+    conversion_policy: if_missing
+    conversion_args:
+      quantize_executable: tools/llama.cpp/build/bin/llama-quantize
+      quantization_method: Q4_K_M
+      threads: 4
