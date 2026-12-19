@@ -1,0 +1,25 @@
+agent:
+  name: compare_yolo11n_tensorrt_host_fp16_int8
+  attributes:
+    shut_down_templates: false
+templates:
+- template_name: Input
+  class_name: InputTemplate
+  attributes: {}
+- template_name: Timing
+  class_name: BenchmarkComparison
+  template_input: Input
+  attributes:
+    reference_path: reports/yolo_fp16.timing.json
+    candidate_path: reports/yolo_int8.timing.json
+    output_path: reports/compare_yolo_fp16_int8.timing.json
+    overwrite: true
+- template_name: Outputs
+  class_name: PacketArrayComparison
+  template_input: Timing
+  attributes:
+    reference_path: reports/yolo_fp16.outputs.npz
+    candidate_path: reports/yolo_int8.outputs.npz
+    mode: yolo11_raw
+    output_path: reports/compare_yolo_fp16_int8.outputs.json
+    overwrite: true
