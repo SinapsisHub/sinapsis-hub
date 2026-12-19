@@ -15,8 +15,6 @@ Sinapsis Tensor Tools
 
 [Documentation](https://docs.sinapsis.tech/docs/latest) · [Tutorials](https://docs.sinapsis.tech/docs/latest/tutorials) · [Repository](https://github.com/SinapsisHub/sinapsis-hub) · [Issues](https://github.com/SinapsisHub/sinapsis-hub/issues) · [Discord](https://discord.gg/uuBqQqu2vS)
 
-> **Alpha release:** Intended for evaluation and integration testing, not production deployments.
-
 Composable numerical representation and preprocessing Templates for existing Sinapsis packets. No new tensor packet or Agent schema. Python 3.13+, Sinapsis 1.x and NumPy; Torch and OpenCV are independently optional.
 
 ## Contents
@@ -32,12 +30,12 @@ Composable numerical representation and preprocessing Templates for existing Sin
 
 Python 3.13+ and Sinapsis 1.x. Install from PyPI in a dedicated environment.
 
-Install the alpha distribution from PyPI:
+Install from PyPI:
 
 ```bash
 uv venv --python 3.13
 source .venv/bin/activate
-uv pip install --prerelease allow 'sinapsis-tensor-tools==1.0.0a1' \
+uv pip install 'sinapsis-tensor-tools==1.0.0' \
     sinapsis-cli \
     'sinapsis-data-readers[opencv]'
 ```

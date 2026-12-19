@@ -1,6 +1,6 @@
 [project]
 name = "sinapsis-tensor-tools"
-version = "1.0.0a1"
+version = "1.0.0"
 description = "Composable numerical packet transformations and DLPack interoperability."
 requires-python = ">=3.13"
 readme = "README.md"
@@ -18,7 +18,7 @@ dependencies = [
     "pydantic>=2.11,<3",
 ]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
 ]
 
 [project.optional-dependencies]
